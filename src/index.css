@@ -1018,6 +1018,7 @@ header {
 @media (max-width: 850px) {
   .desktop-only { display: none !important; }
   .mobile-only { display: block !important; }
+  .carousel-wrapper > .mobile-only { display: flex !important; }
   .mobile-unified-nav-btn { display: flex !important; }
 }
 

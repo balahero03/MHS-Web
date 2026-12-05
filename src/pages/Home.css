@@ -6,7 +6,10 @@
   min-height: 600px;
   overflow: hidden;
   color: #0a1560;
-  background: #eceeff;
+  background:
+    radial-gradient(ellipse at 68% 42%, rgba(255, 255, 255, 0.95) 0%, transparent 34%),
+    radial-gradient(ellipse at 100% 45%, rgba(176, 186, 255, 0.75) 0%, transparent 48%),
+    linear-gradient(165deg, #fafaff 0%, #eceeff 40%, #d8dcff 72%, #b9c1fb 100%);
   font-family: 'Inter', var(--font-main);
 }
 
@@ -15,17 +18,26 @@
   position: absolute;
 }
 
-.mh-art > img,
-.mh-art > svg {
+.mh-fill {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
-.mh-art > svg { mix-blend-mode: screen; }
+.mh-picture { position: absolute; }
+.mh-light { mix-blend-mode: screen; }
+
+.mh-bob {
+  transform-box: fill-box;
+  animation: mh-bob 11s ease-in-out infinite;
+}
+
+@keyframes mh-bob { 50% { translate: 0 -1.2%; } }
 
 .mh-pulse {
+  opacity: 0.55;
   transform-box: fill-box;
   transform-origin: center;
   animation: mh-pulse 4.5s ease-in-out infinite;
@@ -37,7 +49,7 @@
   animation: mh-twinkle 3.2s ease-in-out infinite;
 }
 
-@keyframes mh-pulse { 50% { opacity: 0.35; transform: scale(1.3); } }
+@keyframes mh-pulse { 50% { opacity: 0.15; transform: scale(1.3); } }
 @keyframes mh-twinkle { 50% { opacity: 0.05; transform: scale(0.5); } }
 @keyframes mh-float { 50% { translate: 0 -9%; } }
 
@@ -45,20 +57,26 @@
 .mh-formula {
   position: absolute;
   z-index: 2;
+  line-height: 1.2;
+  white-space: nowrap;
   pointer-events: none;
+  color: #22309a;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+  transition: color 0.8s ease, text-shadow 0.8s ease, translate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.mh-formula img {
-  display: block;
-  width: 100%;
-  animation: mh-float 6s ease-in-out infinite;
+.mh-formula .katex { font-size: 1em; }
+.mh-formula .mh-float { display: block; animation: mh-float 10s ease-in-out infinite; }
+.mh-formula svg { display: block; filter: drop-shadow(0 0.08em 0.08em rgba(40, 50, 170, 0.3)); }
+
+/* these two sit on a darker part of the artwork */
+.mh-formula-basel,
+.mh-formula-laplace {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(22, 32, 140, 0.9), 0 0 14px rgba(45, 55, 190, 0.75);
 }
 
-/* the white formulas need a soft shade to stay readable on the pale sky */
-.mh-formula-basel img,
-.mh-formula-laplace img {
-  filter: drop-shadow(0 0 3px rgba(30, 44, 180, 0.75)) drop-shadow(0 0 10px rgba(30, 44, 180, 0.35));
-}
+.mh-loading .mh-formula { color: #22309a; text-shadow: none; }
 
 /* ── Copy (sizes are design pixels × --u) ── */
 .mh-copy {
@@ -155,6 +173,7 @@
 }
 
 .mh-button svg { width: 1.15em; height: 1.15em; }
+button.mh-button { border-style: solid; }
 
 .mh-button-solid {
   min-width: calc(var(--u) * 178);
@@ -193,6 +212,8 @@
 .mh-card strong { display: block; font-size: calc(var(--u) * 17); color: #07124f; }
 .mh-card small { font-size: calc(var(--u) * 9.5); }
 
+
+/* ── Scroll cue ── */
 .mh-scroll {
   position: absolute;
   z-index: 3;
@@ -205,23 +226,71 @@
 }
 
 .mh-scroll button {
-  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(var(--u) * 6);
+  gap: calc(var(--u) * 8);
+  padding: 6px 18px 0;
   border: 0;
   background: none;
   color: #ffffff;
-  font-family: inherit;
-  font-size: max(10px, calc(var(--u) * 9.5));
+  font: 500 max(11px, calc(var(--u) * 10)) 'Inter', var(--font-main);
   letter-spacing: 0.2em;
+  text-shadow: 0 1px 8px rgba(8, 14, 90, 0.9);
   cursor: pointer;
+  pointer-events: auto;
 }
 
-.mh-scroll svg { width: calc(var(--u) * 24); height: calc(var(--u) * 28); animation: mh-nudge 2s ease-in-out infinite; }
-.mh-scroll i { width: 1px; height: calc(var(--u) * 24); background: #ffffff; }
-@keyframes mh-nudge { 50% { translate: 0 5px; } }
+.mh-mouse {
+  position: relative;
+  width: 1.5em;
+  height: 2.4em;
+  border: 1.5px solid #ffffff;
+  border-radius: 1em;
+}
+
+.mh-mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.4em;
+  width: 2px;
+  height: 0.5em;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #ffffff;
+  animation: mh-wheel 2.4s ease-in-out infinite;
+}
+
+.mh-trail {
+  width: 1px;
+  height: max(18px, calc(var(--u) * 24));
+  background: linear-gradient(#ffffff, rgba(255, 255, 255, 0.3));
+  transform-origin: top;
+  animation: mh-trail 2.4s ease-in-out infinite;
+}
+
+@keyframes mh-wheel { 60% { translate: 0 0.7em; opacity: 0.2; } }
+@keyframes mh-trail { 50% { transform: scaleY(0.45); } }
+
+.mh-scroll button:hover { color: #dfe4ff; }
+.mh-entering .mh-scroll { visibility: hidden; }
+
+/* ── Second screen: institutional events ── */
+.mh-events {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: clamp(48px, 9vh, 100px) 0;
+  overflow: hidden;
+  /* picks up the deep blue at the foot of the waves and fades back to daylight */
+  background: linear-gradient(#0b1366 0, #2a3cb4 130px, #aab6fb 340px, #eef0ff 620px, #fafaff 100%);
+}
+
+.mh-events section { padding-bottom: 0 !important; }
+.mh-events .content-card { background: rgba(255, 255, 255, 0.95) !important; box-shadow: 0 30px 80px rgba(8, 14, 90, 0.28); }
+.mh-events h2 { line-height: 1.15; }
 
 /* ── Loader ── */
 .mh-loader {
@@ -268,16 +337,38 @@
   cursor: pointer;
 }
 
-/* While loading: the art sits back, header stays out of the way */
+/* While loading everything on screen is vector-sharp; the artwork then opens out from the doorway */
 .mh-art {
-  transition: opacity 1.2s ease, filter 1.2s ease, scale 1.6s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.35s ease-out;
+  clip-path: circle(150% at 68.7% 46%);
+  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .mh-loading { overflow: hidden; }
+.mh-loading .mh-art { clip-path: circle(0% at 68.7% 46%); transition: none; }
 .mh-loading .mh-particles { opacity: 0; }
-.mh-loading .mh-art { opacity: 0.3; filter: blur(9px) saturate(1.3); scale: 1.14; }
 .mh-loading header { opacity: 0; pointer-events: none; }
 .mh-loading .mobile-nav-dropdown { display: none; }
+
+.mh-loading .mh-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(60, 76, 220, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60, 76, 220, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle, #000, transparent 75%);
+  mask-image: radial-gradient(circle, #000, transparent 75%);
+}
+
+.mh-loader-orbits {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(560px, 92vw);
+  translate: -50% -50%;
+  pointer-events: none;
+}
 
 /* ── Interaction ── */
 .mh-world,
@@ -286,29 +377,32 @@
 /* particles sit above the art but never block clicks */
 .mh-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.mh-art { translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px); scale: 1.035; }
-.mh-formula { translate: calc(var(--px, 0) * -42px) calc(var(--py, 0) * -28px); transition: translate 0.35s ease-out; }
-.mh-spot { translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px); }
-.mh-drift { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 7px); transition: translate 0.35s ease-out; }
-.mh-card { translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 14px); }
+.mh-formula { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -10px); }
 
 .mh-formula button {
   display: block;
-  width: 100%;
   padding: 0;
   border: 0;
   background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
   cursor: pointer;
   pointer-events: auto;
-  transition: scale 0.25s ease, filter 0.25s ease;
+  transition: scale 0.25s ease;
 }
 
 .mh-formula button:hover,
 .mh-formula button:focus-visible,
 .mh-formula button[aria-expanded='true'] {
-  scale: 1.18;
-  filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 18px rgba(90, 80, 255, 0.8));
+  scale: 1.16;
+  text-shadow: 0 0 8px #ffffff, 0 0 20px #6a62ff;
 }
+
+.mh-formula-basel button:hover,
+.mh-formula-basel button[aria-expanded='true'],
+.mh-formula-laplace button:hover,
+.mh-formula-laplace button[aria-expanded='true'] { text-shadow: 0 0 6px #2a2fd0, 0 0 18px #4a44f0; }
 
 .mh-loading .mh-formula button { pointer-events: none; }
 
@@ -359,7 +453,6 @@
 .mh-entering .mh-flash { opacity: 1; }
 .mh-entering .mh-copy,
 .mh-entering .mh-card,
-.mh-entering .mh-scroll,
 .mh-entering .mh-popover { visibility: hidden; }
 
 .mh-button-solid { position: relative; overflow: hidden; }
@@ -373,12 +466,11 @@
 }
 @keyframes mh-shine { 55%, 100% { translate: 100% 0; } }
 
-.mh-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1100; transform-origin: left; background: linear-gradient(90deg, #0a6cff, #7a2ff0); }
 
 /* ── Narrow screens: copy on top, art underneath ── */
 @media (max-width: 899px) {
   .mh-hero { min-height: 780px; }
-  .mh-art > img { -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
+  .mh-art { -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
   .mh-copy { left: 20px; right: 20px; top: 96px; }
   .mh-eyebrow { gap: 10px; margin-bottom: 14px; font-size: 10px; letter-spacing: 0.26em; }
   .mh-eyebrow svg { width: 20px; height: 20px; }
@@ -387,8 +479,7 @@
   .mh-lead { max-width: 340px; margin: 14px 0 22px; }
   .mh-actions { gap: 10px; }
   .mh-button { height: 46px; padding: 0 20px; min-width: 0; }
-  .mh-card,
-  .mh-scroll { display: none; }
+  .mh-card { display: none; }
   .mh-formula-basel,
   .mh-formula-laplace { display: none; }
   .mh-loading .mh-formula { display: block; }
@@ -396,10 +487,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mh-twinkle,
+  .mh-formula .mh-float,
   .mh-button-solid::after,
   .mh-pulse,
+  .mh-bob,
   .mh-caret,
-  .mh-formula img,
-  .mh-scroll svg { animation: none; }
-  .mh-comet { display: none; }
+  .mh-mouse::after,
+  .mh-trail { animation: none; }
 }

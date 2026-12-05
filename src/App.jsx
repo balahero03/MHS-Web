@@ -178,7 +178,7 @@ function AppInner() {
       </main>
 
       {/* ── Footer ───────────────────────────────────────────────── */}
-      {location.pathname !== '/about' && (
+      {!isHome && location.pathname !== '/about' && (
         <footer className="main-footer">
           <div className="container footer-content-container">
             <ul className="nav-links" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>

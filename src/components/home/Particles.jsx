@@ -31,8 +31,8 @@ const Particles = () => {
             points = Array.from({ length: Math.round(Math.min(90, width / 18)) }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.25,
-                vy: -0.08 - Math.random() * 0.25,
+                vx: (Math.random() - 0.5) * 0.12,
+                vy: -0.04 - Math.random() * 0.11,
                 r: 0.8 + Math.random() * 1.8
             }))
         }

@@ -3,10 +3,11 @@ export const ART_W = 1270
 export const ART_H = 715
 export const NARROW = 900
 
-// where the artwork sits inside a hero of the given size
+// where the artwork sits inside a hero of the given size: anchored to the bottom right and fitted to the
+// height, so the whole composition stays in view. Squarer screens lose at most a sliver on the left.
 export const layout = (width, height) => {
     const narrow = width < NARROW
-    const w = narrow ? width * 2.1 : Math.max(width, height * ART_W / ART_H)
+    const w = narrow ? width * 2.1 : Math.min(height * ART_W / ART_H, width * 1.1)
     const h = w * ART_H / ART_W
     return {
         width,
@@ -16,8 +17,8 @@ export const layout = (width, height) => {
         art: {
             width: w,
             height: h,
-            left: narrow ? width / 2 - w * 0.665 : (width - w) * 0.9,
-            top: narrow ? height - h : (height - h) / 2
+            left: narrow ? width / 2 - w * 0.665 : width - w,
+            top: height - h
         }
     }
 }
