@@ -21,3 +21,9 @@ export const layout = (width, height) => {
         }
     }
 }
+
+// clickable parts of the artwork: box = [x, y, w, h] on the design
+export const spots = {
+    pi: { box: [962, 104, 150, 160], label: 'Pi: show explanation' },
+    portal: { box: [780, 200, 156, 285], label: 'Step through the portal to the society page' }
+}

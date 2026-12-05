@@ -1638,6 +1638,9 @@ header.header-home {
   .join-button { display: none; }
 }
 
+header .brand .mhs-name-main { font-size: 1.8rem !important; letter-spacing: -1px; }
+header .brand .mhs-tri-logo { width: 30px !important; height: auto !important; }
+
 @media (max-width: 480px) {
   .brand-name { display: none; }
 }

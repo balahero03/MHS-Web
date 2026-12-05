@@ -52,7 +52,7 @@ function AppInner() {
   return (
     <div className="app">
       <ScrollToTop />
-      <GlobalBackground />
+      {!isHome && <GlobalBackground />}
       {!isHome && <CoordinateCursor />}
 
       {/* ── Header ──────────────────────────────────────────────── */}
@@ -166,7 +166,7 @@ function AppInner() {
 
       {/* ── Main Content ─────────────────────────────────────────── */}
       <main>
-        <AnimatePresence mode="wait">
+        <Motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<Society />} />
@@ -174,7 +174,7 @@ function AppInner() {
             <Route path="/events" element={<Events />} />
             <Route path="/resources" element={<Resources />} />
           </Routes>
-        </AnimatePresence>
+        </Motion.div>
       </main>
 
       {/* ── Footer ───────────────────────────────────────────────── */}

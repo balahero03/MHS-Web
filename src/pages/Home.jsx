@@ -1,10 +1,15 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { motion as Motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowRight, BookOpen, Mouse, Play, Sparkle, Users } from 'lucide-react'
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { motion as Motion, AnimatePresence, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowDown, Mouse, Play, Sparkle, Users } from 'lucide-react'
 import Scene from '../components/home/Scene'
 import { layout } from '../components/home/stage'
 import Formulas from '../components/home/Formulas'
+import Hotspots from '../components/home/Hotspots'
+import Particles from '../components/home/Particles'
+import Popover from '../components/home/Popover'
+import Sections from '../components/home/Sections'
+import { ART_W, spots } from '../components/home/stage'
 import './Home.css'
 
 const INTRO_MS = 3600
@@ -43,6 +48,54 @@ const Home = () => {
         return () => window.clearTimeout(timer)
     }, [loading])
 
+    // pointer parallax: layers read --px and --py (−0.5 … 0.5)
+    const follow = (e) => {
+        if (reduced || e.pointerType !== 'mouse') return
+        const box = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--px', ((e.clientX - box.left) / box.width - 0.5).toFixed(3))
+        e.currentTarget.style.setProperty('--py', ((e.clientY - box.top) / box.height - 0.5).toFixed(3))
+    }
+
+    // scroll: the art lags behind while the copy lifts away
+    const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+    const { scrollYProgress: pageProgress } = useScroll()
+    const progress = useSpring(pageProgress, { stiffness: 140, damping: 30 })
+    const artY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 140])
+    const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -90])
+    const copyFade = useTransform(scrollYProgress, [0, 0.75], [1, reduced ? 1 : 0])
+
+    const navigate = useNavigate()
+    const [entering, setEntering] = useState(false)
+    useEffect(() => {
+        if (!entering) return
+        const timer = window.setTimeout(() => navigate('/about'), 900)
+        return () => window.clearTimeout(timer)
+    }, [entering, navigate])
+
+    const enterPortal = (e) => {
+        // leave "open in new tab" clicks to the browser
+        if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return
+        e?.preventDefault()
+        if (reduced) navigate('/about')
+        else setEntering(true)
+    }
+
+    const [popover, setPopover] = useState(null)
+    const closePopover = useCallback(() => setPopover(null), [])
+    const select = (id) => {
+        if (id === 'portal') return enterPortal()
+        if (popover?.id === id) return closePopover()
+        const hero = heroRef.current.getBoundingClientRect()
+        const target = heroRef.current.querySelector(id === 'pi' ? '.mh-spot-pi' : `.mh-formula-${id}`)
+        const box = target.getBoundingClientRect()
+        setPopover({ id, anchor: { x: box.left - hero.left + box.width / 2, top: box.top - hero.top, bottom: box.bottom - hero.top } })
+    }
+
+    // the doorway, in pixels, so the zoom heads straight into it
+    const door = stage && {
+        transformOrigin: `${stage.art.left + (spots.portal.box[0] + 90) * stage.art.width / ART_W}px ${stage.art.top + 330 * stage.art.width / ART_W}px`
+    }
+
     const goExplore = () => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })
 
     useEffect(() => {
@@ -73,11 +126,19 @@ const Home = () => {
 
     return (
         <div className="home-page">
-            <section className="mh-hero" ref={heroRef} style={{ '--u': `${stage?.unit ?? 1}px` }}>
-                {stage && <Scene stage={stage} />}
-                {stage && <Formulas loading={loading} settled={settled} stage={stage} />}
+            <Motion.div className="mh-progress" style={{ scaleX: progress }} aria-hidden="true" />
+            <section className={`mh-hero${entering ? ' mh-entering' : ''}`} ref={heroRef} onPointerMove={follow} style={{ '--u': `${stage?.unit ?? 1}px` }}>
+                <div className="mh-world" style={door || undefined}>
+                    <Motion.div className="mh-layer" style={{ y: artY }}>
+                        {stage && <Scene stage={stage} />}
+                        <Particles />
+                        {stage && !loading && <Hotspots stage={stage} active={popover?.id} onSelect={select} />}
+                        {stage && <Formulas loading={loading} settled={settled} stage={stage} active={popover?.id} onSelect={select} />}
+                    </Motion.div>
+                </div>
 
-                <div className="mh-copy">
+                <Motion.div className="mh-copy" style={{ y: copyY, opacity: copyFade }}>
+                    <div className="mh-drift">
                     <Motion.div className="mh-eyebrow" {...reveal(0.3)}>
                         <Sparkle fill="currentColor" />
                         <span>Explore <b>•</b> Prove <b>•</b> Innovate</span>
@@ -100,14 +161,15 @@ const Home = () => {
                         A community for curious minds who see <em>beauty</em> in mathematics.
                     </Motion.p>
                     <Motion.div className="mh-actions" {...reveal(0.8)}>
-                        <Link to="/about" className="mh-button mh-button-solid">
+                        <Link to="/about" onClick={enterPortal} className="mh-button mh-button-solid">
                             <Play /> Explore Our Club
                         </Link>
                         <button type="button" className="mh-button mh-button-ghost" onClick={goExplore}>
                             Learn More <ArrowDown />
                         </button>
                     </Motion.div>
-                </div>
+                    </div>
+                </Motion.div>
 
                 <Motion.aside className="mh-card" {...reveal(1)}>
                     <div>
@@ -125,6 +187,9 @@ const Home = () => {
                         <i />
                     </button>
                 </Motion.div>
+
+                {popover && stage && <Popover key={popover.id} {...popover} stage={stage} onClose={closePopover} />}
+                <div className="mh-flash" aria-hidden="true" />
 
                 <AnimatePresence>
                     {loading && (
@@ -147,20 +212,7 @@ const Home = () => {
                 </AnimatePresence>
             </section>
 
-            <section id="explore" className="container mh-explore">
-                <Link to="/about" className="mh-tile">
-                    <Users size={26} />
-                    <h2>The Society</h2>
-                    <p>Meet the people behind the Mathematics Honor Society.</p>
-                    <span>About us <ArrowRight size={15} /></span>
-                </Link>
-                <Link to="/resources" className="mh-tile">
-                    <BookOpen size={26} />
-                    <h2>The Library</h2>
-                    <p>Study material to strengthen your engineering mathematics.</p>
-                    <span>Browse resources <ArrowRight size={15} /></span>
-                </Link>
-            </section>
+            <Sections />
         </div>
     )
 }

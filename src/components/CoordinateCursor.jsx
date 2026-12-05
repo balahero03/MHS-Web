@@ -28,7 +28,8 @@ const CoordinateCursor = () => {
         }
     }, [])
 
-    if (isTouch) return null
+    // nothing to show until the pointer has actually moved
+    if (isTouch || (mousePos.x === 0 && mousePos.y === 0)) return null
 
 
     return (

@@ -11,7 +11,7 @@ const formulas = [
     { id: 'infinity', box: [581, 193, 84, 56], intro: [0.23, 0.31], label: 'Infinity' }
 ]
 
-const Formulas = ({ loading, settled, stage }) => formulas.map((f, k) => {
+const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map((f, k) => {
     const [x, y, w, h] = f.box
     const scale = stage.art.width / ART_W
 
@@ -40,11 +40,14 @@ const Formulas = ({ loading, settled, stage }) => formulas.map((f, k) => {
         >
             {/* wipes in left to right, as if being written */}
             <Motion.div
-                initial={settled ? false : { clipPath: 'inset(0% 100% 0% 0%)' }}
-                animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                // the generous negative insets leave room for the hover glow
+                initial={settled ? false : { clipPath: 'inset(-60% 100% -60% -40%)' }}
+                animate={{ clipPath: 'inset(-60% -40% -60% -40%)' }}
                 transition={{ delay, duration: 0.9, ease: 'easeInOut' }}
             >
-                <img className="mh-float" src={`/images/home/${f.id}.webp`} alt={f.label} style={{ animationDelay: `${k * -1.3}s` }} />
+                <button type="button" onClick={() => onSelect(f.id)} aria-label={`${f.label}: show explanation`} aria-expanded={active === f.id}>
+                    <img className="mh-float" src={`/images/home/${f.id}.webp`} alt="" style={{ animationDelay: `${k * -1.3}s` }} />
+                </button>
             </Motion.div>
         </Motion.div>
     )
