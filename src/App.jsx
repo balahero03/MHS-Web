@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import { Globe, MapPin, ExternalLink } from 'lucide-react'
+import { Globe, MapPin, ExternalLink, ArrowRight, Calendar } from 'lucide-react'
 import './index.css'
 
 import GlobalBackground from './components/GlobalBackground'
@@ -12,6 +12,7 @@ import CoordinateCursor from './components/CoordinateCursor'
 import Home from './pages/Home'
 import Society from './pages/Society'
 import Blogs from './pages/Blogs'
+import Events from './pages/Events'
 import Resources from './pages/Resources'
 
 const NavLink = ({ to, label, onClick }) => {
@@ -43,31 +44,41 @@ function AppInner() {
   }, [menuOpen])
 
   const close = () => setMenuOpen(false)
-  const currentLabel = location.pathname === '/'
-    ? 'Archive'
-    : (location.pathname === '/about' ? 'Society' : 'Library')
+  const isHome = location.pathname === '/'
+  const currentLabel = isHome
+    ? 'Home'
+    : ({ '/about': 'About', '/events': 'Events' }[location.pathname] ?? 'Resources')
 
   return (
     <div className="app">
       <ScrollToTop />
       <GlobalBackground />
-      <CoordinateCursor />
+      {!isHome && <CoordinateCursor />}
 
       {/* ── Header ──────────────────────────────────────────────── */}
-      <header>
+      <header className={isHome ? 'header-home' : ''}>
         <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
           <Link to="/" style={{ textDecoration: 'none' }} onClick={close}>
-            <Logo minimized={true} />
+            <span className="brand">
+              <Logo minimized={true} />
+              <span className="brand-name">Mathematics<br />Honor Society</span>
+            </span>
           </Link>
 
           {/* Desktop navigation */}
           <nav className="desktop-nav">
             <ul className="nav-links">
-              <NavLink to="/" label="Archive" />
-              <NavLink to="/about" label="Society" />
-              <NavLink to="/resources" label="Library" />
+              <NavLink to="/" label="Home" />
+              <NavLink to="/about" label="About" />
+              <NavLink to="/events" label="Events" />
+              <NavLink to="/resources" label="Resources" />
+              <li><a href="mailto:mhs@ssn.edu.in">Join</a></li>
             </ul>
           </nav>
+
+          <a href="mailto:mhs@ssn.edu.in" className="join-button">
+            Join the Club <ArrowRight size={15} />
+          </a>
 
           {/* Unified Mobile Menu Button (Pill Layout) */}
           <button
@@ -134,9 +145,10 @@ function AppInner() {
           >
             <ul className="dropdown-list">
               {[
-                { to: "/", label: "Archive", color: "var(--math-blue)", icon: <Globe size={14} /> },
-                { to: "/about", label: "Society", color: "var(--math-green)", icon: <MapPin size={14} /> },
-                { to: "/resources", label: "Library", color: "var(--math-purple)", icon: <ExternalLink size={14} /> }
+                { to: "/", label: "Home", color: "var(--math-blue)", icon: <Globe size={14} /> },
+                { to: "/about", label: "About", color: "var(--math-green)", icon: <MapPin size={14} /> },
+                { to: "/events", label: "Events", color: "var(--math-orange)", icon: <Calendar size={14} /> },
+                { to: "/resources", label: "Resources", color: "var(--math-purple)", icon: <ExternalLink size={14} /> }
               ].map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} onClick={close} className={`dropdown-item ${location.pathname === item.to ? 'active' : ''}`}>
@@ -159,6 +171,7 @@ function AppInner() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<Society />} />
             <Route path="/blogs" element={<Blogs />} />
+            <Route path="/events" element={<Events />} />
             <Route path="/resources" element={<Resources />} />
           </Routes>
         </AnimatePresence>
@@ -169,9 +182,10 @@ function AppInner() {
         <footer className="main-footer">
           <div className="container footer-content-container">
             <ul className="nav-links" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
-              <li><Link to="/">Archive</Link></li>
-              <li><Link to="/about">Society</Link></li>
-              <li><Link to="/resources">Library</Link></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/events">Events</Link></li>
+              <li><Link to="/resources">Resources</Link></li>
             </ul>
           </div>
 

@@ -1396,3 +1396,248 @@ html {
     height: 60px;
   }
 }
+
+/* ── Society Page ────── */
+.society-heading {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.society-heading h2 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.society-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+}
+
+.faculty-profile {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(17, 85, 204, 0.1);
+}
+
+.faculty-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.faculty-name {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 0.5rem;
+}
+
+.faculty-designation {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.faculty-qualifications {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 1.25rem;
+}
+
+.faculty-bio {
+  color: var(--text-dim);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.faculty-links {
+  display: flex;
+  gap: 12px;
+}
+
+.reveal-locked {
+  position: relative;
+  margin-top: 4rem;
+}
+
+.reveal-blurred {
+  filter: blur(9px);
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reveal-notice {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 30px;
+  background: var(--bg-white);
+  border: 1px solid var(--secondary);
+  border-radius: 100px;
+  box-shadow: 0 20px 50px rgba(17, 85, 204, 0.2);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 800;
+}
+
+.reveal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.reveal-card {
+  width: 220px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(17, 85, 204, 0.25);
+}
+
+.reveal-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: var(--secondary);
+  opacity: 0.5;
+}
+
+.reveal-line {
+  width: 80%;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--primary);
+  opacity: 0.6;
+}
+
+.reveal-line-short {
+  width: 50%;
+  height: 10px;
+}
+
+@media (max-width: 700px) {
+  .reveal-row {
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .reveal-card {
+    width: calc(50% - 0.5rem);
+  }
+  .reveal-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  .faculty-profile {
+    grid-template-columns: 1fr;
+  }
+  .faculty-photo {
+    max-width: 240px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* ── Header: brand, pill nav, join button ────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-name {
+  padding-left: 14px;
+  border-left: 1px solid #b8c2e8;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.desktop-nav .nav-links { gap: 0.5rem; }
+
+.desktop-nav .nav-links a {
+  display: block;
+  padding: 8px 18px;
+  border-radius: 100px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.desktop-nav .nav-links a::after { display: none; }
+.desktop-nav .nav-links a.active { background: rgba(59, 100, 246, 0.13); }
+
+.join-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(17, 85, 204, 0.12);
+}
+
+header.header-home {
+  position: absolute;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.header-home .nav-container {
+  max-width: none;
+  padding: 0 3.9%;
+}
+
+.header-home .desktop-nav .nav-links a { color: #1d2766; }
+.header-home .desktop-nav .nav-links a.active { color: #1230d8; }
+.header-home .join-button { background: rgba(255, 255, 255, 0.5); border-color: #ffffff; backdrop-filter: blur(12px); }
+
+@media (max-width: 992px) {
+  .join-button { display: none; }
+}
+
+@media (max-width: 480px) {
+  .brand-name { display: none; }
+}
