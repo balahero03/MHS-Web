@@ -1,9 +1,9 @@
 import React from 'react'
 
-const Logo = ({ minimized = false }) => (
+const Logo = () => (
     <div className="mhs-branding">
-        <div className="mhs-id-top" style={minimized ? { gap: '8px' } : {}}>
-            <div className="mhs-tri-logo" style={minimized ? { width: '30px', height: '25px' } : {}}>
+        <div className="mhs-id-top" style={{ gap: '8px' }}>
+            <div className="mhs-tri-logo" style={{ width: '30px', height: '25px' }}>
                 {/* Exact paths from user's SVG file (public/Copy of Untitled drawing.svg) */}
                 <svg
                     viewBox="0 0 720 720"
@@ -61,9 +61,8 @@ const Logo = ({ minimized = false }) => (
                     />
                 </svg>
             </div>
-            <h1 className="mhs-name-main" style={minimized ? { fontSize: '1.8rem' } : {}}>MHS</h1>
+            <h1 className="mhs-name-main" style={{ fontSize: '1.8rem' }}>MHS</h1>
         </div>
-        {!minimized && <span className="mhs-tagline">Mathematics Honor Society</span>}
     </div>
 )
 

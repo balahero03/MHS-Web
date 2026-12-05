@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import { Globe, MapPin, ExternalLink, ArrowRight, Calendar } from 'lucide-react'
+import { Globe, MapPin, ExternalLink, ArrowRight, Sparkles } from 'lucide-react'
 import './index.css'
 
 import GlobalBackground from './components/GlobalBackground'
@@ -11,9 +11,8 @@ import CoordinateCursor from './components/CoordinateCursor'
 
 import Home from './pages/Home'
 import Society from './pages/Society'
-import Blogs from './pages/Blogs'
-import Events from './pages/Events'
 import Resources from './pages/Resources'
+import NMD from './pages/NMD'
 
 const NavLink = ({ to, label, onClick }) => {
   const location = useLocation()
@@ -47,20 +46,21 @@ function AppInner() {
   const isHome = location.pathname === '/'
   const currentLabel = isHome
     ? 'Home'
-    : ({ '/about': 'About', '/events': 'Events' }[location.pathname] ?? 'Resources')
+    : ({ '/society': 'Society', '/nmd26': "NMD'26" }[location.pathname] ?? 'Resources')
 
   return (
     <div className="app">
       <ScrollToTop />
-      {!isHome && <GlobalBackground />}
-      {!isHome && <CoordinateCursor />}
+      {/* on the home page the hero covers both: they show from the second screen down */}
+      <GlobalBackground />
+      <CoordinateCursor below={isHome ? '.mh-hero' : undefined} />
 
       {/* ── Header ──────────────────────────────────────────────── */}
       <header className={isHome ? 'header-home' : ''}>
         <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
           <Link to="/" style={{ textDecoration: 'none' }} onClick={close}>
             <span className="brand">
-              <Logo minimized={true} />
+              <Logo />
               <span className="brand-name">Mathematics<br />Honor Society</span>
             </span>
           </Link>
@@ -69,16 +69,14 @@ function AppInner() {
           <nav className="desktop-nav">
             <ul className="nav-links">
               <NavLink to="/" label="Home" />
-              <NavLink to="/about" label="About" />
-              <NavLink to="/events" label="Events" />
+              <NavLink to="/society" label="Society" />
               <NavLink to="/resources" label="Resources" />
-              <li><a href="mailto:mhs@ssn.edu.in">Join</a></li>
             </ul>
           </nav>
 
-          <a href="mailto:mhs@ssn.edu.in" className="join-button">
-            Join the Club <ArrowRight size={15} />
-          </a>
+          <Link to="/nmd26" className="join-button" aria-label="National Mathematics Day 2026">
+            NMD&rsquo;26 <ArrowRight size={15} />
+          </Link>
 
           {/* Unified Mobile Menu Button (Pill Layout) */}
           <button
@@ -146,9 +144,9 @@ function AppInner() {
             <ul className="dropdown-list">
               {[
                 { to: "/", label: "Home", color: "var(--math-blue)", icon: <Globe size={14} /> },
-                { to: "/about", label: "About", color: "var(--math-green)", icon: <MapPin size={14} /> },
-                { to: "/events", label: "Events", color: "var(--math-orange)", icon: <Calendar size={14} /> },
-                { to: "/resources", label: "Resources", color: "var(--math-purple)", icon: <ExternalLink size={14} /> }
+                { to: "/society", label: "Society", color: "var(--math-green)", icon: <MapPin size={14} /> },
+                { to: "/resources", label: "Resources", color: "var(--math-purple)", icon: <ExternalLink size={14} /> },
+                { to: "/nmd26", label: "NMD'26", color: "#d99a06", icon: <Sparkles size={14} /> }
               ].map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} onClick={close} className={`dropdown-item ${location.pathname === item.to ? 'active' : ''}`}>
@@ -169,23 +167,26 @@ function AppInner() {
         <Motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/about" element={<Society />} />
-            <Route path="/blogs" element={<Blogs />} />
-            <Route path="/events" element={<Events />} />
+            <Route path="/society" element={<Society />} />
+            {/* the page used to live at /about */}
+            <Route path="/about" element={<Navigate to="/society" replace />} />
+            {/* the events now live on the home page */}
+            <Route path="/events" element={<Navigate to="/" replace />} />
             <Route path="/resources" element={<Resources />} />
+            <Route path="/nmd26" element={<NMD />} />
           </Routes>
         </Motion.div>
       </main>
 
       {/* ── Footer ───────────────────────────────────────────────── */}
-      {!isHome && location.pathname !== '/about' && (
+      {!isHome && location.pathname !== '/society' && (
         <footer className="main-footer">
           <div className="container footer-content-container">
             <ul className="nav-links" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About</Link></li>
-              <li><Link to="/events">Events</Link></li>
+              <li><Link to="/society">Society</Link></li>
               <li><Link to="/resources">Resources</Link></li>
+              <li><Link to="/nmd26">NMD&rsquo;26</Link></li>
             </ul>
           </div>
 

@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { motion as Motion, AnimatePresence } from 'framer-motion'
-import { FileText, ExternalLink, Download, Search, BookOpen, Sigma, GitBranch, BarChart2, Zap, Layers, PlayCircle } from 'lucide-react'
+import { FileText, ExternalLink, Search, BookOpen, Sigma, GitBranch, BarChart2, Zap, Layers, PlayCircle } from 'lucide-react'
 
 const categories = [
     {

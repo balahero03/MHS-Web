@@ -1,0 +1,144 @@
+/* ── National Mathematics Day symposium page ── */
+.nmd { padding-top: clamp(24px, 4vw, 40px); padding-bottom: 100px; --gold: #f2bd18; --ink: #0b1a52; }
+
+/* ── Banner ── */
+.nmd-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 7vw, 84px) clamp(20px, 5vw, 60px);
+  border-radius: 28px;
+  text-align: center;
+  color: #ffffff;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse at 50% 0%, #2b46b8 0%, transparent 65%),
+    linear-gradient(160deg, #0d1a5c, #060d33);
+  box-shadow: 0 30px 70px rgba(11, 26, 82, 0.3);
+}
+
+.nmd-hero > :not(.nmd-float) { position: relative; }
+
+.nmd-float {
+  position: absolute;
+  font: italic clamp(1.6rem, 4vw, 3.2rem) 'Times New Roman', serif;
+  color: rgba(170, 190, 255, 0.22);
+  pointer-events: none;
+  animation: nmd-float 11s ease-in-out infinite;
+}
+
+@keyframes nmd-float { 50% { translate: 0 -16px; rotate: 6deg; } }
+
+.nmd-kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); }
+.nmd-hero h1 { margin: 0.9rem auto 1.1rem; max-width: 780px; font-size: clamp(2.2rem, 7vw, 4.4rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.01em; color: #ffffff; }
+.nmd-hero h1 em { font-style: normal; color: var(--gold); }
+.nmd-sub { max-width: 620px; margin: 0 auto; color: #c6d0fb; line-height: 1.7; }
+
+.nmd-meta { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 1.8rem 0; }
+.nmd-meta li { display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); font-weight: 700; font-size: 0.9rem; }
+.nmd-meta svg { flex-shrink: 0; color: var(--gold); }
+
+.nmd-countdown { display: flex; justify-content: center; gap: clamp(8px, 2vw, 16px); }
+.nmd-countdown div { width: clamp(68px, 16vw, 104px); padding: 14px 0 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); border-bottom: 3px solid var(--gold); }
+.nmd-countdown strong { display: block; font: 800 clamp(1.6rem, 5vw, 2.5rem) var(--font-heading); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.nmd-countdown span { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #aab8f2; }
+.nmd-today { font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+
+.nmd-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 2.2rem; }
+
+/* ── Buttons ── */
+.nmd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 2px solid transparent;
+  border-radius: 100px;
+  font: 800 0.85rem var(--font-main);
+  cursor: pointer;
+  transition: translate 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.nmd-button:hover:not(:disabled) { translate: 0 -3px; box-shadow: 0 12px 26px rgba(11, 26, 82, 0.2); }
+.nmd-button:disabled { cursor: not-allowed; opacity: 0.65; }
+.nmd-button-gold { background: var(--gold); color: var(--ink); }
+.nmd-button-line { background: transparent; border-color: #c9d2f0; color: var(--ink); }
+.nmd-button-onDark { border-color: rgba(255, 255, 255, 0.4); color: #ffffff; }
+
+/* ── Sections ── */
+.nmd-section { margin-top: 5.5rem; scroll-margin-top: 105px; }
+.nmd-title { text-align: center; margin-bottom: 2.5rem; }
+.nmd-title h2 { margin-top: 0.4rem; font-size: clamp(1.9rem, 5vw, 2.8rem) !important; font-weight: 900; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
+
+/* ── Event cards ── */
+.nmd-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+.nmd-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
+  border: 2px solid #e3e8f8;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 40px rgba(11, 26, 82, 0.06);
+}
+
+/* the last of the five takes the whole row */
+.nmd-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.nmd-card:hover, .nmd-card-on { border-color: #dcae3c; }
+.nmd-card-on { box-shadow: 0 18px 44px rgba(220, 174, 60, 0.22); }
+
+.nmd-card-top { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; margin-bottom: 1.1rem; }
+.nmd-symbol { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(150deg, #22379e, #0b1a52); color: var(--gold); font: 1.9rem 'Times New Roman', serif; }
+.nmd-number { font: 900 2.6rem var(--font-heading); line-height: 1; color: #e4e9f9; }
+.nmd-card h3 { font-size: 1.2rem; font-weight: 800; line-height: 1.35; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+.nmd-rule { width: 70px; height: 4px; margin: 0.8rem 0 1rem; border-radius: 4px; background: var(--gold); transition: width 0.45s ease; }
+.nmd-card:hover .nmd-rule, .nmd-card-on .nmd-rule { width: 150px; }
+.nmd-card p { color: #3c4773; line-height: 1.75; font-size: 0.95rem; }
+
+.nmd-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 1.1rem 0; }
+.nmd-tags li { padding: 5px 13px; border-radius: 100px; background: #eef1fd; color: #24358c; font-size: 0.75rem; font-weight: 700; }
+
+.nmd-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 1.1rem; font-size: 0.82rem; color: var(--text-dim); }
+.nmd-links a { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--primary); }
+.nmd-card > .nmd-button { margin-top: auto; }
+
+/* ── Registration form ── */
+.nmd-form { max-width: 820px; margin: 0 auto; padding: clamp(22px, 5vw, 44px); border-radius: 24px; background: rgba(255, 255, 255, 0.96); border-top: 6px solid var(--gold); box-shadow: 0 24px 60px rgba(11, 26, 82, 0.12); }
+.nmd-notice { margin-bottom: 1.8rem; padding: 14px 18px; border-radius: 12px; background: #fff7dc; color: #6d5100; font-weight: 600; font-size: 0.9rem; }
+.nmd-notice a { color: inherit; }
+
+.nmd-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; border: 0; margin-bottom: 1.8rem; }
+.nmd-picks legend, .nmd-field span { margin-bottom: 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.nmd-pick { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid #e3e8f8; border-radius: 12px; font-size: 0.86rem; font-weight: 700; line-height: 1.3; color: var(--ink); cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+.nmd-pick input { width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--ink); }
+.nmd-pick b { width: 18px; text-align: center; font: 1.2rem 'Times New Roman', serif; }
+.nmd-pick-on { border-color: #dcae3c; background: #fffaea; }
+
+.nmd-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin-bottom: 1.6rem; }
+.nmd-field { display: flex; flex-direction: column; }
+.nmd-field-wide { grid-column: 1 / -1; }
+.nmd-field input, .nmd-field select, .nmd-field textarea { width: 100%; padding: 13px 15px; border: 2px solid #e3e8f8; border-radius: 12px; background: #ffffff; color: var(--ink); font: 500 0.95rem var(--font-main); outline: none; resize: vertical; }
+.nmd-field input:focus, .nmd-field select:focus, .nmd-field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(17, 85, 204, 0.12); }
+.nmd-trap { position: absolute; left: -9999px; }
+
+.nmd-form > .nmd-button { width: 100%; min-height: 52px; }
+.nmd-error { grid-column: 1 / -1; margin-bottom: 1rem; color: #b3261e; font-weight: 700; font-size: 0.88rem; }
+.nmd-privacy { margin-top: 12px; text-align: center; font-size: 0.78rem; color: var(--text-dim); }
+.nmd-spin { animation: nmd-spin 0.9s linear infinite; }
+@keyframes nmd-spin { to { rotate: 360deg; } }
+
+.nmd-done { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--ink); }
+.nmd-done svg { color: #0f9b6c; }
+
+@media (max-width: 760px) {
+  .nmd-grid, .nmd-fields { grid-template-columns: 1fr; }
+  .nmd-float { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nmd-float, .nmd-spin { animation: none; }
+}

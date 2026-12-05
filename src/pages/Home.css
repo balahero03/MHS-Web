@@ -212,7 +212,6 @@ button.mh-button { border-style: solid; }
 .mh-card strong { display: block; font-size: calc(var(--u) * 17); color: #07124f; }
 .mh-card small { font-size: calc(var(--u) * 9.5); }
 
-
 /* ── Scroll cue ── */
 .mh-scroll {
   position: absolute;
@@ -230,7 +229,7 @@ button.mh-button { border-style: solid; }
   flex-direction: column;
   align-items: center;
   gap: calc(var(--u) * 8);
-  padding: 6px 18px 0;
+  padding: 6px 18px max(14px, calc(var(--u) * 18));
   border: 0;
   background: none;
   color: #ffffff;
@@ -262,21 +261,12 @@ button.mh-button { border-style: solid; }
   animation: mh-wheel 2.4s ease-in-out infinite;
 }
 
-.mh-trail {
-  width: 1px;
-  height: max(18px, calc(var(--u) * 24));
-  background: linear-gradient(#ffffff, rgba(255, 255, 255, 0.3));
-  transform-origin: top;
-  animation: mh-trail 2.4s ease-in-out infinite;
-}
-
 @keyframes mh-wheel { 60% { translate: 0 0.7em; opacity: 0.2; } }
-@keyframes mh-trail { 50% { transform: scaleY(0.45); } }
 
 .mh-scroll button:hover { color: #dfe4ff; }
 .mh-entering .mh-scroll { visibility: hidden; }
 
-/* ── Second screen: institutional events ── */
+/* ── Second screen: institutional events, on the same background as the other pages ── */
 .mh-events {
   display: flex;
   flex-direction: column;
@@ -284,13 +274,9 @@ button.mh-button { border-style: solid; }
   min-height: 100svh;
   padding: clamp(48px, 9vh, 100px) 0;
   overflow: hidden;
-  /* picks up the deep blue at the foot of the waves and fades back to daylight */
-  background: linear-gradient(#0b1366 0, #2a3cb4 130px, #aab6fb 340px, #eef0ff 620px, #fafaff 100%);
 }
 
 .mh-events section { padding-bottom: 0 !important; }
-.mh-events .content-card { background: rgba(255, 255, 255, 0.95) !important; box-shadow: 0 30px 80px rgba(8, 14, 90, 0.28); }
-.mh-events h2 { line-height: 1.15; }
 
 /* ── Loader ── */
 .mh-loader {
@@ -466,7 +452,6 @@ button.mh-button { border-style: solid; }
 }
 @keyframes mh-shine { 55%, 100% { translate: 100% 0; } }
 
-
 /* ── Narrow screens: copy on top, art underneath ── */
 @media (max-width: 899px) {
   .mh-hero { min-height: 780px; }
@@ -492,6 +477,5 @@ button.mh-button { border-style: solid; }
   .mh-pulse,
   .mh-bob,
   .mh-caret,
-  .mh-mouse::after,
-  .mh-trail { animation: none; }
+  .mh-mouse::after { animation: none; }
 }

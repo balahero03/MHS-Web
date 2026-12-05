@@ -24,15 +24,20 @@ const infinity = (
 )
 
 // at = centre on the design · size = font size on the design · intro = centre while loading, as a fraction of the screen
+// introOnly = shown on the loading screen, then drawn into the portal
 const formulas = [
     { id: 'gauss', at: [729, 147], size: 19.5, intro: [0.5, 0.17], body: typeset(markup.gauss), label: 'Integral of e to the minus x squared equals root pi' },
     { id: 'basel', at: [1149, 366], size: 18.5, intro: [0.77, 0.69], body: typeset(markup.basel), label: 'Sum of one over n squared equals pi squared over six' },
     { id: 'derivative', at: [643, 373], size: 13.5, intro: [0.23, 0.69], body: typeset(markup.derivative), label: 'Derivative of sine x equals cosine x' },
     { id: 'laplace', at: [1166, 182], size: 17, intro: [0.78, 0.31], body: typeset(markup.laplace), label: 'Laplacian of phi equals zero' },
-    { id: 'infinity', at: [622, 222], size: 68, intro: [0.23, 0.31], body: infinity, label: 'Infinity' }
+    { id: 'infinity', at: [622, 222], size: 68, intro: [0.23, 0.31], body: infinity, label: 'Infinity' },
+    { id: 'euler', at: [858, 300], size: 6, introSize: 21, intro: [0.5, 0.83], body: typeset(markup.euler), label: 'Euler identity', introOnly: true }
 ]
 
 const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map((f, k) => {
+    if (f.introOnly && settled) return null
+    const gone = f.introOnly && !loading
+
     const scale = stage.art.width / ART_W
 
     const home = {
@@ -46,7 +51,7 @@ const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map
     const intro = {
         left: stage.width * f.intro[0],
         top: stage.height * f.intro[1],
-        fontSize: f.size * (stage.narrow ? 0.9 : stage.unit * 1.6)
+        fontSize: (f.introSize ?? f.size) * (stage.narrow ? 0.9 : stage.unit * 1.6)
     }
     const delay = 0.2 + k * 0.35
 
@@ -55,10 +60,10 @@ const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map
             key={f.id}
             className={`mh-formula mh-formula-${f.id}`}
             initial={settled ? false : { ...intro, x: '-50%', y: '-50%', opacity: 0 }}
-            animate={{ ...(loading ? intro : home), x: '-50%', y: '-50%', opacity: 1 }}
+            animate={{ ...(loading ? intro : home), x: '-50%', y: '-50%', opacity: gone ? 0 : 1 }}
             transition={settled ? { duration: 0 } : {
                 default: { duration: 1.2, ease: [0.65, 0, 0.35, 1] },
-                opacity: { delay: loading ? delay : 0, duration: 0.3 }
+                opacity: { delay: loading ? delay : 0, duration: gone ? 1.1 : 0.3 }
             }}
         >
             {/* wipes in left to right, as if being written; the negative insets leave room for the hover glow */}
@@ -67,7 +72,7 @@ const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map
                 animate={{ clipPath: 'inset(-60% -40% -60% -40%)' }}
                 transition={{ delay, duration: 0.9, ease: 'easeInOut' }}
             >
-                <button type="button" onClick={() => onSelect(f.id)} aria-label={`${f.label}: show explanation`} aria-expanded={active === f.id}>
+                <button type="button" disabled={f.introOnly} onClick={() => onSelect(f.id)} aria-label={f.introOnly ? f.label : `${f.label}: show explanation`} aria-expanded={active === f.id}>
                     <span className="mh-float" style={{ animationDelay: `${k * -2.1}s` }} aria-hidden="true">{f.body}</span>
                 </button>
             </Motion.div>

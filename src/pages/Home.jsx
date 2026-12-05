@@ -60,7 +60,7 @@ const Home = () => {
     const [entering, setEntering] = useState(false)
     useEffect(() => {
         if (!entering) return
-        const timer = window.setTimeout(() => navigate('/about'), 900)
+        const timer = window.setTimeout(() => navigate('/society'), 900)
         return () => window.clearTimeout(timer)
     }, [entering, navigate])
 
@@ -68,7 +68,7 @@ const Home = () => {
         // leave "open in new tab" clicks to the browser
         if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return
         e?.preventDefault()
-        if (reduced) navigate('/about')
+        if (reduced) navigate('/society')
         else setEntering(true)
     }
 
@@ -155,7 +155,7 @@ const Home = () => {
                         A community for curious minds who see <em>beauty</em> in mathematics.
                     </Motion.p>
                     <Motion.div className="mh-actions" {...reveal(0.8)}>
-                        <Link to="/about" onClick={enterPortal} className="mh-button mh-button-solid">
+                        <Link to="/society" onClick={enterPortal} className="mh-button mh-button-solid">
                             <Play /> Explore Our Club
                         </Link>
                         <button type="button" onClick={explore} className="mh-button mh-button-ghost">
@@ -177,7 +177,6 @@ const Home = () => {
                     <button type="button" onClick={explore}>
                         <span className="mh-mouse" aria-hidden="true" />
                         Scroll to explore
-                        <span className="mh-trail" aria-hidden="true" />
                     </button>
                 </Motion.div>
 
