@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import { Globe, MapPin, ExternalLink, ChevronDown, LogIn } from 'lucide-react'
+import { Globe, MapPin, ExternalLink } from 'lucide-react'
 import './index.css'
 
 import GlobalBackground from './components/GlobalBackground'
@@ -13,12 +13,6 @@ import Home from './pages/Home'
 import Society from './pages/Society'
 import Blogs from './pages/Blogs'
 import Resources from './pages/Resources'
-import MentorDoubts from './pages/MentorDoubts'
-import MentorFeedback from './pages/MentorFeedback'
-import Login from './pages/Login'
-import MemberDashboard from './pages/MemberDashboard'
-import MentorDashboard from './pages/MentorDashboard'
-import OfficerDashboard from './pages/OfficerDashboard'
 
 const NavLink = ({ to, label, onClick }) => {
   const location = useLocation()
@@ -32,16 +26,12 @@ const NavLink = ({ to, label, onClick }) => {
 // Inner app — must be inside Router to use useLocation
 function AppInner() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [mentorMenuOpen, setMentorMenuOpen] = useState(false)
-  const [mobileMentorOpen, setMobileMentorOpen] = useState(false)
   const location = useLocation()
 
   // Close mobile nav on route change
   useEffect(() => {
     const resetTimer = window.setTimeout(() => {
       setMenuOpen(false)
-      setMentorMenuOpen(false)
-      setMobileMentorOpen(false)
     }, 0)
 
     return () => window.clearTimeout(resetTimer)
@@ -53,13 +43,9 @@ function AppInner() {
   }, [menuOpen])
 
   const close = () => setMenuOpen(false)
-  const currentLabel = location.pathname.startsWith('/mentor-connect')
-    ? 'Mentor Connect'
-    : location.pathname === '/login'
-      ? 'Login'
-      : location.pathname === '/'
-        ? 'Archive'
-        : (location.pathname === '/about' ? 'Society' : 'Library')
+  const currentLabel = location.pathname === '/'
+    ? 'Archive'
+    : (location.pathname === '/about' ? 'Society' : 'Library')
 
   return (
     <div className="app">
@@ -75,57 +61,11 @@ function AppInner() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="desktop-nav" style={{ position: 'relative' }}>
+          <nav className="desktop-nav">
             <ul className="nav-links">
               <NavLink to="/" label="Archive" />
               <NavLink to="/about" label="Society" />
               <NavLink to="/resources" label="Library" />
-              <li style={{ position: 'relative' }}>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    setMentorMenuOpen((open) => !open)
-                  }}
-                  className={location.pathname.startsWith('/mentor-connect') ? 'active' : ''}
-                  aria-expanded={mentorMenuOpen}
-                  aria-label="Mentor Connect"
-                >
-                  Mentor Connect <ChevronDown size={13} style={{ verticalAlign: 'middle', marginLeft: '4px' }} />
-                </a>
-                <AnimatePresence>
-                  {mentorMenuOpen && (
-                    <Motion.div
-                      className="mobile-nav-dropdown"
-                      initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                      transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-                      style={{ position: 'absolute', top: 'calc(100% + 14px)', right: '0', width: '240px' }}
-                    >
-                      <ul className="dropdown-list">
-                        <li>
-                          <Link to="/mentor-connect/doubts" onClick={() => setMentorMenuOpen(false)} className={`dropdown-item ${location.pathname === '/mentor-connect/doubts' ? 'active' : ''}`}>
-                            <div className="dropdown-circle" style={{ background: 'var(--math-blue)' }}>
-                              <Globe size={14} />
-                            </div>
-                            <span className="dropdown-label">Ask a Doubt</span>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link to="/mentor-connect/feedback" onClick={() => setMentorMenuOpen(false)} className={`dropdown-item ${location.pathname === '/mentor-connect/feedback' ? 'active' : ''}`}>
-                            <div className="dropdown-circle" style={{ background: 'var(--math-green)' }}>
-                              <MapPin size={14} />
-                            </div>
-                            <span className="dropdown-label">Give Feedback</span>
-                          </Link>
-                        </li>
-                      </ul>
-                    </Motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-              <NavLink to="/login" label="Login" />
             </ul>
           </nav>
 
@@ -196,8 +136,7 @@ function AppInner() {
               {[
                 { to: "/", label: "Archive", color: "var(--math-blue)", icon: <Globe size={14} /> },
                 { to: "/about", label: "Society", color: "var(--math-green)", icon: <MapPin size={14} /> },
-                { to: "/resources", label: "Library", color: "var(--math-purple)", icon: <ExternalLink size={14} /> },
-                { to: "/login", label: "Login", color: "var(--math-orange)", icon: <LogIn size={14} /> }
+                { to: "/resources", label: "Library", color: "var(--math-purple)", icon: <ExternalLink size={14} /> }
               ].map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} onClick={close} className={`dropdown-item ${location.pathname === item.to ? 'active' : ''}`}>
@@ -208,42 +147,6 @@ function AppInner() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <button
-                  className="dropdown-item"
-                  onClick={() => setMobileMentorOpen((open) => !open)}
-                  aria-expanded={mobileMentorOpen}
-                  aria-label="Mentor Connect"
-                  style={{ width: '100%', border: 'none', background: 'transparent', cursor: 'pointer' }}
-                >
-                  <div className="dropdown-circle" style={{ background: 'var(--secondary)' }}>
-                    <ChevronDown size={14} />
-                  </div>
-                  <span className="dropdown-label">Mentor Connect</span>
-                </button>
-              </li>
-              {mobileMentorOpen && (
-                <li>
-                  <ul className="dropdown-list" style={{ paddingLeft: '8px' }}>
-                    <li>
-                      <Link to="/mentor-connect/doubts" onClick={close} className={`dropdown-item ${location.pathname === '/mentor-connect/doubts' ? 'active' : ''}`}>
-                        <div className="dropdown-circle" style={{ background: 'var(--math-blue)' }}>
-                          <Globe size={14} />
-                        </div>
-                        <span className="dropdown-label">Ask a Doubt</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/mentor-connect/feedback" onClick={close} className={`dropdown-item ${location.pathname === '/mentor-connect/feedback' ? 'active' : ''}`}>
-                        <div className="dropdown-circle" style={{ background: 'var(--math-green)' }}>
-                          <MapPin size={14} />
-                        </div>
-                        <span className="dropdown-label">Give Feedback</span>
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
-              )}
             </ul>
           </Motion.div>
         )}
@@ -257,27 +160,18 @@ function AppInner() {
             <Route path="/about" element={<Society />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/resources" element={<Resources />} />
-            <Route path="/mentor-connect/doubts" element={<MentorDoubts />} />
-            <Route path="/mentor-connect/feedback" element={<MentorFeedback />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/dashboard/member" element={<MemberDashboard />} />
-            <Route path="/dashboard/mentor" element={<MentorDashboard />} />
-            <Route path="/dashboard/officer" element={<OfficerDashboard />} />
           </Routes>
         </AnimatePresence>
       </main>
 
       {/* ── Footer ───────────────────────────────────────────────── */}
-      {location.pathname !== '/login' && location.pathname !== '/about' && !location.pathname.startsWith('/dashboard') && (
+      {location.pathname !== '/about' && (
         <footer className="main-footer">
           <div className="container footer-content-container">
             <ul className="nav-links" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
               <li><Link to="/">Archive</Link></li>
               <li><Link to="/about">Society</Link></li>
               <li><Link to="/resources">Library</Link></li>
-              <li><Link to="/mentor-connect/doubts">Ask a Doubt</Link></li>
-              <li><Link to="/mentor-connect/feedback">Give Feedback</Link></li>
-              <li><Link to="/login">Login</Link></li>
             </ul>
           </div>
 
