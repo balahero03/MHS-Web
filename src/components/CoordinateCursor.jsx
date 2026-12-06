@@ -57,10 +57,11 @@ const CoordinateCursor = () => {
             {/* Coordinates Display */}
             <Motion.div
                 className="cursor-coords"
-                animate={{ x: mousePos.x + 20, y: mousePos.y + 20 }}
-                style={{ position: 'fixed', fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: '800', color: 'var(--primary)', background: 'rgba(255,255,255,0.8)', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border)', backdropFilter: 'blur(5px)' }}
+                animate={{ x: mousePos.x + 18, y: mousePos.y + 18 }}
+                transition={{ type: 'spring', stiffness: 700, damping: 45 }}
+                style={{ position: 'fixed', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.02em', color: '#0b1a52', background: '#ffffff', padding: '5px 10px', borderRadius: '8px', border: '1px solid #c9d2f0', boxShadow: '0 6px 18px rgba(11, 26, 82, 0.14)' }}
             >
-                (x:{mousePos.x.toString().padStart(4, '0')}, y:{mousePos.y.toString().padStart(4, '0')})
+                x {mousePos.x} · y {mousePos.y}
             </Motion.div>
         </div>
     )

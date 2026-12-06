@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion as Motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion as Motion } from 'framer-motion'
 import { Globe, MapPin, ExternalLink, ArrowRight, Sparkles } from 'lucide-react'
 import './index.css'
 
@@ -205,7 +205,9 @@ function AppInner() {
 function App() {
   return (
     <Router>
+      <MotionConfig reducedMotion="user">
       <AppInner />
+    </MotionConfig>
     </Router>
   )
 }

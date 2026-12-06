@@ -881,3 +881,11 @@ header .brand .mhs-tri-logo { width: 30px !important; height: auto !important; }
 @media (max-width: 480px) {
   .brand-name { display: none; }
 }
+
+/* keyboard focus is always visible */
+:focus-visible { outline: 3px solid #1d3fe0; outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -32,7 +32,11 @@
 }
 
 .mh-formula .katex { font-size: 1em; }
-.mh-formula .mh-float { display: block; animation: mh-float 10s ease-in-out infinite; }
+.mh-formula .mh-float { display: block; opacity: var(--tone, 1); animation: mh-float 10s ease-in-out infinite; transition: opacity 1.2s ease; }
+.mh-loading .mh-formula .mh-float,
+.mh-formula button:hover .mh-float,
+.mh-formula button:focus-visible .mh-float,
+.mh-formula button[aria-expanded='true'] .mh-float { opacity: 1; transition-duration: 0.3s; }
 .mh-formula svg { display: block; filter: drop-shadow(0 0.08em 0.08em rgba(40, 50, 170, 0.3)); }
 
 /* ── Copy (sizes are design pixels × --u) ── */
@@ -40,7 +44,8 @@
   position: absolute;
   z-index: 3;
   left: 4.4%;
-  top: 20.5%;
+  top: 50%;
+  translate: 0 -50%;
   pointer-events: none;
 }
 
@@ -49,8 +54,8 @@
   align-items: center;
   gap: calc(var(--u) * 14);
   margin-bottom: calc(var(--u) * 18);
-  color: #2c3690;
-  font-size: max(11px, calc(var(--u) * 10.5));
+  color: #1f2a80;
+  font-size: max(13px, calc(var(--u) * 12));
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -93,18 +98,20 @@
   width: 0.055em;
   height: 0.86em;
   background: #5636e0;
-  animation: mh-blink 1.1s steps(1) infinite;
+  animation: mh-blink 1.1s steps(1) 5, mh-fade 0.4s ease 5.5s forwards;
 }
 
 @keyframes mh-blink { 50% { opacity: 0; } }
+@keyframes mh-fade { to { opacity: 0; } }
 .mh-loading .mh-caret { visibility: hidden; }
 
 .mh-lead {
-  max-width: calc(max(var(--u), 0.85px) * 345);
+  max-width: calc(max(var(--u), 0.85px) * 430);
   margin: calc(var(--u) * 16) 0 calc(var(--u) * 28);
-  color: #111c5c;
-  font-size: max(15px, calc(var(--u) * 18.5));
-  line-height: 1.45;
+  color: #1b2670;
+  font-size: max(17px, calc(var(--u) * 23));
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .mh-lead em { color: #2f2bd9; font-weight: 700; }
@@ -167,8 +174,8 @@ button.mh-button { border-style: solid; }
   padding: 6px 18px max(14px, calc(var(--u) * 18));
   border: 0;
   background: none;
-  color: #3a4590;
-  font: 500 max(11px, calc(var(--u) * 10)) 'Inter', var(--font-main);
+  color: #2a3480;
+  font: 500 max(13px, calc(var(--u) * 12)) 'Inter', var(--font-main);
   letter-spacing: 0.2em;
   cursor: pointer;
   pointer-events: auto;
@@ -319,12 +326,12 @@ button.mh-button { border-style: solid; }
 /* ── Narrow screens: copy on top, equations underneath ── */
 @media (max-width: 899px) {
   .mh-hero { min-height: 780px; }
-  .mh-copy { left: 20px; right: 20px; top: 96px; }
-  .mh-eyebrow { gap: 10px; margin-bottom: 14px; font-size: 10px; letter-spacing: 0.26em; }
+  .mh-copy { left: 20px; right: 20px; top: 96px; translate: none; }
+  .mh-eyebrow { gap: 10px; margin-bottom: 14px; font-size: 13px; letter-spacing: 0.2em; }
   .mh-eyebrow svg { width: 20px; height: 20px; }
   .mh-eyebrow i { display: none; }
   .mh-hero .mh-title { font-size: clamp(2.4rem, 12.4vw, 4.8rem) !important; }
-  .mh-lead { max-width: 340px; margin: 14px 0 22px; }
+  .mh-lead { max-width: 360px; font-size: 18px; margin: 14px 0 22px; }
   .mh-actions { gap: 10px; }
   .mh-button { height: 46px; padding: 0 20px; min-width: 0; }
 }
