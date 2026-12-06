@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { motion as Motion } from 'framer-motion'
 
-// `below` names an element the cursor stays out of: it only appears underneath its bottom edge
-const CoordinateCursor = ({ below }) => {
-    const [edge, setEdge] = useState(0)
+const CoordinateCursor = () => {
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
     const [isHovering, setIsHovering] = useState(false)
     const [isTouch] = useState(() => (typeof window !== 'undefined' ? window.matchMedia('(pointer: coarse)').matches : true))
@@ -21,35 +19,21 @@ const CoordinateCursor = ({ below }) => {
             }
         }
 
-        const measure = () => {
-            const area = below && document.querySelector(below)
-            setEdge(area ? Math.max(area.getBoundingClientRect().bottom, 0) : 0)
-        }
-        // pages fade in after the route changes, so measure once they are in place too
-        const frame = requestAnimationFrame(measure)
-
-        window.addEventListener('scroll', measure, { passive: true })
-        window.addEventListener('resize', measure)
-        window.addEventListener('mousemove', measure)
         window.addEventListener('mousemove', handleMouseMove)
         document.addEventListener('mouseover', handleMouseEnter)
 
         return () => {
-            cancelAnimationFrame(frame)
-            window.removeEventListener('scroll', measure)
-            window.removeEventListener('resize', measure)
-            window.removeEventListener('mousemove', measure)
             window.removeEventListener('mousemove', handleMouseMove)
             document.removeEventListener('mouseover', handleMouseEnter)
         }
-    }, [below])
+    }, [])
 
     // nothing to show until the pointer has actually moved
-    if (isTouch || (mousePos.x === 0 && mousePos.y === 0) || mousePos.y < edge) return null
+    if (isTouch || (mousePos.x === 0 && mousePos.y === 0)) return null
 
 
     return (
-        <div className="coordinate-cursor-container" style={{ pointerEvents: 'none', position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 9999, clipPath: edge ? `inset(${edge}px 0 0 0)` : undefined }}>
+        <div className="coordinate-cursor-container" style={{ pointerEvents: 'none', position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 9999 }}>
             {/* Crosshair Vertical */}
             <Motion.div
                 className="cursor-crosshair cursor-v"

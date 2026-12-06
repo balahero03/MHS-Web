@@ -51,9 +51,8 @@ function AppInner() {
   return (
     <div className="app">
       <ScrollToTop />
-      {/* on the home page the hero covers both: they show from the second screen down */}
       <GlobalBackground />
-      <CoordinateCursor below={isHome ? '.mh-hero' : undefined} />
+      <CoordinateCursor />
 
       {/* ── Header ──────────────────────────────────────────────── */}
       <header className={isHome ? 'header-home' : ''}>

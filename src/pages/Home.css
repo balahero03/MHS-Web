@@ -6,51 +6,17 @@
   min-height: 600px;
   overflow: hidden;
   color: #0a1560;
-  background:
-    radial-gradient(ellipse at 68% 42%, rgba(255, 255, 255, 0.95) 0%, transparent 34%),
-    radial-gradient(ellipse at 100% 45%, rgba(176, 186, 255, 0.75) 0%, transparent 48%),
-    linear-gradient(165deg, #fafaff 0%, #eceeff 40%, #d8dcff 72%, #b9c1fb 100%);
   font-family: 'Inter', var(--font-main);
+  /* the page background below (white with a faint grid), without its floating symbols */
+  background-color: var(--bg-white);
+  background-image:
+    linear-gradient(rgba(226, 232, 240, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.3) 1px, transparent 1px);
+  background-size: 50px 50px;
 }
 
-/* ── Artwork ── */
-.mh-art {
-  position: absolute;
-}
+.mh-bursts { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 
-.mh-fill {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.mh-picture { position: absolute; }
-.mh-light { mix-blend-mode: screen; }
-
-.mh-bob {
-  transform-box: fill-box;
-  animation: mh-bob 11s ease-in-out infinite;
-}
-
-@keyframes mh-bob { 50% { translate: 0 -1.2%; } }
-
-.mh-pulse {
-  opacity: 0.55;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mh-pulse 4.5s ease-in-out infinite;
-}
-
-.mh-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mh-twinkle 3.2s ease-in-out infinite;
-}
-
-@keyframes mh-pulse { 50% { opacity: 0.15; transform: scale(1.3); } }
-@keyframes mh-twinkle { 50% { opacity: 0.05; transform: scale(0.5); } }
 @keyframes mh-float { 50% { translate: 0 -9%; } }
 
 /* ── Formulas ── */
@@ -68,15 +34,6 @@
 .mh-formula .katex { font-size: 1em; }
 .mh-formula .mh-float { display: block; animation: mh-float 10s ease-in-out infinite; }
 .mh-formula svg { display: block; filter: drop-shadow(0 0.08em 0.08em rgba(40, 50, 170, 0.3)); }
-
-/* these two sit on a darker part of the artwork */
-.mh-formula-basel,
-.mh-formula-laplace {
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(22, 32, 140, 0.9), 0 0 14px rgba(45, 55, 190, 0.75);
-}
-
-.mh-loading .mh-formula { color: #22309a; text-shadow: none; }
 
 /* ── Copy (sizes are design pixels × --u) ── */
 .mh-copy {
@@ -190,28 +147,6 @@ button.mh-button { border-style: solid; }
 
 .mh-button:hover { translate: 0 -3px; box-shadow: 0 16px 34px rgba(40, 40, 225, 0.35); }
 
-.mh-card {
-  position: absolute;
-  z-index: 3;
-  left: 3.9%;
-  bottom: calc(var(--u) * 40);
-  width: calc(var(--u) * 200);
-  padding: calc(var(--u) * 16);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: calc(var(--u) * 18);
-  background: rgba(236, 238, 255, 0.72);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 14px 40px rgba(40, 50, 160, 0.16);
-  color: #232d78;
-  line-height: 1.4;
-}
-
-.mh-card div { display: flex; align-items: center; gap: calc(var(--u) * 12); margin-bottom: calc(var(--u) * 14); }
-.mh-card svg { flex-shrink: 0; width: calc(var(--u) * 30); height: calc(var(--u) * 30); color: #3547b8; }
-.mh-card p { font-size: calc(var(--u) * 10.5); }
-.mh-card strong { display: block; font-size: calc(var(--u) * 17); color: #07124f; }
-.mh-card small { font-size: calc(var(--u) * 9.5); }
-
 /* ── Scroll cue ── */
 .mh-scroll {
   position: absolute;
@@ -232,10 +167,9 @@ button.mh-button { border-style: solid; }
   padding: 6px 18px max(14px, calc(var(--u) * 18));
   border: 0;
   background: none;
-  color: #ffffff;
+  color: #3a4590;
   font: 500 max(11px, calc(var(--u) * 10)) 'Inter', var(--font-main);
   letter-spacing: 0.2em;
-  text-shadow: 0 1px 8px rgba(8, 14, 90, 0.9);
   cursor: pointer;
   pointer-events: auto;
 }
@@ -244,7 +178,7 @@ button.mh-button { border-style: solid; }
   position: relative;
   width: 1.5em;
   height: 2.4em;
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid #3a4590;
   border-radius: 1em;
 }
 
@@ -257,14 +191,13 @@ button.mh-button { border-style: solid; }
   height: 0.5em;
   margin-left: -1px;
   border-radius: 2px;
-  background: #ffffff;
+  background: #3a4590;
   animation: mh-wheel 2.4s ease-in-out infinite;
 }
 
 @keyframes mh-wheel { 60% { translate: 0 0.7em; opacity: 0.2; } }
 
-.mh-scroll button:hover { color: #dfe4ff; }
-.mh-entering .mh-scroll { visibility: hidden; }
+.mh-scroll button:hover { color: #1230d8; }
 
 /* ── Second screen: institutional events, on the same background as the other pages ── */
 .mh-events {
@@ -324,44 +257,12 @@ button.mh-button { border-style: solid; }
 }
 
 /* While loading everything on screen is vector-sharp; the artwork then opens out from the doorway */
-.mh-art {
-  clip-path: circle(150% at 68.7% 46%);
-  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.35, 1);
-}
 
 .mh-loading { overflow: hidden; }
-.mh-loading .mh-art { clip-path: circle(0% at 68.7% 46%); transition: none; }
-.mh-loading .mh-particles { opacity: 0; }
 .mh-loading header { opacity: 0; pointer-events: none; }
 .mh-loading .mobile-nav-dropdown { display: none; }
 
-.mh-loading .mh-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(60, 76, 220, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(60, 76, 220, 0.09) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(circle, #000, transparent 75%);
-  mask-image: radial-gradient(circle, #000, transparent 75%);
-}
-
-.mh-loader-orbits {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(560px, 92vw);
-  translate: -50% -50%;
-  pointer-events: none;
-}
-
-/* ── Interaction ── */
-.mh-world,
-.mh-layer { position: absolute; inset: 0; }
-
 /* particles sit above the art but never block clicks */
-.mh-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .mh-formula { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -10px); }
 
@@ -385,46 +286,7 @@ button.mh-button { border-style: solid; }
   text-shadow: 0 0 8px #ffffff, 0 0 20px #6a62ff;
 }
 
-.mh-formula-basel button:hover,
-.mh-formula-basel button[aria-expanded='true'],
-.mh-formula-laplace button:hover,
-.mh-formula-laplace button[aria-expanded='true'] { text-shadow: 0 0 6px #2a2fd0, 0 0 18px #4a44f0; }
-
 .mh-loading .mh-formula button { pointer-events: none; }
-
-.mh-spot {
-  position: absolute;
-  z-index: 1;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-
-.mh-spot-pi:hover,
-.mh-spot-pi[aria-expanded='true'] { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent); }
-
-.mh-spot-portal { border-radius: 50% 50% 8px 8px / 28% 28% 8px 8px; transition: box-shadow 0.4s ease; }
-.mh-spot-portal:hover,
-.mh-spot-portal:focus-visible { box-shadow: 0 0 45px 12px rgba(255, 255, 255, 0.75), inset 0 0 40px rgba(180, 180, 255, 0.55); }
-
-.mh-spot-portal span {
-  position: absolute;
-  left: 50%;
-  bottom: 12%;
-  translate: -50% 8px;
-  padding: 7px 16px;
-  border-radius: 100px;
-  background: #ffffff;
-  color: #1a1fb0;
-  font: 700 0.75rem 'Inter', var(--font-main);
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.25s ease, translate 0.25s ease;
-}
-
-.mh-spot-portal:hover span,
-.mh-spot-portal:focus-visible span { opacity: 1; translate: -50% 0; }
 
 .mh-popover { position: absolute; z-index: 5; }
 .mh-popover > div { position: relative; padding: 18px 20px; border-radius: 18px; background: rgba(255, 255, 255, 0.94); border: 1px solid #dfe3fb; box-shadow: 0 24px 60px rgba(20, 30, 140, 0.28); backdrop-filter: blur(14px); }
@@ -433,13 +295,6 @@ button.mh-button { border-style: solid; }
 .mh-popover button { position: absolute; top: 12px; right: 12px; display: flex; border: 0; background: none; color: #3b447e; cursor: pointer; }
 
 /* flying through the doorway */
-.mh-world { transition: scale 0.9s cubic-bezier(0.6, 0, 0.9, 0.4); }
-.mh-entering .mh-world { scale: 6; }
-.mh-flash { position: absolute; inset: 0; z-index: 8; background: #f4f5ff; opacity: 0; pointer-events: none; transition: opacity 0.45s ease 0.45s; }
-.mh-entering .mh-flash { opacity: 1; }
-.mh-entering .mh-copy,
-.mh-entering .mh-card,
-.mh-entering .mh-popover { visibility: hidden; }
 
 .mh-button-solid { position: relative; overflow: hidden; }
 .mh-button-solid::after {
@@ -452,10 +307,18 @@ button.mh-button { border-style: solid; }
 }
 @keyframes mh-shine { 55%, 100% { translate: 100% 0; } }
 
-/* ── Narrow screens: copy on top, art underneath ── */
+.mh-loader-orbits {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(560px, 92vw);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* ── Narrow screens: copy on top, equations underneath ── */
 @media (max-width: 899px) {
   .mh-hero { min-height: 780px; }
-  .mh-art { -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
   .mh-copy { left: 20px; right: 20px; top: 96px; }
   .mh-eyebrow { gap: 10px; margin-bottom: 14px; font-size: 10px; letter-spacing: 0.26em; }
   .mh-eyebrow svg { width: 20px; height: 20px; }
@@ -464,18 +327,11 @@ button.mh-button { border-style: solid; }
   .mh-lead { max-width: 340px; margin: 14px 0 22px; }
   .mh-actions { gap: 10px; }
   .mh-button { height: 46px; padding: 0 20px; min-width: 0; }
-  .mh-card { display: none; }
-  .mh-formula-basel,
-  .mh-formula-laplace { display: none; }
-  .mh-loading .mh-formula { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mh-twinkle,
   .mh-formula .mh-float,
   .mh-button-solid::after,
-  .mh-pulse,
-  .mh-bob,
   .mh-caret,
   .mh-mouse::after { animation: none; }
 }

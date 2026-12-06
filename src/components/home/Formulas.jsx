@@ -23,15 +23,16 @@ const infinity = (
     </svg>
 )
 
-// at = centre on the design · size = font size on the design · intro = centre while loading, as a fraction of the screen
-// introOnly = shown on the loading screen, then drawn into the portal
+// at = centre on the design · size = font size on the design · narrow = centre as a fraction of the hero and font size in px on phones
+// intro = centre while loading, as a fraction of the screen · introSize = font size while loading
+// introOnly = shown on the loading screen, then fades away
 const formulas = [
-    { id: 'gauss', at: [729, 147], size: 19.5, intro: [0.5, 0.17], body: typeset(markup.gauss), label: 'Integral of e to the minus x squared equals root pi' },
-    { id: 'basel', at: [1149, 366], size: 18.5, intro: [0.77, 0.69], body: typeset(markup.basel), label: 'Sum of one over n squared equals pi squared over six' },
-    { id: 'derivative', at: [643, 373], size: 13.5, intro: [0.23, 0.69], body: typeset(markup.derivative), label: 'Derivative of sine x equals cosine x' },
-    { id: 'laplace', at: [1166, 182], size: 17, intro: [0.78, 0.31], body: typeset(markup.laplace), label: 'Laplacian of phi equals zero' },
-    { id: 'infinity', at: [622, 222], size: 68, intro: [0.23, 0.31], body: infinity, label: 'Infinity' },
-    { id: 'euler', at: [858, 300], size: 6, introSize: 21, intro: [0.5, 0.83], body: typeset(markup.euler), label: 'Euler identity', introOnly: true }
+    { id: 'gauss', at: [905, 190], size: 31, narrow: [0.52, 0.62, 21], intro: [0.5, 0.17], introSize: 19.5, body: typeset(markup.gauss), label: 'Integral of e to the minus x squared equals root pi' },
+    { id: 'basel', at: [990, 520], size: 30, narrow: [0.62, 0.86, 21], intro: [0.77, 0.69], introSize: 18.5, body: typeset(markup.basel), label: 'Sum of one over n squared equals pi squared over six' },
+    { id: 'derivative', at: [790, 395], size: 22, narrow: [0.3, 0.74, 16], intro: [0.23, 0.69], introSize: 13.5, body: typeset(markup.derivative), label: 'Derivative of sine x equals cosine x' },
+    { id: 'laplace', at: [1130, 330], size: 25, narrow: [0.74, 0.74, 17], intro: [0.78, 0.31], introSize: 17, body: typeset(markup.laplace), label: 'Laplacian of phi equals zero' },
+    { id: 'infinity', at: [1120, 110], size: 74, narrow: [0.18, 0.63, 46], intro: [0.23, 0.31], introSize: 68, body: infinity, label: 'Infinity' },
+    { id: 'euler', at: [850, 300], size: 6, narrow: [0.5, 0.9, 6], introSize: 21, intro: [0.5, 0.83], body: typeset(markup.euler), label: 'Euler identity', introOnly: true }
 ]
 
 const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map((f, k) => {
@@ -40,18 +41,14 @@ const Formulas = ({ loading, settled, stage, active, onSelect }) => formulas.map
 
     const scale = stage.art.width / ART_W
 
-    const home = {
-        left: stage.art.left + f.at[0] * scale,
-        top: stage.art.top + f.at[1] * scale,
-        fontSize: f.size * scale
-    }
-    // on squarer screens the infinity sign would otherwise slide under the headline
-    if (f.id === 'infinity' && !stage.narrow) home.left = Math.max(home.left, stage.width * 0.044 + 580 * stage.unit)
+    const home = stage.narrow
+        ? { left: stage.width * f.narrow[0], top: stage.height * f.narrow[1], fontSize: f.narrow[2] }
+        : { left: stage.art.left + f.at[0] * scale, top: stage.art.top + f.at[1] * scale, fontSize: f.size * scale }
 
     const intro = {
         left: stage.width * f.intro[0],
         top: stage.height * f.intro[1],
-        fontSize: (f.introSize ?? f.size) * (stage.narrow ? 0.9 : stage.unit * 1.6)
+        fontSize: f.introSize * (stage.narrow ? 0.9 : stage.unit * 1.6)
     }
     const delay = 0.2 + k * 0.35
 

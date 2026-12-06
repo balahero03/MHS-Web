@@ -1,15 +1,12 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { motion as Motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowDown, Play, Sparkle, Users } from 'lucide-react'
-import Scene from '../components/home/Scene'
+import { ArrowDown, Play, Sparkle } from 'lucide-react'
 import { layout } from '../components/home/stage'
 import Formulas from '../components/home/Formulas'
-import Hotspots from '../components/home/Hotspots'
-import Particles from '../components/home/Particles'
 import Popover from '../components/home/Popover'
+import ClickBursts from '../components/home/ClickBursts'
 import InstitutionalEvents from '../components/InstitutionalEvents'
-import { ART_W, spots } from '../components/home/stage'
 import './Home.css'
 
 const INTRO_MS = 3600
@@ -56,29 +53,12 @@ const Home = () => {
         e.currentTarget.style.setProperty('--py', ((e.clientY - box.top) / box.height - 0.5).toFixed(3))
     }
 
-    const navigate = useNavigate()
-    const [entering, setEntering] = useState(false)
-    useEffect(() => {
-        if (!entering) return
-        const timer = window.setTimeout(() => navigate('/society'), 900)
-        return () => window.clearTimeout(timer)
-    }, [entering, navigate])
-
-    const enterPortal = (e) => {
-        // leave "open in new tab" clicks to the browser
-        if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return
-        e?.preventDefault()
-        if (reduced) navigate('/society')
-        else setEntering(true)
-    }
-
     const [popover, setPopover] = useState(null)
     const closePopover = useCallback(() => setPopover(null), [])
     const select = (id) => {
-        if (id === 'portal') return enterPortal()
         if (popover?.id === id) return closePopover()
         const hero = heroRef.current.getBoundingClientRect()
-        const target = heroRef.current.querySelector(id === 'pi' ? '.mh-spot-pi' : `.mh-formula-${id}`)
+        const target = heroRef.current.querySelector(`.mh-formula-${id}`)
         const box = target.getBoundingClientRect()
         setPopover({ id, anchor: { x: box.left - hero.left + box.width / 2, top: box.top - hero.top, bottom: box.bottom - hero.top } })
     }
@@ -87,11 +67,6 @@ const Home = () => {
     const explore = () => {
         closePopover()
         eventsRef.current.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-    }
-
-    // the doorway, in pixels, so the zoom heads straight into it
-    const door = stage && {
-        transformOrigin: `${stage.art.left + (spots.portal.box[0] + 90) * stage.art.width / ART_W}px ${stage.art.top + 330 * stage.art.width / ART_W}px`
     }
 
     useEffect(() => {
@@ -122,15 +97,8 @@ const Home = () => {
 
     return (
         <div className="home-page">
-            <section className={`mh-hero${entering ? ' mh-entering' : ''}`} ref={heroRef} onPointerMove={follow} style={{ '--u': `${stage?.unit ?? 1}px` }}>
-                <div className="mh-world" style={door || undefined}>
-                    <div className="mh-layer">
-                        {stage && <Scene stage={stage} />}
-                        <Particles />
-                        {stage && !loading && <Hotspots stage={stage} active={popover?.id} onSelect={select} />}
-                        {stage && <Formulas loading={loading} settled={settled} stage={stage} active={popover?.id} onSelect={select} />}
-                    </div>
-                </div>
+            <section className="mh-hero" ref={heroRef} onPointerMove={follow} style={{ '--u': `${stage?.unit ?? 1}px` }}>
+                {stage && <Formulas loading={loading} settled={settled} stage={stage} active={popover?.id} onSelect={select} />}
 
                 <div className="mh-copy">
                     <Motion.div className="mh-eyebrow" {...reveal(0.3)}>
@@ -155,7 +123,7 @@ const Home = () => {
                         A community for curious minds who see <em>beauty</em> in mathematics.
                     </Motion.p>
                     <Motion.div className="mh-actions" {...reveal(0.8)}>
-                        <Link to="/society" onClick={enterPortal} className="mh-button mh-button-solid">
+                        <Link to="/society" className="mh-button mh-button-solid">
                             <Play /> Explore Our Club
                         </Link>
                         <button type="button" onClick={explore} className="mh-button mh-button-ghost">
@@ -164,15 +132,6 @@ const Home = () => {
                     </Motion.div>
                 </div>
 
-                <Motion.aside className="mh-card" {...reveal(1)}>
-                    <div>
-                        <Users />
-                        <p>Join a community of problem solvers, dreamers and innovators.</p>
-                    </div>
-                    <strong>MHS</strong>
-                    <small>Mathematics Honor Society</small>
-                </Motion.aside>
-
                 <Motion.div className="mh-scroll" {...reveal(1.2)}>
                     <button type="button" onClick={explore}>
                         <span className="mh-mouse" aria-hidden="true" />
@@ -180,14 +139,15 @@ const Home = () => {
                     </button>
                 </Motion.div>
 
+                <ClickBursts />
+
                 {popover && stage && <Popover key={popover.id} {...popover} stage={stage} onClose={closePopover} />}
-                <div className="mh-flash" aria-hidden="true" />
 
                 <AnimatePresence>
                     {loading && (
                         <Motion.div className="mh-loader" exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }}>
                             <svg className="mh-loader-orbits" viewBox="-200 -200 400 400" aria-hidden="true">
-                                {[[182, 66, -18], [150, 150, 0], [182, 66, 42]].map(([rx, ry, angle], k) => (
+                                {[[182, 66, -18], [150, 150, 0], [182, 66, 42], [66, 182, 0]].map(([rx, ry, angle], k) => (
                                     <g key={k} transform={`rotate(${angle})`} fill="none">
                                         <Motion.ellipse
                                             rx={rx} ry={ry} stroke="#5b6bf0" strokeOpacity="0.35" strokeWidth="1"

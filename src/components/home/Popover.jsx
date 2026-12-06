@@ -8,7 +8,7 @@ const WIDTH = 290
 const Popover = ({ id, anchor, stage, onClose }) => {
     useEffect(() => {
         const key = (e) => e.key === 'Escape' && onClose()
-        const outside = (e) => !e.target.closest('.mh-popover, .mh-formula, .mh-spot') && onClose()
+        const outside = (e) => !e.target.closest('.mh-popover, .mh-formula') && onClose()
         window.addEventListener('keydown', key)
         window.addEventListener('pointerdown', outside)
         return () => {
