@@ -31,4 +31,15 @@ export default defineConfig([
     files: ['api/**/*.js', 'vite.config.js'],
     languageOptions: { globals: globals.node },
   },
+  {
+    // SQL injection guard: values reach Postgres only through sql`... ${value}` (sent as parameters).
+    // The string-building forms are refused, so nobody can paste visitor input into a query.
+    files: ['api/**/*.js'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        { selector: "MemberExpression[object.name='sql'][property.name=/^(unsafe|query)$/]", message: 'Use the sql`...` tagged template so every value is a parameter.' },
+        { selector: "CallExpression[callee.name='sql']", message: 'Call sql only as a tagged template: sql`... ${value}`.' }
+      ],
+    },
+  },
 ])

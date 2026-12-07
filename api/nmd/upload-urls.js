@@ -6,10 +6,13 @@ import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
 import { json, readJson, route } from '../_lib/http.js'
 import { checkUploadRequest } from '../_lib/rules.js'
+import { rateLimit } from '../_lib/limits.js'
 import { uploadForm } from '../_lib/storage.js'
 
 async function uploadUrls(request) {
     const body = await readJson(request)
+    // a team needs one set of links, a few more if it retries; this stops anyone filling the bucket
+    await rateLimit(request, 'upload-urls', 20, 60, 'Too many upload attempts from your connection. Please try again in an hour.')
     const { files, error } = checkUploadRequest(body)
     if (error) return json({ error }, 400)
 

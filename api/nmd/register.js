@@ -6,6 +6,7 @@ import { uploads } from '../../src/data/symposium.js'
 import { sql } from '../_lib/db.js'
 import { json, readJson, route } from '../_lib/http.js'
 import { checkRegistration } from '../_lib/rules.js'
+import { rateLimit } from '../_lib/limits.js'
 import { describe } from '../_lib/storage.js'
 
 // what each unique index means for the visitor
@@ -20,6 +21,7 @@ const duplicates = {
 
 async function register(request) {
     const body = await readJson(request)
+    await rateLimit(request, 'register', 10, 60, 'Too many registration attempts from your connection. Please try again in an hour.')
     // filled only by bots: answer as if it worked and store nothing
     if (body?.website) return json({ ok: true })
 
