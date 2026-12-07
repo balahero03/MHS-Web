@@ -164,3 +164,6 @@ button.adm-stat:hover { border-color: #9fb0e6; }
   .adm-action > div { margin-left: 0; width: 100%; }
   .adm-action > div .adm-btn { flex: 1; }
 }
+
+/* why a button is unavailable: check-in needs a verified payment */
+.adm-action-why { flex-basis: 100%; text-align: right; font-size: 0.76rem; color: var(--text-dim); }

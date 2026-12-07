@@ -249,6 +249,8 @@ const TeamPanel = ({ team, onClose, onChanged, onDeleted, onExpired }) => {
     const [file, setFile] = useState(null)
     const [busy, setBusy] = useState('')
     const [error, setError] = useState('')
+    const verified = team.paymentStatus === 'verified'
+    const arrived = Boolean(team.checkedInAt)
 
     useEffect(() => {
         const onKey = (e) => {
@@ -317,7 +319,8 @@ const TeamPanel = ({ team, onClose, onChanged, onDeleted, onExpired }) => {
                         />
                     ) : (
                         <>
-                            {/* the two jobs organisers do most: check the payment, mark arrival */}
+                            {/* the two jobs organisers do most: check the payment, mark arrival.
+                                only a verified team can be checked in, and an arrived team keeps its verified payment */}
                             <div className="adm-actions">
                                 <div className="adm-action">
                                     <span>Payment</span>
@@ -329,16 +332,17 @@ const TeamPanel = ({ team, onClose, onChanged, onDeleted, onExpired }) => {
                                             </button>
                                         )}
                                         {team.paymentStatus !== 'rejected' && (
-                                            <button type="button" className="adm-btn adm-btn-bad" disabled={!!busy} onClick={() => quiet('reject', { paymentStatus: 'rejected' })}>
+                                            <button type="button" className="adm-btn adm-btn-bad" disabled={!!busy || arrived} onClick={() => quiet('reject', { paymentStatus: 'rejected' })}>
                                                 {busy === 'reject' ? <Loader2 size={15} className="nmd-spin" /> : <X size={15} />} Reject
                                             </button>
                                         )}
                                         {team.paymentStatus !== 'pending' && (
-                                            <button type="button" className="adm-btn" disabled={!!busy} onClick={() => quiet('pending', { paymentStatus: 'pending' })}>
+                                            <button type="button" className="adm-btn" disabled={!!busy || arrived} onClick={() => quiet('pending', { paymentStatus: 'pending' })}>
                                                 {busy === 'pending' ? <Loader2 size={15} className="nmd-spin" /> : <RotateCcw size={15} />} Undo
                                             </button>
                                         )}
                                     </div>
+                                    {arrived && <small className="adm-action-why">Undo the arrival to change the payment.</small>}
                                 </div>
                                 <div className="adm-action">
                                     <span>Arrival</span>
@@ -346,11 +350,12 @@ const TeamPanel = ({ team, onClose, onChanged, onDeleted, onExpired }) => {
                                         ? <span className="adm-pill adm-pill-verified">Arrived {time(team.checkedInAt)}</span>
                                         : <span className="adm-pill">Not arrived</span>}
                                     <div>
-                                        <button type="button" className={`adm-btn${team.checkedInAt ? '' : ' adm-btn-solid'}`} disabled={!!busy} onClick={() => quiet('arrive', { checkedIn: !team.checkedInAt })}>
+                                        <button type="button" className={`adm-btn${team.checkedInAt ? '' : ' adm-btn-solid'}`} disabled={!!busy || (!arrived && !verified)} onClick={() => quiet('arrive', { checkedIn: !team.checkedInAt })}>
                                             {busy === 'arrive' ? <Loader2 size={15} className="nmd-spin" /> : team.checkedInAt ? <RotateCcw size={15} /> : <UserCheck size={15} />}
                                             {team.checkedInAt ? ' Undo' : ' Check in'}
                                         </button>
                                     </div>
+                                    {!arrived && !verified && <small className="adm-action-why">Verify the payment to check this team in.</small>}
                                 </div>
                             </div>
                             {error && <p className="nmd-error" role="alert">{error}</p>}

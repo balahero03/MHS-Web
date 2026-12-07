@@ -1,6 +1,7 @@
 // One team, for organisers (signed in):
 //   PATCH  { id, paymentStatus: 'pending' | 'verified' | 'rejected' }
-//   PATCH  { id, checkedIn: true | false }
+//   PATCH  { id, checkedIn: true | false }   checking in needs a verified payment
+//          (and a team that has arrived keeps its verified payment until the arrival is undone)
 //   PATCH  { id, details: { teamName, college, paymentId, events, members } }  same rules as the form;
 //          members are edited in place (the team size and the ID card photos stay as registered)
 //   DELETE ?id=<id>  removes the team, its members and its files
@@ -28,10 +29,20 @@ async function updateTeam(request) {
 
     if ('paymentStatus' in body) {
         if (!STATUSES.includes(body.paymentStatus)) throw new HttpError(400, 'Unknown payment status.')
-        await sql`update teams set payment_status = ${body.paymentStatus}, updated_at = now() where id = ${team.id}::uuid`
+        // a team that has arrived keeps a verified payment: undo the arrival first
+        const [done] = await sql`
+            update teams set payment_status = ${body.paymentStatus}, updated_at = now()
+            where id = ${team.id}::uuid and (${body.paymentStatus} = 'verified' or checked_in_at is null)
+            returning id`
+        if (!done) throw new HttpError(409, 'This team has already arrived. Undo the arrival before changing the payment.')
     } else if ('checkedIn' in body) {
         if (typeof body.checkedIn !== 'boolean') throw new HttpError(400, 'Say whether the team has arrived.')
-        await sql`update teams set checked_in_at = ${body.checkedIn ? new Date().toISOString() : null}, updated_at = now() where id = ${team.id}::uuid`
+        // only a team whose payment is verified can be checked in; undoing an arrival is always allowed
+        const [done] = await sql`
+            update teams set checked_in_at = ${body.checkedIn ? new Date().toISOString() : null}, updated_at = now()
+            where id = ${team.id}::uuid and (not ${body.checkedIn} or payment_status = 'verified')
+            returning id`
+        if (!done) throw new HttpError(409, 'Verify the payment before checking this team in.')
     } else if ('details' in body) {
         const { data, error } = checkDetails(body.details)
         if (error) throw new HttpError(400, error)
