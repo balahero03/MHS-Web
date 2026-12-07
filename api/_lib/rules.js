@@ -5,6 +5,10 @@ const [MIN_TEAM, MAX_TEAM] = symposium.teamSize
 const eventIds = new Set(events.map((event) => event.id))
 const choiceIds = new Set(events.filter((event) => event.group === 'choice').map((event) => event.id))
 
+// the same switch as the form (VITE_REGISTRATION_OPEN, read here at run time) and the same last date,
+// so a request sent straight to the API cannot register while the form is closed
+export const registrationOpen = () => process.env.VITE_REGISTRATION_OPEN === 'true' && Date.now() < symposium.registrationCloses
+
 export const SLOTS = ['idCard1', 'idCard2', 'idCard3', 'receipt']
 const KEY = /^nmd26\/[0-9a-f-]{36}\/(idCard[1-3]|receipt)\.(jpg|png|pdf)$/
 

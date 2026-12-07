@@ -4,12 +4,13 @@
 // which keeps large files off this function (Vercel limits a request body to 4.5 MB).
 import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
-import { json, readJson, route } from '../_lib/http.js'
-import { checkUploadRequest } from '../_lib/rules.js'
+import { HttpError, json, readJson, route } from '../_lib/http.js'
+import { checkUploadRequest, registrationOpen } from '../_lib/rules.js'
 import { rateLimit } from '../_lib/limits.js'
 import { uploadForm } from '../_lib/storage.js'
 
 async function uploadUrls(request) {
+    if (!registrationOpen()) throw new HttpError(403, 'Registration is closed.')
     const body = await readJson(request)
     // a team needs one set of links, a few more if it retries; this stops anyone filling the bucket
     await rateLimit(request, 'upload-urls', 20, 60, 'Too many upload attempts from your connection. Please try again in an hour.')

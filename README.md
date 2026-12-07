@@ -34,7 +34,7 @@ Locally these live in `.env.local` (never committed); `neon env pull` refreshes 
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | Neon Object Storage credentials |
 | `ADMIN_PASSWORD` | Organiser password for `/nmd26/admin` |
 | `SESSION_SECRET` | At least 32 random characters that sign admin sessions (`openssl rand -base64 48`). Changing it, or the password, signs everyone out |
-| `VITE_REGISTRATION_OPEN` | `true` to open the form; anything else shows "Registration opens soon" |
+| `VITE_REGISTRATION_OPEN` | `true` to open registration; anything else shows "Registration opens soon". The API reads the same setting, and both close by themselves after `registrationCloses` in `src/data/symposium.js` (end of 23 December IST). Redeploy after changing it |
 
 ### Changing the database
 

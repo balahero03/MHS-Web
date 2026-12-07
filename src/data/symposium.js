@@ -7,6 +7,8 @@ export const symposium = {
     // midnight in India at the start and end of the day
     starts: Date.parse('2026-12-23T00:00:00+05:30'),
     ends: Date.parse('2026-12-24T00:00:00+05:30'),
+    // online registration stops at the end of the last date, 23 December (form and server both check it)
+    registrationCloses: Date.parse('2026-12-24T00:00:00+05:30'),
     presenter: 'Department of Mathematics',
     venue: 'Sri Sivasubramaniya Nadar College of Engineering & Shiv Nadar University, Chennai',
     prizes: '₹50,000',

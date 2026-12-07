@@ -3,7 +3,9 @@ import { CheckCircle2, ExternalLink, Loader2, Paperclip, Send } from 'lucide-rea
 import { CHOICE_LIMIT, YEARS, events, symposium, uploads } from '../../data/symposium'
 
 // registration opens when VITE_REGISTRATION_OPEN=true is set in the hosting settings (or .env.local)
-const open = import.meta.env.VITE_REGISTRATION_OPEN === 'true'
+// and closes by itself after the last date; the server checks the same two things
+const enabled = import.meta.env.VITE_REGISTRATION_OPEN === 'true'
+const closed = () => Date.now() >= symposium.registrationCloses
 const [MIN_TEAM, MAX_TEAM] = symposium.teamSize
 const choiceEvents = events.filter((event) => event.group === 'choice')
 const openEvents = events.filter((event) => event.group === 'open')
@@ -48,6 +50,8 @@ const FileField = ({ label, file, onPick, wide }) => {
 }
 
 const RegistrationForm = ({ chosen, onToggle, onReset }) => {
+    const [ended] = useState(closed)
+    const open = enabled && !ended
     const [values, setValues] = useState(blank)
     const [status, setStatus] = useState('idle') // idle · uploading · sending · done · failed
     const [error, setError] = useState('')
@@ -130,7 +134,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
 
     return (
         <form className="nmd-form" onSubmit={submit}>
-            {!open && <p className="nmd-notice" role="status">Online registration opens soon.</p>}
+            {!open && <p className="nmd-notice" role="status">{ended ? 'Online registration has closed. Thank you for your interest!' : 'Online registration opens soon.'}</p>}
 
             {/* 1 · Team */}
             <section className="nmd-step">
@@ -228,7 +232,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
             {status === 'failed' && <p className="nmd-error" role="alert">{error}</p>}
 
             <button type="submit" className="nmd-button nmd-button-gold" disabled={!open || busy}>
-                {busy ? <><Loader2 size={17} className="nmd-spin" /> {status === 'uploading' ? 'Uploading files…' : 'Saving…'}</> : <><Send size={17} /> {open ? 'Register team' : 'Registration opens soon'}</>}
+                {busy ? <><Loader2 size={17} className="nmd-spin" /> {status === 'uploading' ? 'Uploading files…' : 'Saving…'}</> : <><Send size={17} /> {open ? 'Register team' : ended ? 'Registration closed' : 'Registration opens soon'}</>}
             </button>
             <p className="nmd-privacy">Your details and uploads are used only to organise the symposium.</p>
         </form>

@@ -4,8 +4,8 @@
 import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
 import { sql } from '../_lib/db.js'
-import { json, readJson, route } from '../_lib/http.js'
-import { checkRegistration } from '../_lib/rules.js'
+import { HttpError, json, readJson, route } from '../_lib/http.js'
+import { checkRegistration, registrationOpen } from '../_lib/rules.js'
 import { rateLimit } from '../_lib/limits.js'
 import { describe } from '../_lib/storage.js'
 
@@ -20,6 +20,7 @@ const duplicates = {
 }
 
 async function register(request) {
+    if (!registrationOpen()) throw new HttpError(403, 'Registration is closed.')
     const body = await readJson(request)
     await rateLimit(request, 'register', 10, 60, 'Too many registration attempts from your connection. Please try again in an hour.')
     // filled only by bots: answer as if it worked and store nothing
