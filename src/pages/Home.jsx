@@ -8,18 +8,9 @@ import HeroCountdown from '../components/home/HeroCountdown'
 import Popover from '../components/home/Popover'
 import ClickBursts from '../components/home/ClickBursts'
 import InstitutionalEvents from '../components/InstitutionalEvents'
+import { IntroLoader } from '../components/IntroLoader'
+import { introSeen, useIntroLock } from '../components/intro'
 import './Home.css'
-
-const INTRO_MS = 3600
-const SEEN_KEY = 'mhs-intro-seen'
-
-const introSeen = () => {
-    try {
-        return sessionStorage.getItem(SEEN_KEY) === '1'
-    } catch {
-        return false
-    }
-}
 
 const Home = () => {
     const reduced = useReducedMotion()
@@ -66,25 +57,8 @@ const Home = () => {
 
     const eventsRef = useRef(null)
 
-    useEffect(() => {
-        if (!loading) return
-        document.body.classList.add('mh-loading')
-        window.scrollTo(0, 0)
-        const timer = window.setTimeout(() => setLoading(false), INTRO_MS)
-        return () => {
-            window.clearTimeout(timer)
-            document.body.classList.remove('mh-loading')
-        }
-    }, [loading])
-
-    useEffect(() => {
-        if (loading) return
-        try {
-            sessionStorage.setItem(SEEN_KEY, '1')
-        } catch {
-            // storage unavailable: the intro simply plays again
-        }
-    }, [loading])
+    const finishIntro = useCallback(() => setLoading(false), [])
+    useIntroLock(loading, finishIntro)
 
     const reveal = (delay) => ({
         initial: skipped ? false : { opacity: 0, y: 28 },
@@ -133,37 +107,7 @@ const Home = () => {
                 {popover && stage && <Popover key={popover.id} {...popover} stage={stage} onClose={closePopover} />}
 
                 <AnimatePresence>
-                    {loading && (
-                        <Motion.div className="mh-loader" exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }}>
-                            <svg className="mh-loader-orbits" viewBox="-200 -200 400 400" aria-hidden="true">
-                                {[[182, 66, -18], [150, 150, 0], [182, 66, 42], [66, 182, 0]].map(([rx, ry, angle], k) => (
-                                    <g key={k} transform={`rotate(${angle})`} fill="none">
-                                        <Motion.ellipse
-                                            rx={rx} ry={ry} stroke="#5b6bf0" strokeOpacity="0.35" strokeWidth="1"
-                                            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-                                            transition={{ delay: 0.3 + k * 0.4, duration: 1.8, ease: 'easeInOut' }}
-                                        />
-                                        <circle r="3.5" fill="#3b35e0">
-                                            <animateMotion dur={`${5 + k * 2}s`} repeatCount="indefinite" path={`M${-rx} 0 a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0`} />
-                                        </circle>
-                                    </g>
-                                ))}
-                            </svg>
-                            <svg viewBox="140 150 490 520" width="84" height="90" aria-hidden="true">
-                                <Motion.path
-                                    d="M153.7 505.6 L503.3 170.4 L513.4 494.6 Z M154.3 506.2 L611.1 654.9 L513.7 494.8 M504.2 170.5 L611.3 654.6"
-                                    fill="none" stroke="#1d3fe0" strokeWidth="18" strokeLinejoin="round"
-                                    initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-                                    transition={{ duration: 1.8, ease: 'easeInOut' }}
-                                />
-                            </svg>
-                            <div className="mh-loader-name">MHS</div>
-                            <div className="mh-loader-bar" role="progressbar" aria-label="Loading">
-                                <Motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: INTRO_MS / 1000, ease: 'easeInOut' }} />
-                            </div>
-                            <button type="button" className="mh-skip" onClick={() => setLoading(false)}>Skip intro</button>
-                        </Motion.div>
-                    )}
+                    {loading && <IntroLoader onSkip={finishIntro} />}
                 </AnimatePresence>
             </section>
 

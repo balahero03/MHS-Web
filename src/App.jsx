@@ -15,6 +15,7 @@ import Resources from './pages/Resources'
 import NMD from './pages/NMD'
 import NMDRegister from './pages/NMDRegister'
 import NMDAdmin from './pages/NMDAdmin'
+import { IntroGate } from './components/IntroLoader'
 
 const NavLink = ({ to, label, onClick }) => {
   const location = useLocation()
@@ -175,8 +176,8 @@ function AppInner() {
             {/* the events now live on the home page */}
             <Route path="/events" element={<Navigate to="/" replace />} />
             <Route path="/resources" element={<Resources />} />
-            <Route path="/nmd26" element={<NMD />} />
-            <Route path="/nmd26/register" element={<NMDRegister />} />
+            <Route path="/nmd26" element={<IntroGate><NMD /></IntroGate>} />
+            <Route path="/nmd26/register" element={<IntroGate><NMDRegister /></IntroGate>} />
             <Route path="/nmd26/admin" element={<NMDAdmin />} />
           </Routes>
         </Motion.div>
