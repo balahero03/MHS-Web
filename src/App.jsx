@@ -15,6 +15,7 @@ import Resources from './pages/Resources'
 import NMD from './pages/NMD'
 import NMDRegister from './pages/NMDRegister'
 import NMDAdmin from './pages/NMDAdmin'
+import NotFound from './pages/NotFound'
 import { IntroGate } from './components/IntroLoader'
 
 const NavLink = ({ to, label, onClick }) => {
@@ -49,7 +50,7 @@ function AppInner() {
   const isHome = location.pathname === '/'
   const currentLabel = isHome
     ? 'Home'
-    : ({ '/society': 'Society', '/nmd26': "NMD'26", '/nmd26/register': "NMD'26" }[location.pathname] ?? 'Resources')
+    : ({ '/society': 'Society', '/resources': 'Resources', '/nmd26': "NMD'26", '/nmd26/register': "NMD'26" }[location.pathname] ?? 'Menu')
 
   return (
     <div className="app">
@@ -179,6 +180,7 @@ function AppInner() {
             <Route path="/nmd26" element={<IntroGate><NMD /></IntroGate>} />
             <Route path="/nmd26/register" element={<IntroGate><NMDRegister /></IntroGate>} />
             <Route path="/nmd26/admin" element={<NMDAdmin />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Motion.div>
       </main>

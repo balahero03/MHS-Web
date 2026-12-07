@@ -1,0 +1,52 @@
+.nf {
+  display: grid;
+  place-items: center;
+  min-height: 78vh;
+  padding: 140px 1.5rem 80px;
+}
+
+.nf-card { max-width: 640px; text-align: center; }
+
+.nf-code {
+  font: 800 clamp(5rem, 18vw, 9rem) / 1 var(--font-heading);
+  letter-spacing: -4px;
+  background: linear-gradient(120deg, #1d3fe0, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nf-math {
+  margin: 12px 0 20px;
+  color: #3b447e;
+  font: italic 1.15rem 'Times New Roman', serif;
+}
+
+.nf-math span {
+  font-style: normal;
+  font-family: ui-monospace, monospace;
+  font-size: 0.95rem;
+  word-break: break-all;
+  color: #1d3fe0;
+}
+
+.nf h1 { font: 800 clamp(1.6rem, 4vw, 2.2rem) var(--font-heading); color: #0a1560; }
+.nf-lead { margin: 10px 0 28px; color: var(--text-dim); }
+
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid #3a4bc0;
+  border-radius: 100px;
+  background: #fff;
+  color: #0a1560;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nf-btn-solid { background: #1d3fe0; border-color: #1d3fe0; color: #fff; }
+.nf-btn:hover { translate: 0 -2px; }
