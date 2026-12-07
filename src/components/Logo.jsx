@@ -4,7 +4,7 @@ const Logo = () => (
     <div className="mhs-branding">
         <div className="mhs-id-top" style={{ gap: '8px' }}>
             <div className="mhs-tri-logo" style={{ width: '30px', height: '25px' }}>
-                {/* Exact paths from user's SVG file (public/Copy of Untitled drawing.svg) */}
+                {/* Logo paths, inlined from the original SVG drawing */}
                 <svg
                     viewBox="0 0 720 720"
                     fill="none"

@@ -40,7 +40,7 @@ const NMDRegister = () => {
                             <li key={phone}><a href={`tel:${phone.replace(/\s/g, '')}`}><Phone size={15} /> {name} <span>{phone}</span></a></li>
                         ))}
                     </ul>
-                    <p className="nmd-contacts-note">Please be kind to their phones: they&rsquo;re students too, juggling exams and event prep. Call only for questions the page doesn&rsquo;t answer, and no spam, pretty please 🙏</p>
+                    <p className="nmd-contacts-note">Please be kind to their phones: they&rsquo;re students too, juggling exams and event prep. Call only for questions the page doesn&rsquo;t answer, and no spam, pretty please :)</p>
                 </Motion.aside>
             </div>
         </div>
