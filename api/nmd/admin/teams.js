@@ -1,22 +1,12 @@
-// GET /api/nmd/admin with "Authorization: Bearer <ADMIN_PASSWORD>"
+// GET /api/nmd/admin/teams, signed in (see login.js)
 // → { teams: [...] } with one-hour links to each ID card and receipt. For organisers only.
-import { createHash, timingSafeEqual } from 'node:crypto'
-import { sql } from '../_lib/db.js'
-import { json, route } from '../_lib/http.js'
-import { viewLink } from '../_lib/storage.js'
-
-const digest = (value) => createHash('sha256').update(value).digest()
-
-const allowed = (request) => {
-    const password = process.env.ADMIN_PASSWORD
-    const given = (request.headers.get('authorization') ?? '').replace(/^Bearer /, '')
-    // compares fixed-length digests so the check takes the same time whatever was sent
-    return Boolean(password && given) && timingSafeEqual(digest(given), digest(password))
-}
+import { requireAdmin } from '../../_lib/auth.js'
+import { sql } from '../../_lib/db.js'
+import { json, route } from '../../_lib/http.js'
+import { viewLink } from '../../_lib/storage.js'
 
 async function listTeams(request) {
-    if (!process.env.ADMIN_PASSWORD) return json({ error: 'The admin password is not set on the server.' }, 503)
-    if (!allowed(request)) return json({ error: 'Wrong password.' }, 401)
+    requireAdmin(request)
 
     const rows = await sql`
         select t.id, t.created_at, t.team_name, t.college, t.events, t.payment_id, t.receipt_key,

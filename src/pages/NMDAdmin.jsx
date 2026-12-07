@@ -3,12 +3,16 @@ import { Download, FileText, Loader2, LogOut, RefreshCw, Search } from 'lucide-r
 import { events, symposium } from '../data/symposium'
 import './NMD.css'
 
-// Organisers only: not linked from the site, and the API refuses anyone without the password.
-const KEY = 'mhs-admin'
+// Organisers only: not linked from the site. Signing in sets an HttpOnly session cookie,
+// so the password is never kept in the browser.
 const eventName = Object.fromEntries(events.map((event) => [event.id, event.name]))
 const when = (iso) => new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
 
-const csvCell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`
+// a cell starting with = + - @ would run as a formula in Excel or Sheets, so it is quoted as text
+const csvCell = (value) => {
+    const text = String(value ?? '')
+    return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`
+}
 const toCsv = (teams) => {
     const head = ['Registered', 'Team', 'College', 'Events', 'Payment ID', 'Member', 'Name', 'Phone', 'Email', 'Department', 'Year']
     const rows = teams.flatMap((team) => team.members.map((m) => [
@@ -19,7 +23,6 @@ const toCsv = (teams) => {
 }
 
 const NMDAdmin = () => {
-    const [password, setPassword] = useState(() => sessionStorage.getItem(KEY) ?? '')
     const [typed, setTyped] = useState('')
     const [teams, setTeams] = useState(null)
     const [error, setError] = useState('')
@@ -34,37 +37,52 @@ const NMDAdmin = () => {
         return () => tag.remove()
     }, [])
 
-    const load = async (pw) => {
+    const call = async (path, body) => {
+        const response = await fetch(`/api/nmd/admin/${path}`, body
+            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+            : {})
+        const result = await response.json().catch(() => ({}))
+        if (!response.ok) throw Object.assign(new Error(result.error ?? 'Something went wrong. Please try again.'), { status: response.status })
+        return result
+    }
+
+    const load = async ({ quiet = false } = {}) => {
         setLoading(true)
         setError('')
         try {
-            const response = await fetch('/api/nmd/admin', { headers: { Authorization: `Bearer ${pw}` } })
-            const result = await response.json().catch(() => ({}))
-            if (!response.ok) throw new Error(result.error ?? 'Could not load the registrations.')
-            sessionStorage.setItem(KEY, pw)
-            setPassword(pw)
-            setTeams(result.teams)
+            setTeams((await call('teams')).teams)
         } catch (failure) {
-            if (failure.message === 'Wrong password.') {
-                sessionStorage.removeItem(KEY)
-                setPassword('')
-            }
-            setError(failure.message)
+            if (failure.status === 401) setTeams(null)
+            if (!(quiet && failure.status === 401)) setError(failure.message)
         } finally {
             setLoading(false)
         }
     }
 
-    // a saved password from earlier in this browser session loads the list straight away
+    const signIn = async (e) => {
+        e.preventDefault()
+        setLoading(true)
+        setError('')
+        try {
+            await call('login', { password: typed })
+            setTyped('')
+            await load()
+        } catch (failure) {
+            setError(failure.message)
+            setLoading(false)
+        }
+    }
+
+    // a session from earlier (it lasts 8 hours) opens the list straight away
     useEffect(() => {
-        if (password) load(password)
+        load({ quiet: true })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
-    const signOut = () => {
-        sessionStorage.removeItem(KEY)
-        setPassword('')
+    const signOut = async () => {
+        await call('logout', {}).catch(() => {})
         setTeams(null)
+        setError('')
     }
 
     const download = () => {
@@ -78,7 +96,7 @@ const NMDAdmin = () => {
     if (!teams) {
         return (
             <div className="container nmd nmd-admin">
-                <form className="nmd-form nmd-admin-login" onSubmit={(e) => { e.preventDefault(); load(typed) }}>
+                <form className="nmd-form nmd-admin-login" onSubmit={signIn}>
                     <h1>NMD&rsquo;26 registrations</h1>
                     <label className="nmd-field">
                         <span>Organiser password</span>
@@ -106,7 +124,7 @@ const NMDAdmin = () => {
             <div className="nmd-admin-bar">
                 <h1>NMD&rsquo;26 registrations</h1>
                 <div>
-                    <button type="button" className="nmd-button nmd-button-line" onClick={() => load(password)} disabled={loading}>
+                    <button type="button" className="nmd-button nmd-button-line" onClick={() => load()} disabled={loading}>
                         {loading ? <Loader2 size={16} className="nmd-spin" /> : <RefreshCw size={16} />} Refresh
                     </button>
                     <button type="button" className="nmd-button nmd-button-line" onClick={download} disabled={!teams.length}><Download size={16} /> CSV</button>

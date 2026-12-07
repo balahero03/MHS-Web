@@ -32,3 +32,13 @@ create table if not exists members (
 create unique index if not exists members_email_unique on members (lower(email));
 create unique index if not exists members_phone_unique on members (right(phone, 10));
 create index if not exists members_team on members (team_id);
+
+-- request counts per client for rate limits (wrong admin passwords, uploads, registrations).
+-- client is a keyed hash of the IP address, never the address itself; rows older than a day are removed as new ones arrive.
+create table if not exists rate_hits (
+  bucket text not null,
+  client text not null,
+  at     timestamptz not null default now()
+);
+create index if not exists rate_hits_lookup on rate_hits (bucket, client, at);
+create index if not exists rate_hits_age on rate_hits (at);
