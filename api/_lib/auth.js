@@ -1,6 +1,6 @@
-// Organiser sign-in. A correct ADMIN_PASSWORD gets a signed session in an HttpOnly cookie,
+// Organiser sign-in. The right ADMIN_USERNAME and ADMIN_PASSWORD get a signed session in an HttpOnly cookie,
 // so the password is sent once and never stored in the browser.
-// Sessions are signed with SESSION_SECRET and the password itself: changing either signs everyone out.
+// Sessions are signed with SESSION_SECRET and the credentials: changing any of them signs everyone out.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { HttpError } from './http.js'
 
@@ -12,15 +12,23 @@ const sha = (value) => createHash('sha256').update(value).digest()
 const same = (a, b) => timingSafeEqual(sha(a), sha(b)) // equal-length digests: the time taken reveals nothing
 
 const settings = () => {
+    const username = process.env.ADMIN_USERNAME
     const password = process.env.ADMIN_PASSWORD
     const secret = process.env.SESSION_SECRET
-    if (!password || !secret || secret.length < 32) throw new HttpError(503, 'Admin sign-in is not set up on the server.')
-    return { password, key: `${secret}:${password}` }
+    if (!username || !password || !secret || secret.length < 32) throw new HttpError(503, 'Admin sign-in is not set up on the server.')
+    return { username, password, key: `${secret}:${username}:${password}` }
 }
 
 const sign = (payload, key) => createHmac('sha256', key).update(payload).digest('base64url')
 
-export const passwordMatches = (given) => typeof given === 'string' && given.length > 0 && same(given, settings().password)
+// both are always compared, so a wrong username takes as long as a wrong password
+export const credentialsMatch = (username, password) => {
+    const expected = settings()
+    if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) return false
+    const userOk = same(username.trim().toLowerCase(), expected.username.toLowerCase())
+    const passOk = same(password, expected.password)
+    return userOk && passOk
+}
 
 export const sessionCookie = () => {
     const { key } = settings()

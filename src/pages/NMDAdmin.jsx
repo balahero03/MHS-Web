@@ -23,6 +23,7 @@ const toCsv = (teams) => {
 }
 
 const NMDAdmin = () => {
+    const [username, setUsername] = useState('')
     const [typed, setTyped] = useState('')
     const [teams, setTeams] = useState(null)
     const [error, setError] = useState('')
@@ -64,7 +65,7 @@ const NMDAdmin = () => {
         setLoading(true)
         setError('')
         try {
-            await call('login', { password: typed })
+            await call('login', { username, password: typed })
             setTyped('')
             await load()
         } catch (failure) {
@@ -99,8 +100,12 @@ const NMDAdmin = () => {
                 <form className="nmd-form nmd-admin-login" onSubmit={signIn}>
                     <h1>NMD&rsquo;26 registrations</h1>
                     <label className="nmd-field">
-                        <span>Organiser password</span>
-                        <input type="password" value={typed} onChange={(e) => setTyped(e.target.value)} required autoComplete="current-password" autoFocus />
+                        <span>Username</span>
+                        <input value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" autoCapitalize="none" spellCheck={false} autoFocus />
+                    </label>
+                    <label className="nmd-field">
+                        <span>Password</span>
+                        <input type="password" value={typed} onChange={(e) => setTyped(e.target.value)} required autoComplete="current-password" />
                     </label>
                     {error && <p className="nmd-error" role="alert">{error}</p>}
                     <button type="submit" className="nmd-button nmd-button-gold" disabled={loading}>

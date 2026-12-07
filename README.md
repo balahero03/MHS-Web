@@ -20,7 +20,7 @@ Registrations go through Vercel functions in `api/` to Neon (project `mhs-web`, 
 | --- | --- |
 | `POST /api/nmd/upload-urls` | Signs one upload form per file (JPG, PNG or PDF, up to 5 MB, valid 10 minutes). The browser uploads straight to storage, so files never pass through Vercel's 4.5 MB request limit. |
 | `POST /api/nmd/register` | Checks the registration against the same rules as the form (`src/data/symposium.js`), checks every file arrived, then saves the team and its members in one transaction. |
-| `POST /api/nmd/admin/login` | `{ password }` → an 8-hour HttpOnly session cookie. Five tries per 15 minutes per address. |
+| `POST /api/nmd/admin/login` | `{ username, password }` → an 8-hour HttpOnly session cookie. Five tries per 15 minutes per address. |
 | `POST /api/nmd/admin/logout` | Ends the session. |
 | `GET /api/nmd/admin/teams` | Lists every registration with one-hour file links. Needs the session cookie. Used by the organiser page at `/nmd26/admin`. |
 
@@ -32,8 +32,9 @@ Locally these live in `.env.local` (never committed); `neon env pull` refreshes 
 | --- | --- |
 | `DATABASE_URL` | Neon pooled connection string |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | Neon Object Storage credentials |
+| `ADMIN_USERNAME` | Organiser username for `/nmd26/admin` (not case-sensitive) |
 | `ADMIN_PASSWORD` | Organiser password for `/nmd26/admin` |
-| `SESSION_SECRET` | At least 32 random characters that sign admin sessions (`openssl rand -base64 48`). Changing it, or the password, signs everyone out |
+| `SESSION_SECRET` | At least 32 random characters that sign admin sessions (`openssl rand -base64 48`). Changing it, the username or the password signs everyone out |
 | `VITE_REGISTRATION_OPEN` | `true` to open registration; anything else shows "Registration opens soon". The API reads the same setting, and both close by themselves after `registrationCloses` in `src/data/symposium.js` (end of 23 December IST). Redeploy after changing it |
 
 ### Changing the database
