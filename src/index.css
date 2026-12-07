@@ -109,6 +109,11 @@ body {
   opacity: 0.3;
 }
 
+/* on phones the equations sit behind most of the text: keep them faint and a little smaller */
+@media (max-width: 768px) {
+  .bg-symbol { opacity: 0.07 !important; scale: 0.75; }
+}
+
 /* Colors for symbols */
 .col-green {
   color: var(--math-green);
@@ -523,7 +528,8 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  letter-spacing: -2px;
+  /* tight on big titles (up to -2px), but never squeezed on small bold headings */
+  letter-spacing: max(-2px, -0.02em);
 }
 
 /* Smooth Scrolling */

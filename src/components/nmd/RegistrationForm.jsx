@@ -22,9 +22,12 @@ const blank = () => ({
     website: ''
 })
 
+// every field is required: the inputs say so to screen readers, and the * shows it on screen
+const Required = () => <b className="nmd-req" aria-hidden="true">*</b>
+
 const Field = ({ label, children, wide }) => (
     <label className={`nmd-field${wide ? ' nmd-field-wide' : ''}`}>
-        <span>{label}</span>
+        <span>{label} <Required /></span>
         {children}
     </label>
 )
@@ -40,7 +43,7 @@ const FileField = ({ label, file, onPick, wide }) => {
     }
     return (
         <label className={`nmd-field nmd-file${wide ? ' nmd-field-wide' : ''}`}>
-            <span>{label}</span>
+            <span>{label} <Required /></span>
             <input type="file" accept={uploads.types} onChange={pick} required />
             <em className={file ? 'nmd-file-name nmd-file-on' : 'nmd-file-name'}>
                 <Paperclip size={15} /> {file ? file.name : `JPG, PNG or PDF, up to ${megabytes} MB`}
@@ -154,6 +157,8 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
         <form className="nmd-form" onSubmit={submit}>
             {!open && <p className="nmd-notice" role="status">{ended ? 'Online registration has closed. Thank you for your interest!' : 'Online registration opens soon.'}</p>}
 
+            <p className="nmd-req-note"><Required /> All fields are required.</p>
+
             {/* 1 · Team */}
             <section className="nmd-step">
                 <h3><b>1</b> Your team</h3>
@@ -162,10 +167,10 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                     <Field label="College (all members)"><input {...bind('college')} required maxLength={150} autoComplete="organization" /></Field>
                 </div>
                 <fieldset className="nmd-size">
-                    <legend>Team size</legend>
+                    <legend>Team size <Required /></legend>
                     {Array.from({ length: MAX_TEAM - MIN_TEAM + 1 }, (_, i) => MIN_TEAM + i).map((n) => (
                         <label key={n} className={values.size === n ? 'nmd-size-on' : ''}>
-                            <input type="radio" name="size" checked={values.size === n} onChange={() => set('size', n)} />
+                            <input type="radio" name="size" checked={values.size === n} onChange={() => set('size', n)} required />
                             {n} members
                         </label>
                     ))}

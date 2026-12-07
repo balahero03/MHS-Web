@@ -24,15 +24,16 @@ const infinity = (
 )
 
 // at = centre on the design · size = font size on the design · narrow = centre as a fraction of the hero and font size in px on phones
+// (the phone hero is a fixed 920px tall and its text ends about 65% down, so the equations sit in the space below it)
 // intro = centre while loading, as a fraction of the screen · introSize = font size while loading
 // tone = how strongly it shows once on the page (the equations are background, not content)
 // introOnly = shown on the loading screen, then fades away
 const formulas = [
-    { id: 'gauss', at: [905, 190], size: 31, tone: 0.72, narrow: [0.52, 0.62, 21], intro: [0.5, 0.17], introSize: 19.5, body: typeset(markup.gauss), label: 'Integral of e to the minus x squared equals root pi' },
-    { id: 'basel', at: [990, 520], size: 30, tone: 0.66, narrow: [0.62, 0.86, 21], intro: [0.77, 0.69], introSize: 18.5, body: typeset(markup.basel), label: 'Sum of one over n squared equals pi squared over six' },
-    { id: 'derivative', at: [790, 395], size: 19, tone: 0.5, narrow: [0.3, 0.74, 16], intro: [0.23, 0.69], introSize: 13.5, body: typeset(markup.derivative), label: 'Derivative of sine x equals cosine x' },
-    { id: 'laplace', at: [1130, 330], size: 21, tone: 0.45, narrow: [0.74, 0.74, 17], intro: [0.78, 0.31], introSize: 17, body: typeset(markup.laplace), label: 'Laplacian of phi equals zero' },
-    { id: 'infinity', at: [1120, 110], size: 74, tone: 0.7, narrow: [0.18, 0.63, 46], intro: [0.23, 0.31], introSize: 68, body: infinity, label: 'Infinity' },
+    { id: 'gauss', at: [905, 190], size: 31, tone: 0.72, narrow: [0.56, 0.72, 21], intro: [0.5, 0.17], introSize: 19.5, body: typeset(markup.gauss), label: 'Integral of e to the minus x squared equals root pi' },
+    { id: 'basel', at: [990, 520], size: 30, tone: 0.66, narrow: [0.55, 0.93, 21], intro: [0.77, 0.69], introSize: 18.5, body: typeset(markup.basel), label: 'Sum of one over n squared equals pi squared over six' },
+    { id: 'derivative', at: [790, 395], size: 19, tone: 0.5, narrow: [0.28, 0.83, 16], intro: [0.23, 0.69], introSize: 13.5, body: typeset(markup.derivative), label: 'Derivative of sine x equals cosine x' },
+    { id: 'laplace', at: [1130, 330], size: 21, tone: 0.45, narrow: [0.75, 0.83, 17], intro: [0.78, 0.31], introSize: 17, body: typeset(markup.laplace), label: 'Laplacian of phi equals zero' },
+    { id: 'infinity', at: [1120, 110], size: 74, tone: 0.7, narrow: [0.16, 0.72, 46], intro: [0.23, 0.31], introSize: 68, body: infinity, label: 'Infinity' },
     { id: 'euler', at: [850, 300], size: 6, tone: 1, narrow: [0.5, 0.9, 6], introSize: 21, intro: [0.5, 0.83], body: typeset(markup.euler), label: 'Euler identity', introOnly: true }
 ]
 

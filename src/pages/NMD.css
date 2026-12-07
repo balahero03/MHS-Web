@@ -81,6 +81,8 @@
 .nmd-field input, .nmd-field select, .nmd-field textarea { width: 100%; padding: 13px 15px; border: 2px solid #e3e8f8; border-radius: 12px; background: #ffffff; color: var(--ink); font: 500 0.95rem var(--font-main); outline: none; resize: vertical; }
 .nmd-field input:focus, .nmd-field select:focus, .nmd-field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(17, 85, 204, 0.12); }
 .nmd-trap { position: absolute; left: -9999px; }
+.nmd-req { color: #b3261e; font-weight: 800; }
+.nmd-req-note { margin-bottom: 1.4rem; font-size: 0.82rem; color: var(--text-dim); }
 
 .nmd-form > .nmd-button { width: 100%; min-height: 52px; }
 .nmd-error { grid-column: 1 / -1; margin-bottom: 1rem; color: #b3261e; font-weight: 700; font-size: 0.88rem; }

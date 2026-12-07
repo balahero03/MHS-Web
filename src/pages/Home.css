@@ -206,7 +206,9 @@
 
 /* ── Narrow screens: copy on top, equations underneath ── */
 @media (max-width: 899px) {
-  .mh-hero { min-height: 780px; }
+  /* a fixed height, so the equations (placed as fractions of it) always land below the countdown */
+  .mh-hero { height: 920px; min-height: 0; }
+  .mh-formula .mh-float { opacity: calc(var(--tone, 1) * 0.75); }
   .mh-copy { left: 20px; right: 20px; top: 96px; translate: none; }
   .mh-eyebrow { gap: 10px; margin-bottom: 14px; font-size: 13px; letter-spacing: 0.2em; }
   .mh-eyebrow svg { width: 20px; height: 20px; }
