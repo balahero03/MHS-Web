@@ -42,3 +42,9 @@ create table if not exists rate_hits (
 );
 create index if not exists rate_hits_lookup on rate_hits (bucket, client, at);
 create index if not exists rate_hits_age on rate_hits (at);
+
+-- organiser workflow: payment check and event-day arrival
+alter table teams add column if not exists payment_status text not null default 'pending'
+  check (payment_status in ('pending', 'verified', 'rejected'));
+alter table teams add column if not exists checked_in_at timestamptz;
+alter table teams add column if not exists updated_at timestamptz;

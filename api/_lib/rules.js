@@ -15,8 +15,9 @@ const KEY = /^nmd26\/[0-9a-f-]{36}\/(idCard[1-3]|receipt)\.(jpg|png|pdf)$/
 const text = (value, max) => (typeof value === 'string' ? value.trim() : '').slice(0, max + 1)
 export const digits = (phone) => phone.replace(/\D/g, '')
 
-// returns { data } with clean values, or { error } with a message for the visitor
-export const checkRegistration = (body) => {
+// the team's details without its files: used by registration and by organiser edits.
+// returns { data } with clean values, or { error } with a message to show
+export const checkDetails = (body) => {
     const fail = (error) => ({ error })
     if (!body || typeof body !== 'object') return fail('The form could not be read.')
 
@@ -55,14 +56,22 @@ export const checkRegistration = (body) => {
     if (new Set(members.map((m) => m.email)).size < members.length) return fail('Each member needs their own email.')
     if (new Set(members.map((m) => m.phone.slice(-10))).size < members.length) return fail('Each member needs their own phone number.')
 
+    return { data: { teamName, college, paymentId, events: chosen, members } }
+}
+
+// a whole registration: the details plus one uploaded file per member and the receipt
+export const checkRegistration = (body) => {
+    const { data, error } = checkDetails(body)
+    if (error) return { error }
+    const { members } = data
     const files = body.files && typeof body.files === 'object' ? body.files : {}
     const needed = [...members.map((_, i) => `idCard${i + 1}`), 'receipt']
     for (const slot of needed) {
         const key = files[slot]
-        if (typeof key !== 'string' || !KEY.test(key) || !key.includes(`/${slot}.`)) return fail('An upload is missing. Please attach every file again.')
+        if (typeof key !== 'string' || !KEY.test(key) || !key.includes(`/${slot}.`)) return { error: 'An upload is missing. Please attach every file again.' }
     }
 
-    return { data: { teamName, college, paymentId, events: chosen, members, files: Object.fromEntries(needed.map((s) => [s, files[s]])) } }
+    return { data: { ...data, files: Object.fromEntries(needed.map((s) => [s, files[s]])) } }
 }
 
 // the upload slots a team of this size needs, with each file's type and size

@@ -274,24 +274,4 @@ a.nmd-button { text-decoration: none; }
 
 /* ── Organiser page ── */
 .nmd-admin-login { max-width: 420px; margin: 3rem auto; display: flex; flex-direction: column; gap: 1.2rem; }
-.nmd-admin-login h1, .nmd-admin-bar h1 { font-size: 1.6rem !important; font-weight: 900; color: var(--ink); }
-.nmd-admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 1.5rem 0 1.2rem; }
-.nmd-admin-bar > div { display: flex; flex-wrap: wrap; gap: 8px; }
-.nmd-admin-bar .nmd-button { min-height: 40px; padding: 0 16px; font-size: 0.8rem; }
-.nmd-admin-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-bottom: 1.2rem; }
-.nmd-admin-stats li { padding: 8px 14px; border: 1px solid #e3e8f8; border-radius: 12px; background: #fff; font-size: 0.82rem; color: var(--text-dim); }
-.nmd-admin-stats strong { margin-right: 4px; font-size: 1rem; color: var(--ink); }
-.nmd-admin-search { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 2px solid #e3e8f8; border-radius: 12px; background: #fff; color: var(--text-dim); }
-.nmd-admin-search input { flex: 1; min-height: 46px; border: 0; outline: none; background: none; font: 500 0.92rem var(--font-main); color: var(--ink); }
-.nmd-admin-note { margin: 0.6rem 0 1rem; font-size: 0.8rem; color: var(--text-dim); }
-.nmd-admin-list { list-style: none; display: grid; gap: 14px; padding: 0; }
-.nmd-admin-team { padding: 1.1rem 1.2rem; border: 1px solid #e3e8f8; border-radius: 16px; background: #fff; overflow-x: auto; }
-.nmd-admin-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
-.nmd-admin-head h2 { font-size: 1.15rem !important; font-weight: 900; color: var(--ink); }
-.nmd-admin-head span { font-size: 0.78rem; color: var(--text-dim); }
-.nmd-admin-meta { margin-top: 4px; font-size: 0.86rem; color: #3c4773; }
-.nmd-admin-meta a, .nmd-admin-team td a { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--primary); }
-.nmd-admin-meta code { padding: 1px 6px; border-radius: 6px; background: #eef1fd; font-size: 0.82rem; }
-.nmd-admin-team table { width: 100%; margin-top: 0.8rem; border-collapse: collapse; font-size: 0.84rem; white-space: nowrap; }
-.nmd-admin-team th { padding: 6px 8px; text-align: left; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid #e3e8f8; }
-.nmd-admin-team td { padding: 7px 8px; border-bottom: 1px solid #f1f3fb; color: var(--ink); }
+.nmd-admin-login h1 { font-size: 1.6rem !important; font-weight: 900; color: var(--ink); }

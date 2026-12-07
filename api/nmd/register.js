@@ -3,21 +3,11 @@
 // The files are storage keys from /api/nmd/upload-urls, uploaded before this call.
 import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
-import { sql } from '../_lib/db.js'
+import { duplicateMessage, sql } from '../_lib/db.js'
 import { HttpError, json, readJson, route } from '../_lib/http.js'
 import { checkRegistration, registrationOpen } from '../_lib/rules.js'
 import { rateLimit } from '../_lib/limits.js'
 import { describe } from '../_lib/storage.js'
-
-// what each unique index means for the visitor
-const duplicates = {
-    teams_name_unique: 'That team name is already taken. Please choose another.',
-    teams_payment_unique: 'This payment ID has already been used for a registration.',
-    members_email_unique: 'One of these emails is already registered in another team.',
-    members_phone_unique: 'One of these phone numbers is already registered in another team.',
-    teams_receipt_key_key: 'This upload was already used. Please attach your files again.',
-    members_id_card_key_key: 'This upload was already used. Please attach your files again.'
-}
 
 async function register(request) {
     if (!registrationOpen()) throw new HttpError(403, 'Registration is closed.')
@@ -45,7 +35,7 @@ async function register(request) {
                 values (${teamId}, ${i + 1}, ${m.name}, ${m.phone}, ${m.email}, ${m.department}, ${m.year}, ${data.files[`idCard${i + 1}`]})`)
         ])
     } catch (failure) {
-        if (failure.code === '23505' && duplicates[failure.constraint]) return json({ error: duplicates[failure.constraint] }, 409)
+        if (duplicateMessage(failure)) return json({ error: duplicateMessage(failure) }, 409)
         console.error('registration failed', failure)
         return json({ error: 'Your registration could not be saved. Please try again in a few minutes.' }, 500)
     }

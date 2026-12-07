@@ -22,7 +22,10 @@ Registrations go through Vercel functions in `api/` to Neon (project `mhs-web`, 
 | `POST /api/nmd/register` | Checks the registration against the same rules as the form (`src/data/symposium.js`), checks every file arrived, then saves the team and its members in one transaction. |
 | `POST /api/nmd/admin/login` | `{ username, password }` → an 8-hour HttpOnly session cookie. Five tries per 15 minutes per address. |
 | `POST /api/nmd/admin/logout` | Ends the session. |
-| `GET /api/nmd/admin/teams` | Lists every registration with one-hour file links. Needs the session cookie. Used by the organiser page at `/nmd26/admin`. |
+| `GET /api/nmd/admin/teams` | Lists every registration with its payment status and arrival. Needs the session cookie. Used by the organiser page at `/nmd26/admin`. |
+| `GET /api/nmd/admin/file?team=&slot=` | A ten-minute link to one ID card (`idCard1`–`idCard3`) or the `receipt`, for the preview in the organiser panel. |
+| `PATCH /api/nmd/admin/team` | `{ id, paymentStatus }`, `{ id, checkedIn }` or `{ id, details }` (same rules as the form). Returns the updated team. |
+| `DELETE /api/nmd/admin/team?id=` | Removes a team, its members and its files. |
 
 ### Environment variables
 
