@@ -1,16 +1,42 @@
-# React + Vite
+# MHS website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Mathematics Honor Society site: React + Vite, hosted on Vercel.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # site and /api routes on http://localhost:5173
+npm run build
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## NMD'26 registration backend
 
-## React Compiler
+Registrations go through Vercel functions in `api/` to Neon (project `mhs-web`, region `aws-ap-southeast-1`, Singapore):
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Postgres:** tables `teams` and `members` (`db/schema.sql`). Unique indexes block a repeated team name, payment ID, member email or phone.
+- **Object Storage:** private bucket `nmd-uploads` (declared in `neon.ts`) holds ID cards and payment receipts.
 
-## Expanding the ESLint configuration
+| Route | What it does |
+| --- | --- |
+| `POST /api/nmd/upload-urls` | Signs one upload form per file (JPG, PNG or PDF, up to 5 MB, valid 10 minutes). The browser uploads straight to storage, so files never pass through Vercel's 4.5 MB request limit. |
+| `POST /api/nmd/register` | Checks the registration against the same rules as the form (`src/data/symposium.js`), checks every file arrived, then saves the team and its members in one transaction. |
+| `GET /api/nmd/admin` | Lists every registration with one-hour file links. Needs `Authorization: Bearer <ADMIN_PASSWORD>`. Used by the organiser page at `/nmd26/admin`. |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Environment variables
+
+Locally these live in `.env.local` (never committed); `neon env pull` refreshes the Neon ones. On Vercel, set them under Project → Settings → Environment Variables:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Neon pooled connection string |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION` | Neon Object Storage credentials |
+| `ADMIN_PASSWORD` | Organiser password for `/nmd26/admin` |
+| `VITE_REGISTRATION_OPEN` | `true` to open the form; anything else shows "Registration opens soon" |
+
+### Changing the database
+
+Edit `db/schema.sql` (keep every statement re-runnable), then:
+
+```bash
+psql "$DATABASE_URL_UNPOOLED" -f db/schema.sql
+```

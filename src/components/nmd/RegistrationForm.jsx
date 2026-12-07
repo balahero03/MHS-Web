@@ -1,9 +1,24 @@
 import React, { useState } from 'react'
-import { CheckCircle2, Loader2, Send } from 'lucide-react'
-import { events, symposium, REGISTRATION_ENDPOINT } from '../../data/symposium'
+import { CheckCircle2, ExternalLink, Loader2, Paperclip, Send } from 'lucide-react'
+import { CHOICE_LIMIT, YEARS, events, symposium, uploads } from '../../data/symposium'
 
-const empty = { name: '', email: '', phone: '', college: '', department: '', year: '', teammates: '', website: '' }
-const open = Boolean(REGISTRATION_ENDPOINT)
+// registration opens when VITE_REGISTRATION_OPEN=true is set in the hosting settings (or .env.local)
+const open = import.meta.env.VITE_REGISTRATION_OPEN === 'true'
+const [MIN_TEAM, MAX_TEAM] = symposium.teamSize
+const choiceEvents = events.filter((event) => event.group === 'choice')
+const openEvents = events.filter((event) => event.group === 'open')
+const megabytes = uploads.maxBytes / 1024 / 1024
+
+const blankMember = () => ({ name: '', email: '', phone: '', department: '', year: '', idCard: null })
+const blank = () => ({
+    teamName: '',
+    college: '',
+    size: MIN_TEAM,
+    members: Array.from({ length: MAX_TEAM }, blankMember),
+    paymentId: '',
+    receipt: null,
+    website: ''
+})
 
 const Field = ({ label, children, wide }) => (
     <label className={`nmd-field${wide ? ' nmd-field-wide' : ''}`}>
@@ -12,30 +27,90 @@ const Field = ({ label, children, wide }) => (
     </label>
 )
 
-const RegistrationForm = ({ chosen, onToggle, onReset }) => {
-    const [values, setValues] = useState(empty)
-    const [status, setStatus] = useState('idle') // idle · sending · done · failed
-    const [missing, setMissing] = useState(false)
-    const inTeam = events.some((event) => event.team && chosen.includes(event.id))
+// a file picker that refuses files over the size limit before the form is sent
+const FileField = ({ label, file, onPick, wide }) => {
+    const pick = (e) => {
+        const chosen = e.target.files[0] ?? null
+        const tooBig = chosen && chosen.size > uploads.maxBytes
+        e.target.setCustomValidity(tooBig ? `This file is larger than ${megabytes} MB. Please choose a smaller one.` : '')
+        if (tooBig) e.target.reportValidity()
+        onPick(tooBig ? null : chosen)
+    }
+    return (
+        <label className={`nmd-field nmd-file${wide ? ' nmd-field-wide' : ''}`}>
+            <span>{label}</span>
+            <input type="file" accept={uploads.types} onChange={pick} required />
+            <em className={file ? 'nmd-file-name nmd-file-on' : 'nmd-file-name'}>
+                <Paperclip size={15} /> {file ? file.name : `JPG, PNG or PDF, up to ${megabytes} MB`}
+            </em>
+        </label>
+    )
+}
 
-    const bind = (key) => ({ name: key, value: values[key], onChange: (e) => setValues((v) => ({ ...v, [key]: e.target.value })) })
+const RegistrationForm = ({ chosen, onToggle, onReset }) => {
+    const [values, setValues] = useState(blank)
+    const [status, setStatus] = useState('idle') // idle · uploading · sending · done · failed
+    const [error, setError] = useState('')
+    const [missing, setMissing] = useState(false)
+
+    const set = (key, value) => setValues((v) => ({ ...v, [key]: value }))
+    const bind = (key) => ({ name: key, value: values[key], onChange: (e) => set(key, e.target.value) })
+    const setMember = (index, key, value) => setValues((v) => ({
+        ...v,
+        members: v.members.map((member, i) => (i === index ? { ...member, [key]: value } : member))
+    }))
+    const bindMember = (index, key) => ({ value: values.members[index][key], onChange: (e) => setMember(index, key, e.target.value) })
+
+    const busy = status === 'uploading' || status === 'sending'
+    const choiceCount = choiceEvents.filter((event) => chosen.includes(event.id)).length
+    const toggle = (id) => { setMissing(false); onToggle(id) }
+
+    // the server explains what went wrong in a sentence the visitor can act on
+    const call = async (path, body) => {
+        const response = await fetch(`/api/nmd/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        const result = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(result.error ?? 'Your registration could not be sent. Please try again in a few minutes.')
+        return result
+    }
+
+    // each file goes straight to storage with a signed form from the server
+    const sendFiles = async (files) => {
+        const { uploads: forms } = await call('upload-urls', { files: files.map(({ slot, file }) => ({ slot, type: file.type, size: file.size })) })
+        await Promise.all(forms.map(async ({ slot, url, fields }) => {
+            const form = new FormData()
+            Object.entries(fields).forEach(([key, value]) => form.append(key, value))
+            form.append('file', files.find((f) => f.slot === slot).file)
+            const response = await fetch(url, { method: 'POST', body: form })
+            if (!response.ok) throw new Error('A file could not be uploaded. Check that it is a JPG, PNG or PDF under 5 MB, then try again.')
+        }))
+        return Object.fromEntries(forms.map(({ slot, key }) => [slot, key]))
+    }
 
     const submit = async (e) => {
         e.preventDefault()
         if (!chosen.length) return setMissing(true)
         if (!open) return
-        setStatus('sending')
+        const team = values.members.slice(0, values.size)
+        setError('')
         try {
-            // sent as plain text so the browser does not need a pre-flight request, which Apps Script cannot answer
-            const response = await fetch(REGISTRATION_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ ...values, teammates: inTeam ? values.teammates : '', events: events.filter((x) => chosen.includes(x.id)).map((x) => x.name) })
+            setStatus('uploading')
+            const files = await sendFiles([
+                ...team.map((member, i) => ({ slot: `idCard${i + 1}`, file: member.idCard })),
+                { slot: 'receipt', file: values.receipt }
+            ])
+            setStatus('sending')
+            await call('register', {
+                teamName: values.teamName,
+                college: values.college,
+                events: events.filter((event) => chosen.includes(event.id)).map((event) => event.id),
+                paymentId: values.paymentId,
+                members: team.map(({ idCard: _file, ...member }) => member),
+                files,
+                website: values.website
             })
-            const result = await response.json()
-            if (!result.ok) throw new Error(result.error)
             setStatus('done')
-        } catch {
+        } catch (failure) {
+            setError(failure.message)
             setStatus('failed')
         }
     }
@@ -45,9 +120,9 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
             <div className="nmd-form nmd-done" role="status">
                 <CheckCircle2 size={52} />
                 <h3>You&rsquo;re registered!</h3>
-                <p>Thank you, {values.name}. See you on {symposium.date}.</p>
-                <button type="button" className="nmd-button nmd-button-line" onClick={() => { setValues(empty); onReset(); setStatus('idle') }}>
-                    Register someone else
+                <p>&ldquo;{values.teamName}&rdquo; is in. Keep your payment receipt, and see you on {symposium.date}.</p>
+                <button type="button" className="nmd-button nmd-button-line" onClick={() => { setValues(blank()); onReset(); setStatus('idle') }}>
+                    Register another team
                 </button>
             </div>
         )
@@ -57,45 +132,105 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
         <form className="nmd-form" onSubmit={submit}>
             {!open && <p className="nmd-notice" role="status">Online registration opens soon.</p>}
 
-            <fieldset className="nmd-picks">
-                <legend>Choose your events</legend>
-                {events.map((event) => (
-                    <label key={event.id} className={chosen.includes(event.id) ? 'nmd-pick nmd-pick-on' : 'nmd-pick'}>
-                        <input type="checkbox" checked={chosen.includes(event.id)} onChange={() => { setMissing(false); onToggle(event.id) }} />
-                        <b aria-hidden="true">{event.symbol}</b>
-                        {event.name}
-                    </label>
+            {/* 1 · Team */}
+            <section className="nmd-step">
+                <h3><b>1</b> Your team</h3>
+                <div className="nmd-fields">
+                    <Field label="Team name"><input {...bind('teamName')} required maxLength={60} /></Field>
+                    <Field label="College (all members)"><input {...bind('college')} required maxLength={150} autoComplete="organization" /></Field>
+                </div>
+                <fieldset className="nmd-size">
+                    <legend>Team size</legend>
+                    {Array.from({ length: MAX_TEAM - MIN_TEAM + 1 }, (_, i) => MIN_TEAM + i).map((n) => (
+                        <label key={n} className={values.size === n ? 'nmd-size-on' : ''}>
+                            <input type="radio" name="size" checked={values.size === n} onChange={() => set('size', n)} />
+                            {n} members
+                        </label>
+                    ))}
+                </fieldset>
+            </section>
+
+            {/* 2 · Members */}
+            <section className="nmd-step">
+                <h3><b>2</b> Team members</h3>
+                {values.members.slice(0, values.size).map((member, i) => (
+                    <div key={i} className="nmd-member">
+                        <h4>{i === 0 ? 'Member 1 · you' : `Member ${i + 1}`}</h4>
+                        <div className="nmd-fields">
+                            <Field label="Full name"><input {...bindMember(i, 'name')} required maxLength={80} autoComplete={i === 0 ? 'name' : 'off'} /></Field>
+                            <Field label="Phone number"><input {...bindMember(i, 'phone')} type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits" autoComplete={i === 0 ? 'tel' : 'off'} /></Field>
+                            <Field label="Email"><input {...bindMember(i, 'email')} type="email" required maxLength={120} autoComplete={i === 0 ? 'email' : 'off'} /></Field>
+                            <Field label="Department"><input {...bindMember(i, 'department')} required maxLength={80} /></Field>
+                            <Field label="Year of study">
+                                <select {...bindMember(i, 'year')} required>
+                                    <option value="" disabled>Select</option>
+                                    {YEARS.map((y) => <option key={y}>{y}</option>)}
+                                </select>
+                            </Field>
+                            <FileField label="College ID card (photo)" file={member.idCard} onPick={(file) => setMember(i, 'idCard', file)} />
+                        </div>
+                    </div>
                 ))}
+            </section>
+
+            {/* 3 · Events */}
+            <section className="nmd-step">
+                <h3><b>3</b> Events</h3>
+                <fieldset className="nmd-picks">
+                    <legend>Pick up to {CHOICE_LIMIT} <small>({choiceCount} of {CHOICE_LIMIT} chosen)</small></legend>
+                    {choiceEvents.map((event) => {
+                        const on = chosen.includes(event.id)
+                        const full = !on && choiceCount >= CHOICE_LIMIT
+                        return (
+                            <label key={event.id} className={`nmd-pick${on ? ' nmd-pick-on' : ''}${full ? ' nmd-pick-off' : ''}`}>
+                                <input type="checkbox" checked={on} disabled={full} onChange={() => toggle(event.id)} />
+                                <b aria-hidden="true">{event.symbol}</b>
+                                {event.name}
+                            </label>
+                        )
+                    })}
+                </fieldset>
+                <fieldset className="nmd-picks">
+                    <legend>Open to every team <small>(optional)</small></legend>
+                    {openEvents.map((event) => (
+                        <label key={event.id} className={`nmd-pick${chosen.includes(event.id) ? ' nmd-pick-on' : ''}`}>
+                            <input type="checkbox" checked={chosen.includes(event.id)} onChange={() => toggle(event.id)} />
+                            <b aria-hidden="true">{event.symbol}</b>
+                            {event.name}
+                        </label>
+                    ))}
+                </fieldset>
                 {missing && <p className="nmd-error" role="alert">Pick at least one event.</p>}
-            </fieldset>
+            </section>
 
-            <div className="nmd-fields">
-                <Field label="Full name"><input {...bind('name')} required maxLength={80} autoComplete="name" /></Field>
-                <Field label="Email"><input {...bind('email')} type="email" required maxLength={120} autoComplete="email" /></Field>
-                <Field label="Phone number"><input {...bind('phone')} type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits" autoComplete="tel" /></Field>
-                <Field label="College"><input {...bind('college')} required maxLength={120} autoComplete="organization" /></Field>
-                <Field label="Department"><input {...bind('department')} required maxLength={80} /></Field>
-                <Field label="Year of study">
-                    <select {...bind('year')} required>
-                        <option value="" disabled>Select</option>
-                        {['1st year', '2nd year', '3rd year', '4th year', 'Postgraduate', 'Other'].map((y) => <option key={y}>{y}</option>)}
-                    </select>
-                </Field>
-                {inTeam && (
-                    <Field label="Teammates (names, one per line)" wide>
-                        <textarea {...bind('teammates')} rows={3} maxLength={300} />
-                    </Field>
-                )}
-                {/* left empty by people; automated spam tends to fill it */}
-                <input {...bind('website')} className="nmd-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            </div>
+            {/* 4 · Payment */}
+            <section className="nmd-step">
+                <h3><b>4</b> Payment</h3>
+                <div className="nmd-pay">
+                    <div>
+                        <strong>₹{symposium.fee}</strong>
+                        <span>per team</span>
+                    </div>
+                    <p>Pay on the college payment page, then come back and add your payment ID and receipt below.</p>
+                    <a href={symposium.payment} target="_blank" rel="noopener noreferrer" className="nmd-button nmd-button-gold">
+                        Pay ₹{symposium.fee} <ExternalLink size={15} />
+                    </a>
+                </div>
+                <div className="nmd-fields">
+                    <Field label="Razorpay payment ID"><input {...bind('paymentId')} required maxLength={40} pattern="[A-Za-z0-9_\-]{4,40}" title="Letters, digits, - and _ only, as shown on your receipt" placeholder="pay_XXXXXXXXXXXXXX" autoComplete="off" /></Field>
+                    <FileField label="Payment receipt" file={values.receipt} onPick={(file) => set('receipt', file)} />
+                </div>
+            </section>
 
-            {status === 'failed' && <p className="nmd-error" role="alert">Your registration could not be sent. Please try again in a few minutes.</p>}
+            {/* left empty by people; automated spam tends to fill it */}
+            <input {...bind('website')} className="nmd-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-            <button type="submit" className="nmd-button nmd-button-gold" disabled={!open || status === 'sending'}>
-                {status === 'sending' ? <><Loader2 size={17} className="nmd-spin" /> Sending…</> : <><Send size={17} /> {open ? 'Register' : 'Registration opens soon'}</>}
+            {status === 'failed' && <p className="nmd-error" role="alert">{error}</p>}
+
+            <button type="submit" className="nmd-button nmd-button-gold" disabled={!open || busy}>
+                {busy ? <><Loader2 size={17} className="nmd-spin" /> {status === 'uploading' ? 'Uploading files…' : 'Saving…'}</> : <><Send size={17} /> {open ? 'Register team' : 'Registration opens soon'}</>}
             </button>
-            <p className="nmd-privacy">Your details are used only to organise the symposium.</p>
+            <p className="nmd-privacy">Your details and uploads are used only to organise the symposium.</p>
         </form>
     )
 }

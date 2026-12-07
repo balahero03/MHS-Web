@@ -50,3 +50,7 @@ desktop.ini
 # AI / Assistant
 .gemini/
 .antigravity/
+
+# Neon
+.neon
+.env*

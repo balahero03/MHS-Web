@@ -1,0 +1,34 @@
+-- NMD'26 registrations. Apply with: psql "$DATABASE_URL_UNPOOLED" -f db/schema.sql
+-- Safe to run again: every statement checks whether its object already exists.
+
+create table if not exists teams (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  team_name   text not null check (length(team_name) between 1 and 60),
+  college     text not null check (length(college) between 1 and 150),
+  events      text[] not null check (cardinality(events) >= 1),
+  payment_id  text not null check (length(payment_id) between 1 and 40),
+  receipt_key text not null unique
+);
+
+-- one team per name and per payment, ignoring case
+create unique index if not exists teams_name_unique on teams (lower(team_name));
+create unique index if not exists teams_payment_unique on teams (lower(payment_id));
+
+create table if not exists members (
+  id          uuid primary key default gen_random_uuid(),
+  team_id     uuid not null references teams (id) on delete cascade,
+  position    smallint not null check (position between 1 and 3),
+  name        text not null check (length(name) between 1 and 80),
+  phone       text not null check (phone ~ '^[0-9]{10,15}$'), -- digits only
+  email       text not null check (length(email) between 3 and 120),
+  department  text not null check (length(department) between 1 and 80),
+  year        text not null,
+  id_card_key text not null unique,
+  unique (team_id, position)
+);
+
+-- a student can be in only one team: same email (ignoring case) or same phone (last 10 digits)
+create unique index if not exists members_email_unique on members (lower(email));
+create unique index if not exists members_phone_unique on members (right(phone, 10));
+create index if not exists members_team on members (team_id);

@@ -14,12 +14,13 @@ import Society from './pages/Society'
 import Resources from './pages/Resources'
 import NMD from './pages/NMD'
 import NMDRegister from './pages/NMDRegister'
+import NMDAdmin from './pages/NMDAdmin'
 
 const NavLink = ({ to, label, onClick }) => {
   const location = useLocation()
   return (
     <li>
-      <Link to={to} onClick={onClick} className={location.pathname === to ? 'active' : ''}>{label}</Link>
+      <Link to={to} onClick={onClick} className={location.pathname === to || (to !== '/' && location.pathname.startsWith(`${to}/`)) ? 'active' : ''}>{label}</Link>
     </li>
   )
 }
@@ -71,6 +72,7 @@ function AppInner() {
               <NavLink to="/" label="Home" />
               <NavLink to="/society" label="Society" />
               <NavLink to="/resources" label="Resources" />
+              <NavLink to="/nmd26" label="NMD’26" />
             </ul>
           </nav>
 
@@ -175,6 +177,7 @@ function AppInner() {
             <Route path="/resources" element={<Resources />} />
             <Route path="/nmd26" element={<NMD />} />
             <Route path="/nmd26/register" element={<NMDRegister />} />
+            <Route path="/nmd26/admin" element={<NMDAdmin />} />
           </Routes>
         </Motion.div>
       </main>

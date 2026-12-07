@@ -137,7 +137,6 @@
 }
 
 .mh-button svg { width: 1.15em; height: 1.15em; }
-button.mh-button { border-style: solid; }
 
 .mh-button-solid {
   min-width: calc(var(--u) * 178);
@@ -146,65 +145,7 @@ button.mh-button { border-style: solid; }
   box-shadow: 0 10px 28px rgba(40, 40, 225, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
-.mh-button-ghost {
-  color: #101b5e;
-  background: rgba(255, 255, 255, 0.35);
-  border: 1px solid #4a55b8;
-}
-
 .mh-button:hover { translate: 0 -3px; box-shadow: 0 16px 34px rgba(40, 40, 225, 0.35); }
-
-/* ── Scroll cue ── */
-.mh-scroll {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.mh-scroll button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--u) * 8);
-  padding: 6px 18px max(14px, calc(var(--u) * 18));
-  border: 0;
-  background: none;
-  color: #2a3480;
-  font: 500 max(13px, calc(var(--u) * 12)) 'Inter', var(--font-main);
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.mh-mouse {
-  position: relative;
-  width: 1.5em;
-  height: 2.4em;
-  border: 1.5px solid #3a4590;
-  border-radius: 1em;
-}
-
-.mh-mouse::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0.4em;
-  width: 2px;
-  height: 0.5em;
-  margin-left: -1px;
-  border-radius: 2px;
-  background: #3a4590;
-  animation: mh-wheel 2.4s ease-in-out infinite;
-}
-
-@keyframes mh-wheel { 60% { translate: 0 0.7em; opacity: 0.2; } }
-
-.mh-scroll button:hover { color: #1230d8; }
 
 /* ── Second screen: institutional events, on the same background as the other pages ── */
 .mh-events {
@@ -339,8 +280,7 @@ button.mh-button { border-style: solid; }
 @media (prefers-reduced-motion: reduce) {
   .mh-formula .mh-float,
   .mh-button-solid::after,
-  .mh-caret,
-  .mh-mouse::after { animation: none; }
+  .mh-caret { animation: none; }
 }
 
 /* ── Countdown under the buttons: an equation that runs down to the day ── */
