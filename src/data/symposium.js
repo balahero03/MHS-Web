@@ -96,3 +96,62 @@ export const instructions = [
     'Travel and accommodation are not provided. Refreshments will be provided.',
     'Save or screenshot the payment confirmation or receipt, and upload it with your Razorpay payment ID when you register.'
 ]
+
+// ── Core committee, shown on /nmd26 after the events ──
+// Photos live in public/nmd26/committee/<photo>.jpg, all cropped to the same 4:5 portrait (600 × 750).
+// Leadership comes first, then each vertical with its short code and full name; groups and people show in this order.
+export const committee = [
+    {
+        name: 'Leadership',
+        people: [
+            { name: 'Udhaya Manikandan', role: 'Overall Symposium Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'udhaya', linkedin: 'https://www.linkedin.com/in/connectwithudhayamanikandan' },
+            { name: 'Vishwa Sivamurugan', role: 'Overall Symposium Head', study: 'III B.E BME', college: 'SSN', photo: 'vishwa', linkedin: 'https://www.linkedin.com/in/vishwa-siva/' },
+            { name: 'Yogesh Vaduganathan T', role: 'Overall Symposium Head', study: 'III B.E BME', college: 'SSN', photo: 'yogesh', linkedin: 'https://www.linkedin.com/in/yogesh-vaduganathan-24a52a32a' }
+        ]
+    },
+    {
+        code: 'CCP',
+        name: 'Programming',
+        full: 'Content, Curation & Programme',
+        people: [
+            { name: 'Oviya T S', role: 'Committee Head', study: 'III B.Tech IT', college: 'SSN', photo: 'oviya', linkedin: 'https://www.linkedin.com/in/oviya-t-s-147b52329/' },
+            { name: 'Rithik Kumaran K', role: 'Committee Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'rithik', linkedin: 'https://www.linkedin.com/in/rithikkumarank' }
+        ]
+    },
+    {
+        code: 'LIT',
+        name: 'Infrastructure',
+        full: 'Logistics, Infrastructure & Technical',
+        people: [
+            { name: 'Balamuthukrishnan B', role: 'Committee Head', study: 'III B.Tech IT', college: 'SSN', photo: 'bala', linkedin: 'https://www.linkedin.com/in/bala-muthu-krishnan' }
+        ]
+    },
+    {
+        code: 'MMOP',
+        name: 'Outreach',
+        full: 'Marketing, Media, Outreach & PR',
+        people: [
+            { name: 'Syed Mohamed Fazil Hussain S', role: 'Committee Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'faazil', linkedin: 'https://www.linkedin.com/in/syed-mohamed-fazil-hussain-s/' },
+            { name: 'Yuva Sriram', role: 'Committee Head', study: 'III B.E BME', college: 'SSN', photo: 'yuva', linkedin: 'https://www.linkedin.com/in/yuva-sriram' }
+        ]
+    },
+    {
+        code: 'CREC',
+        name: 'Operations',
+        full: 'Creativity, Registration, Engagement & Coordination',
+        people: [
+            { name: 'Lakshaa M S', role: 'Committee Head', study: 'III B.E BME', college: 'SSN', photo: 'lakshaa', linkedin: 'https://www.linkedin.com/in/lakshaa-m-s' },
+            { name: 'Smrithi S', role: 'Committee Head', study: 'III B.E BME', college: 'SSN', photo: 'smrithi', linkedin: 'https://www.linkedin.com/in/smrithi-s-41968b389' },
+            { name: 'Sandhya B Rajan', role: 'Committee Head', study: 'III B.E Civil', college: 'SSN', photo: 'sandya', linkedin: 'https://www.linkedin.com/in/sandyabrajan' }
+        ]
+    },
+    {
+        code: 'FAH',
+        name: 'Administration',
+        full: 'Food, Administration & Hospitality',
+        people: [
+            { name: 'Ganesh Macherla', role: 'Committee Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'ganesh', linkedin: 'https://www.linkedin.com/in/ganesh-macherla/' },
+            { name: 'Nethraa P', role: 'Committee Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'nethraa', linkedin: 'https://www.linkedin.com/in/nethraa-p-4a1405334' }
+        ]
+    }
+]

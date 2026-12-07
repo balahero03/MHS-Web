@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion as Motion } from 'framer-motion'
 import { ArrowRight, CalendarDays, ExternalLink, MapPin, Phone, Trophy } from 'lucide-react'
 import HeroCountdown from '../components/home/HeroCountdown'
+import Committee from '../components/nmd/Committee'
 import { events, symposium } from '../data/symposium'
 import './NMD.css'
 
@@ -126,6 +127,8 @@ const NMD = () => {
                     ))}
                 </ol>
             </section>
+
+            <Committee />
 
             <div className="nmd-cta">
                 <h2>Ready to take part?</h2>

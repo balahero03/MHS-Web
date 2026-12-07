@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
+
 /* ── National Mathematics Day symposium page ── */
 .nmd { padding-top: clamp(24px, 4vw, 40px); padding-bottom: 100px; --gold: #f2bd18; --ink: #0b1a52; }
 
@@ -275,3 +277,70 @@ a.nmd-button { text-decoration: none; }
 /* ── Organiser page ── */
 .nmd-admin-login { max-width: 420px; margin: 3rem auto; display: flex; flex-direction: column; gap: 1.2rem; }
 .nmd-admin-login h1 { font-size: 1.6rem !important; font-weight: 900; color: var(--ink); }
+
+/* ── Core committee: one polaroid template for everyone ── */
+.nmd-team { margin-top: 3rem; }
+.nmd-team-intro { max-width: 640px; margin: 0 auto 1.3rem; text-align: center; }
+.nmd-team-full { margin-top: 6px; font-size: 0.95rem; font-weight: 800; color: var(--ink); }
+.nmd-team-head { display: flex; font-family: var(--font-mono) !important; align-items: center; justify-content: center; gap: 14px; text-align: center; font: 700 0.78rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #8a6a00; }
+.nmd-team-head::before, .nmd-team-head::after { content: ''; flex: 0 1 46px; height: 1px; background: #dcae3c; }
+
+.nmd-people { list-style: none; padding: 1.2rem 0 0.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 250px)); justify-content: center; gap: 2.2rem 1.8rem; }
+
+/* the polaroid: white frame, a strip of tape, a slight tilt that alternates card to card */
+.nmd-person {
+  --tilt: -2.5deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 16px;
+  background: #ffffff;
+  border: 1px solid #eceff8;
+  box-shadow: 0 12px 28px rgba(11, 26, 82, 0.14);
+  rotate: var(--tilt);
+  transition: rotate 0.4s ease, translate 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.nmd-person:nth-child(even) { --tilt: 2deg; }
+.nmd-person:nth-child(3n) { --tilt: -1deg; }
+.nmd-person-tape { position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; translate: -50% 0; rotate: calc(var(--tilt) * -1.5); background: rgba(242, 189, 24, 0.55); }
+
+.nmd-person-def { margin-bottom: 10px; font-size: 0.78rem; line-height: 1.35; color: var(--ink); }
+.nmd-person-def b { font-weight: 800; }
+.nmd-person-def i { color: #55608a; }
+
+.nmd-person-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink); }
+.nmd-person-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.45s ease, scale 0.6s ease; }
+
+.nmd-person h4 { margin: 10px 0; text-align: center; font: 600 1.75rem/1.05 'Caveat', cursive; letter-spacing: 0; color: var(--ink); }
+
+/* "Proof." line, closed by ∎ */
+.nmd-person-proof { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 9px; border-top: 1px dashed #d9dff2; }
+.nmd-person-proof p { flex: 1; font-size: 0.76rem; line-height: 1.35; color: #3c4773; }
+.nmd-person-proof p b { font: italic 600 0.92rem 'Times New Roman', serif; color: var(--ink); }
+.nmd-person-proof a { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 7px; border: 1px solid #d9dff2; color: var(--ink); transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease; }
+.nmd-person-proof a:hover, .nmd-person-proof a:focus-visible { border-color: var(--ink); background: var(--ink); color: var(--gold); }
+.nmd-person-qed { width: 11px; height: 11px; flex-shrink: 0; background: var(--ink); transition: background 0.3s ease; }
+
+.nmd-person:hover, .nmd-person:focus-within { rotate: 0deg; translate: 0 -6px; border-color: var(--gold); box-shadow: 0 22px 44px rgba(242, 189, 24, 0.3); }
+.nmd-person:hover img, .nmd-person:focus-within img { filter: none; scale: 1.04; }
+.nmd-person:hover .nmd-person-qed, .nmd-person:focus-within .nmd-person-qed { background: var(--gold); }
+
+/* phones and tablets cannot hover: show the photos in colour */
+@media (hover: none) {
+  .nmd-person-photo img { filter: none; }
+}
+@media (max-width: 520px) {
+  .nmd-people { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 0.9rem; }
+  .nmd-person { padding: 9px 9px 11px; }
+  .nmd-person-tape { width: 60px; height: 18px; top: -9px; }
+  .nmd-person-def { margin-bottom: 7px; font-size: 0.64rem; }
+  .nmd-person h4 { font-size: 1.3rem; }
+  .nmd-person-proof { gap: 6px; }
+  .nmd-person-proof p { font-size: 0.64rem; }
+  .nmd-person-proof p b { font-size: 0.78rem; }
+  .nmd-person-proof a { width: 24px; height: 24px; }
+  .nmd-person-qed { width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nmd-person, .nmd-person img { transition: none; }
+}
