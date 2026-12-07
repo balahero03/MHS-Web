@@ -16,6 +16,7 @@ import NMD from './pages/NMD'
 import NMDRegister from './pages/NMDRegister'
 import NMDAdmin from './pages/NMDAdmin'
 import NotFound from './pages/NotFound'
+import ErrorBoundary from './components/ErrorBoundary'
 import { IntroGate } from './components/IntroLoader'
 
 const NavLink = ({ to, label, onClick }) => {
@@ -169,19 +170,21 @@ function AppInner() {
       {/* ── Main Content ─────────────────────────────────────────── */}
       <main>
         <Motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/society" element={<Society />} />
-            {/* the page used to live at /about */}
-            <Route path="/about" element={<Navigate to="/society" replace />} />
-            {/* the events now live on the home page */}
-            <Route path="/events" element={<Navigate to="/" replace />} />
-            <Route path="/resources" element={<Resources />} />
-            <Route path="/nmd26" element={<IntroGate><NMD /></IntroGate>} />
-            <Route path="/nmd26/register" element={<IntroGate><NMDRegister /></IntroGate>} />
-            <Route path="/nmd26/admin" element={<NMDAdmin />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <ErrorBoundary key={location.pathname}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/society" element={<Society />} />
+              {/* the page used to live at /about */}
+              <Route path="/about" element={<Navigate to="/society" replace />} />
+              {/* the events now live on the home page */}
+              <Route path="/events" element={<Navigate to="/" replace />} />
+              <Route path="/resources" element={<Resources />} />
+              <Route path="/nmd26" element={<IntroGate><NMD /></IntroGate>} />
+              <Route path="/nmd26/register" element={<IntroGate><NMDRegister /></IntroGate>} />
+              <Route path="/nmd26/admin" element={<NMDAdmin />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </ErrorBoundary>
         </Motion.div>
       </main>
 
