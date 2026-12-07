@@ -99,10 +99,13 @@ export const instructions = [
 
 // ── Core committee, shown on /nmd26 after the events ──
 // Photos live in public/nmd26/committee/<photo>.jpg, all cropped to the same 4:5 portrait (600 × 750).
-// Leadership comes first, then each vertical with its short code and full name; groups and people show in this order.
+// Groups and people show in this order. `row` puts groups side by side: row 1 the overall heads (3 cards),
+// row 2 MMOP · LIT · CCP (5 cards), row 3 CREC · FAH (5 cards).
 export const committee = [
     {
+        row: 1,
         name: 'Leadership',
+        full: 'Overall Symposium Heads',
         people: [
             { name: 'Udhaya Manikandan', role: 'Overall Symposium Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'udhaya', linkedin: 'https://www.linkedin.com/in/connectwithudhayamanikandan' },
             { name: 'Vishwa Sivamurugan', role: 'Overall Symposium Head', study: 'III B.E BME', college: 'SSN', photo: 'vishwa', linkedin: 'https://www.linkedin.com/in/vishwa-siva/' },
@@ -110,23 +113,7 @@ export const committee = [
         ]
     },
     {
-        code: 'CCP',
-        name: 'Programming',
-        full: 'Content, Curation & Programme',
-        people: [
-            { name: 'Oviya T S', role: 'Committee Head', study: 'III B.Tech IT', college: 'SSN', photo: 'oviya', linkedin: 'https://www.linkedin.com/in/oviya-t-s-147b52329/' },
-            { name: 'Rithik Kumaran K', role: 'Committee Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'rithik', linkedin: 'https://www.linkedin.com/in/rithikkumarank' }
-        ]
-    },
-    {
-        code: 'LIT',
-        name: 'Infrastructure',
-        full: 'Logistics, Infrastructure & Technical',
-        people: [
-            { name: 'Balamuthukrishnan B', role: 'Committee Head', study: 'III B.Tech IT', college: 'SSN', photo: 'bala', linkedin: 'https://www.linkedin.com/in/bala-muthu-krishnan' }
-        ]
-    },
-    {
+        row: 2,
         code: 'MMOP',
         name: 'Outreach',
         full: 'Marketing, Media, Outreach & PR',
@@ -136,6 +123,27 @@ export const committee = [
         ]
     },
     {
+        row: 2,
+        featured: true, // a larger card, the centrepiece of row 2
+        code: 'LIT',
+        name: 'Infrastructure',
+        full: 'Logistics, Infrastructure & Technical',
+        people: [
+            { name: 'Balamuthukrishnan B', role: 'Committee Head', study: 'III B.Tech IT', college: 'SSN', photo: 'bala', linkedin: 'https://www.linkedin.com/in/bala-muthu-krishnan' }
+        ]
+    },
+    {
+        row: 2,
+        code: 'CCP',
+        name: 'Programming',
+        full: 'Content, Curation & Programme',
+        people: [
+            { name: 'Oviya T S', role: 'Committee Head', study: 'III B.Tech IT', college: 'SSN', photo: 'oviya', linkedin: 'https://www.linkedin.com/in/oviya-t-s-147b52329/' },
+            { name: 'Rithik Kumaran K', role: 'Committee Head', study: 'III B.Tech CSE (IoT)', college: 'SNU', photo: 'rithik', linkedin: 'https://www.linkedin.com/in/rithikkumarank' }
+        ]
+    },
+    {
+        row: 3,
         code: 'CREC',
         name: 'Operations',
         full: 'Creativity, Registration, Engagement & Coordination',
@@ -146,6 +154,7 @@ export const committee = [
         ]
     },
     {
+        row: 3,
         code: 'FAH',
         name: 'Administration',
         full: 'Food, Administration & Hospitality',
