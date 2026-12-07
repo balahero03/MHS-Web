@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -7,20 +8,12 @@ const localApi = () => ({
   name: 'local-api',
   configureServer(server) {
     Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), ''))
-    server.middlewares.use('/api', async (req, res, next) => {
+    server.middlewares.use('/api', async (req, res) => {
       const path = new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '')
-      if (!/^[\w/-]+$/.test(path) || path.includes('_lib')) return next()
-      let route
-      try {
-        route = await server.ssrLoadModule(`/api${path}.js`)
-      } catch {
-        return next()
-      }
+      // like vercel.json: an address without a function goes to api/404.js
+      const known = /^[\w/-]+$/.test(path) && !path.includes('_lib') && existsSync(`api${path}.js`)
+      const route = await server.ssrLoadModule(known ? `/api${path}.js` : '/api/404.js')
       const handler = route[req.method]
-      if (!handler) {
-        res.statusCode = 405
-        return res.end()
-      }
       const chunks = []
       for await (const chunk of req) chunks.push(chunk)
       const request = new Request(new URL(req.url, `http://${req.headers.host}`), {

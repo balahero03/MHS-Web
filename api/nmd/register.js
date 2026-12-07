@@ -4,7 +4,7 @@
 import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
 import { sql } from '../_lib/db.js'
-import { json, readJson } from '../_lib/http.js'
+import { json, readJson, route } from '../_lib/http.js'
 import { checkRegistration } from '../_lib/rules.js'
 import { describe } from '../_lib/storage.js'
 
@@ -18,7 +18,7 @@ const duplicates = {
     members_id_card_key_key: 'This upload was already used. Please attach your files again.'
 }
 
-export async function POST(request) {
+async function register(request) {
     let body
     try {
         body = await readJson(request)
@@ -53,3 +53,5 @@ export async function POST(request) {
     }
     return json({ ok: true, team: data.teamName })
 }
+
+export const { GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS } = route({ POST: register })

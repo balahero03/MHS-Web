@@ -4,11 +4,11 @@
 // which keeps large files off this function (Vercel limits a request body to 4.5 MB).
 import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
-import { json, readJson } from '../_lib/http.js'
+import { json, readJson, route } from '../_lib/http.js'
 import { checkUploadRequest } from '../_lib/rules.js'
 import { uploadForm } from '../_lib/storage.js'
 
-export async function POST(request) {
+async function uploadUrls(request) {
     let body
     try {
         body = await readJson(request)
@@ -26,3 +26,5 @@ export async function POST(request) {
     }))
     return json({ uploads: forms })
 }
+
+export const { GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS } = route({ POST: uploadUrls })

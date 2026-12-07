@@ -2,7 +2,7 @@
 // → { teams: [...] } with one-hour links to each ID card and receipt. For organisers only.
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { sql } from '../_lib/db.js'
-import { json } from '../_lib/http.js'
+import { json, route } from '../_lib/http.js'
 import { viewLink } from '../_lib/storage.js'
 
 const digest = (value) => createHash('sha256').update(value).digest()
@@ -14,7 +14,7 @@ const allowed = (request) => {
     return Boolean(password && given) && timingSafeEqual(digest(given), digest(password))
 }
 
-export async function GET(request) {
+async function listTeams(request) {
     if (!process.env.ADMIN_PASSWORD) return json({ error: 'The admin password is not set on the server.' }, 503)
     if (!allowed(request)) return json({ error: 'Wrong password.' }, 401)
 
@@ -40,3 +40,5 @@ export async function GET(request) {
     })))
     return json({ teams })
 }
+
+export const { GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS } = route({ GET: listTeams })
