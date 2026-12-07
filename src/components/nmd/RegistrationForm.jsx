@@ -49,6 +49,24 @@ const FileField = ({ label, file, onPick, wide }) => {
     )
 }
 
+// The Razorpay page accepts its fields in the link (participant_name, email, phone, institution_name),
+// but silently drops a name that holds anything other than plain letters and spaces, so names are cleaned first.
+const lettersOnly = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ')
+    .replace(/['’]/g, '').replace(/[^A-Za-z]+/g, ' ').trim()
+
+const paymentLink = (values) => {
+    const lead = values.members[0]
+    const phone = lead.phone.replace(/\D/g, '')
+    const fields = {
+        participant_name: lettersOnly(values.teamName) || lettersOnly(lead.name),
+        email: lead.email.trim(),
+        phone: phone.length >= 10 ? phone.slice(-10) : '',
+        institution_name: lettersOnly(values.college)
+    }
+    const query = new URLSearchParams(Object.entries(fields).filter(([, value]) => value))
+    return query.size ? `${symposium.payment}?${query}` : symposium.payment
+}
+
 const RegistrationForm = ({ chosen, onToggle, onReset }) => {
     const [ended] = useState(closed)
     const open = enabled && !ended
@@ -215,8 +233,8 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                         <strong>₹{symposium.fee}</strong>
                         <span>per team</span>
                     </div>
-                    <p>Pay on the college payment page, then come back and add your payment ID and receipt below.</p>
-                    <a href={symposium.payment} target="_blank" rel="noopener noreferrer" className="nmd-button nmd-button-gold">
+                    <p>Pay on the college payment page, then come back and add your payment ID and receipt below. Your team name, college and Member 1&rsquo;s email and phone are filled in there for you.</p>
+                    <a href={paymentLink(values)} target="_blank" rel="noopener noreferrer" className="nmd-button nmd-button-gold">
                         Pay ₹{symposium.fee} <ExternalLink size={15} />
                     </a>
                 </div>
