@@ -48,3 +48,16 @@ alter table teams add column if not exists payment_status text not null default 
   check (payment_status in ('pending', 'verified', 'rejected'));
 alter table teams add column if not exists checked_in_at timestamptz;
 alter table teams add column if not exists updated_at timestamptz;
+
+-- each event's own record of a team on the day: present at the event's venue, its score and its place.
+-- only teams checked in at the gate can have one (the API checks that); a place is held by one team per event
+create table if not exists event_entries (
+  team_id    uuid not null references teams (id) on delete cascade,
+  event_id   text not null,
+  present_at timestamptz,
+  score      numeric(7, 2) check (score between -99999 and 99999),
+  place      smallint check (place between 1 and 3),
+  updated_at timestamptz not null default now(),
+  primary key (team_id, event_id)
+);
+create unique index if not exists event_entries_place_unique on event_entries (event_id, place) where place is not null;

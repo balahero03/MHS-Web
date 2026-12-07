@@ -15,6 +15,7 @@ import Resources from './pages/Resources'
 import NMD from './pages/NMD'
 import NMDRegister from './pages/NMDRegister'
 import NMDAdmin from './pages/NMDAdmin'
+import NMDEventAdmin from './pages/NMDEventAdmin'
 import NotFound from './pages/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
 import { IntroGate } from './components/IntroLoader'
@@ -182,6 +183,7 @@ function AppInner() {
               <Route path="/nmd26" element={<IntroGate><NMD /></IntroGate>} />
               <Route path="/nmd26/register" element={<IntroGate><NMDRegister /></IntroGate>} />
               <Route path="/nmd26/admin" element={<NMDAdmin />} />
+              <Route path="/nmd26/admin/:event" element={<NMDEventAdmin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </ErrorBoundary>

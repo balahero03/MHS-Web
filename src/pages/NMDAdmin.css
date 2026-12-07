@@ -167,3 +167,46 @@ button.adm-stat:hover { border-color: #9fb0e6; }
 
 /* why a button is unavailable: check-in needs a verified payment */
 .adm-action-why { flex-basis: 100%; text-align: right; font-size: 0.76rem; color: var(--text-dim); }
+
+/* links to each event's page */
+.adm-events { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 1rem; }
+.adm-events > span { margin-right: 4px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5b6690; }
+.adm-events a { padding: 5px 10px; text-decoration: none; transition: background 0.15s ease; }
+.adm-events a:hover { background: #e3e9fd; }
+
+/* ── one event's page (/nmd26/admin/<event>) ── */
+.adm-symbol { margin-right: 0.35em; font-family: 'Times New Roman', serif; font-weight: 400; color: var(--primary); }
+.adm-lead { max-width: 760px; margin: -0.3rem 0 1.1rem; font-size: 0.88rem; line-height: 1.55; color: var(--text-dim); }
+.adm-stats-event { grid-template-columns: repeat(4, 1fr); }
+.adm-table-event tbody tr { cursor: default; }
+.adm-table-event tbody tr:hover { background: none; }
+.adm-row-present td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+.adm-table td small.adm-members { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.adm-members a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.adm-members a:hover { text-decoration: underline; }
+.adm-row-error { color: var(--bad) !important; font-weight: 700; }
+.adm-present { display: inline-flex; align-items: center; gap: 4px; }
+.adm-present .adm-icon:disabled { opacity: 0.35; cursor: not-allowed; }
+.adm-score { display: inline-flex; align-items: center; gap: 6px; }
+.adm-score input { width: 88px; min-height: 36px; padding: 0 10px; border: 1px solid #c9d2f0; border-radius: 9px; background: #fff; color: var(--ink); font: 700 0.92rem var(--font-main); font-variant-numeric: tabular-nums; }
+.adm-score input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(17, 85, 204, 0.12); }
+.adm-score input:disabled { background: var(--soft); border-color: var(--line); }
+.adm-place { min-height: 36px; padding: 0 8px; border: 1px solid #c9d2f0; border-radius: 9px; background: #fff; color: var(--ink); font: 700 0.85rem var(--font-main); cursor: pointer; }
+.adm-place:disabled { background: var(--soft); border-color: var(--line); cursor: not-allowed; }
+.adm-place-1 { background: #fff4cc; border-color: #e3b62a; color: #6d5100; }
+.adm-place-2 { background: #eef1f6; border-color: #a9b3c6; color: #3d465c; }
+.adm-place-3 { background: #f8e9dd; border-color: #cf9466; color: #6e3d16; }
+.adm-winners { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 1rem; color: #8a6a00; }
+.adm-place-tag { padding: 4px 10px; border: 1px solid; border-radius: 100px; font-size: 0.8rem; font-weight: 800; }
+.adm-foot-note { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.78rem; color: var(--text-dim); }
+@media (max-width: 700px) {
+  .adm-stats-event { grid-template-columns: repeat(2, 1fr); }
+  .adm-stats-event .adm-stat:first-child { grid-column: auto; }
+  /* four columns must fit a phone: the arrival time and button text shrink, the inputs narrow */
+  .adm-table-event td, .adm-table-event th { padding: 10px 6px; }
+  .adm-table-event td:first-child, .adm-table-event th:first-child { padding-left: 12px; }
+  .adm-table-event .adm-btn-solid { padding: 0 10px; }
+  .adm-present .adm-yes span { display: none; }
+  .adm-score input { width: 58px; padding: 0 6px; }
+  .adm-place { max-width: 66px; padding: 0 4px; }
+}

@@ -3,7 +3,10 @@ import {
     Check, Copy, Download, ExternalLink, FileText, Image as ImageIcon, Loader2, LogOut, Pencil,
     RefreshCw, RotateCcw, Search, Trash2, UserCheck, X
 } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { CHOICE_LIMIT, YEARS, events, symposium } from '../data/symposium'
+import AdminSignIn from '../components/nmd/AdminSignIn'
+import { SHORT, api, csvText, download, eventById, noIndex, tel, time, when } from '../components/nmd/adminShared'
 import './NMD.css'
 import './NMDAdmin.css'
 
@@ -11,29 +14,9 @@ import './NMDAdmin.css'
 // so the password is never kept in the browser. Everything happens on this one page:
 // two views of the same data (teams, students), filters, and a side panel per team.
 
-const eventById = Object.fromEntries(events.map((event) => [event.id, event]))
-const SHORT = { 'integration-bee': 'Integration Bee', ramanujan: 'Ramanujan', 'treasure-hunt': 'Treasure Hunt', connexions: 'Connexions', digital: 'Digital' }
 const STATUS = { pending: 'Pending', verified: 'Verified', rejected: 'Rejected' }
 
-const when = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-const time = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
-const tel = (phone) => `tel:+${phone.length === 10 ? `91${phone}` : phone}`
-
-const api = async (path, { method = 'GET', body } = {}) => {
-    const response = await fetch(`/api/nmd/admin/${path}`, body === undefined
-        ? { method }
-        : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    const result = await response.json().catch(() => ({}))
-    if (!response.ok) throw Object.assign(new Error(result.error ?? 'Something went wrong. Please try again.'), { status: response.status })
-    return result
-}
-
 // ── CSV of whatever the table shows ──
-// a cell starting with = + - @ would run as a formula in Excel or Sheets, so it is quoted as text
-const csvCell = (value) => {
-    const text = String(value ?? '')
-    return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`
-}
 const teamColumns = (team) => [
     when(team.createdAt), team.teamName, team.college, team.events.map((id) => eventById[id]?.name ?? id).join('; '),
     team.paymentId, STATUS[team.paymentStatus], team.checkedInAt ? when(team.checkedInAt) : ''
@@ -52,15 +35,7 @@ const toCsv = (view, teams) => {
             [...TEAM_HEAD, 'Member', ...MEMBER_HEAD],
             ...teams.flatMap((team) => team.members.map((m) => [...teamColumns(team), m.position, ...memberColumns(m)]))
         ]
-    return rows.map((row) => row.map(csvCell).join(',')).join('\r\n')
-}
-
-const download = (name, text) => {
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }))
-    link.download = name
-    link.click()
-    URL.revokeObjectURL(link.href)
+    return csvText(rows)
 }
 
 // ── small pieces ──
@@ -83,50 +58,6 @@ const CopyButton = ({ text, label }) => {
         <button type="button" className="adm-icon" onClick={copy} aria-label={`Copy ${label}`} title={`Copy ${label}`}>
             {done ? <Check size={15} /> : <Copy size={15} />}
         </button>
-    )
-}
-
-// ── sign-in ──
-const SignIn = ({ onDone, notice }) => {
-    const [username, setUsername] = useState('')
-    const [password, setPassword] = useState('')
-    const [error, setError] = useState('')
-    const [busy, setBusy] = useState(false)
-
-    const submit = async (e) => {
-        e.preventDefault()
-        setBusy(true)
-        setError('')
-        try {
-            await api('login', { method: 'POST', body: { username, password } })
-            setPassword('')
-            await onDone()
-        } catch (failure) {
-            setError(failure.message)
-        } finally {
-            setBusy(false)
-        }
-    }
-
-    return (
-        <div className="container nmd nmd-admin">
-            <form className="nmd-form nmd-admin-login" onSubmit={submit}>
-                <h1>NMD&rsquo;26 registrations</h1>
-                {notice && <p className="nmd-notice" role="status">{notice}</p>}
-                <label className="nmd-field">
-                    <span>Username</span>
-                    <input value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" autoCapitalize="none" spellCheck={false} autoFocus />
-                </label>
-                <label className="nmd-field">
-                    <span>Password</span>
-                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
-                </label>
-                {error && <p className="nmd-error" role="alert">{error}</p>}
-                <button type="submit" className="nmd-button nmd-button-gold" disabled={busy}>
-                    {busy ? <><Loader2 size={17} className="nmd-spin" /> Checking…</> : 'Sign in'}
-                </button>
-            </form>
-        </div>
     )
 }
 
@@ -437,14 +368,11 @@ const NMDAdmin = () => {
     const [payFilter, setPayFilter] = useState('all')
     const [arrivalFilter, setArrivalFilter] = useState('all')
     const [openId, setOpenId] = useState(null)
+    const navigate = useNavigate()
+    const [redirect, setRedirect] = useState(null) // an event login lands here: send it to its own page
 
-    useEffect(() => {
-        const tag = document.createElement('meta')
-        tag.name = 'robots'
-        tag.content = 'noindex'
-        document.head.append(tag)
-        return () => tag.remove()
-    }, [])
+    useEffect(noIndex, [])
+    useEffect(() => { if (redirect) navigate(redirect, { replace: true }) }, [redirect, navigate])
 
     const expired = () => {
         setTeams(null)
@@ -464,6 +392,11 @@ const NMDAdmin = () => {
             if (failure.status === 401) {
                 setTeams(null)
                 setState('signed-out')
+            } else if (failure.status === 403) {
+                // an event's login: its own page is the only one it opens
+                const session = await api('login').catch(() => null)
+                if (session?.role === 'event') setRedirect(`/nmd26/admin/${session.event}`)
+                else { setTeams(null); setState('signed-out') }
             } else {
                 // the server or the network failed: keep a loaded list on screen, otherwise offer a retry
                 setError(failure.message)
@@ -500,7 +433,10 @@ const NMDAdmin = () => {
     const studentRows = filtered.flatMap((team) => team.members.map((m) => ({ team, m }))).filter(({ team, m }) => has(m.name, m.email, m.phone, m.department, team.teamName, team.college))
 
     if (state === 'checking') return <div className="container nmd nmd-admin adm-loading"><Loader2 size={26} className="nmd-spin" /></div>
-    if (state === 'signed-out') return <SignIn onDone={load} notice={notice} />
+    if (state === 'signed-out') {
+        const signedIn = (session) => (session.role === 'event' ? navigate(`/nmd26/admin/${session.event}`) : load())
+        return <AdminSignIn title="NMD’26 registrations" onDone={signedIn} notice={notice} />
+    }
     if (state === 'failed') {
         return (
             <div className="container nmd nmd-admin">
@@ -546,6 +482,14 @@ const NMDAdmin = () => {
                 </div>
             </div>
             {error && <p className="nmd-error" role="alert">{error}</p>}
+
+            {/* each event's own page: attendance at the venue, scores and places */}
+            <nav className="adm-events" aria-label="Event pages">
+                <span>Event pages</span>
+                {events.map((event) => (
+                    <Link key={event.id} to={`/nmd26/admin/${event.id}`} className="adm-chip"><b>{event.symbol}</b> {SHORT[event.id]}</Link>
+                ))}
+            </nav>
 
             {/* the numbers double as quick filters */}
             <div className="adm-stats">
