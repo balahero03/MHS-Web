@@ -24,7 +24,7 @@ const connectWithMhs = [
     },
     {
         title: 'Contact & Location',
-        content: 'We are located at the SSN College of Engineering campus, Rajiv Gandhi Salai (OMR), Kalavakkam, Tamil Nadu. Reach out to us via email at mhs@ssn.edu.in.',
+        content: 'We are located at the SSN College of Engineering campus, Rajiv Gandhi Salai (OMR), Kalavakkam, Tamil Nadu.',
     }
 ]
 

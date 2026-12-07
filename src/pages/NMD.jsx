@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion as Motion } from 'framer-motion'
-import { ArrowDown, CalendarDays, Check, ExternalLink, MapPin, Plus } from 'lucide-react'
-import Countdown from '../components/nmd/Countdown'
-import RegistrationForm from '../components/nmd/RegistrationForm'
+import { ArrowRight, ExternalLink } from 'lucide-react'
+import HeroCountdown from '../components/home/HeroCountdown'
 import { events, symposium } from '../data/symposium'
 import './NMD.css'
 
@@ -13,44 +13,72 @@ const rise = (delay = 0) => ({
     transition: { duration: 0.55, delay, ease: 'easeOut' }
 })
 
-const floating = [
-    ['π', '8%', '16%'], ['∫', '88%', '12%'], ['∑', '80%', '70%'], ['√2', '12%', '74%'], ['∞', '68%', '24%'], ['e^{iπ}', '26%', '10%']
+// a magic square on the event date, after Ramanujan's birth-date square (which adds to 139):
+// every row, column and diagonal adds to 81, so do the corners and the centre four, and all sixteen numbers differ
+const square = [
+    [23, 12, 20, 26],
+    [5, 16, 24, 36],
+    [32, 10, 31, 8],
+    [21, 43, 6, 11]
 ]
 
 const NMD = () => {
-    const [chosen, setChosen] = useState([])
+    const [cell, setCell] = useState(null)
     const eventsRef = useRef(null)
-    const formRef = useRef(null)
 
     const scrollTo = (ref) => ref.current.scrollIntoView({ behavior: 'smooth' })
-    const toggle = (id) => setChosen((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]))
-    // the button on a card picks that event and takes the visitor to the form
-    const register = (id) => {
-        if (!chosen.includes(id)) toggle(id)
-        scrollTo(formRef)
-    }
 
     return (
         <div className="container nmd">
-            <Motion.div className="nmd-hero" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                {floating.map(([symbol, left, top], i) => (
-                    <span key={symbol} className="nmd-float" style={{ left, top, animationDelay: `${i * -1.7}s` }} aria-hidden="true">
-                        {symbol === 'e^{iπ}' ? <>e<sup>iπ</sup></> : symbol}
-                    </span>
-                ))}
-                <p className="nmd-kicker">Mathematics Honor Society presents</p>
-                <h1>National Mathematics Day <em>2026</em></h1>
-                <p className="nmd-sub">A one-day mathematics symposium with five events, held in honour of Srinivasa Ramanujan, whose birth anniversary on 22 December is celebrated as National Mathematics Day.</p>
-                <ul className="nmd-meta">
-                    <li><CalendarDays size={18} /> {symposium.weekday}, {symposium.date}</li>
-                    <li><MapPin size={18} /> {symposium.venue}</li>
-                </ul>
-                <Countdown />
-                <div className="nmd-actions">
-                    <button type="button" className="nmd-button nmd-button-gold" onClick={() => scrollTo(formRef)}>Register now</button>
-                    <button type="button" className="nmd-button nmd-button-line nmd-button-onDark" onClick={() => scrollTo(eventsRef)}>See the events <ArrowDown size={16} /></button>
-                </div>
-            </Motion.div>
+            <div className="nmd-screen">
+                <section className="nmd-landing">
+                    <Motion.div className="nmd-intro" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+                        <p className="nmd-kicker">{symposium.weekday.slice(0, 3)} 23 December • SSN College</p>
+                        <h1>National Mathematics <em>Day 2026</em></h1>
+                        <p className="nmd-sub">Five events in honour of <em>Srinivasa Ramanujan</em>.</p>
+                        <div className="nmd-actions">
+                            <Link to="/nmd26/register" className="nmd-button nmd-button-solid">Register now</Link>
+                            <button type="button" className="nmd-button nmd-button-soft" onClick={() => scrollTo(eventsRef)}>See the events <ArrowRight size={16} /></button>
+                        </div>
+                        <div className="mh-countdown">
+                            <HeroCountdown label="Registration closes 23 December" more={false} />
+                        </div>
+                    </Motion.div>
+
+                    <Motion.figure className="nmd-magic" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }}>
+                        <div className="nmd-square" onPointerLeave={() => setCell(null)}>
+                            {square.flatMap((row, r) => row.map((n, c) => {
+                                const lit = cell && (cell[0] === r || cell[1] === c)
+                                return (
+                                    <span
+                                        key={`${r}-${c}`}
+                                        className={`nmd-cell${r === 0 ? ' nmd-cell-top' : ''}${lit ? ' nmd-cell-lit' : ''}`}
+                                        style={{ '--k': c }}
+                                        onPointerEnter={() => setCell([r, c])}
+                                    >
+                                        {n}
+                                    </span>
+                                )
+                            }))}
+                        </div>
+                        <figcaption>
+                            The top row is our event date, 23-12-2026, and every row, column and diagonal adds to 81. Ramanujan built the same kind of square on his birth date, 22-12-1887, where every line adds to 139, and 2026 is his 139th birth anniversary.
+                        </figcaption>
+                    </Motion.figure>
+                </section>
+
+                <ol className="nmd-strip">
+                    {events.map((event, i) => (
+                        <Motion.li key={event.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 + i * 0.06 }}>
+                            <button type="button" onClick={() => scrollTo(eventsRef)}>
+                                <span className="nmd-strip-symbol" aria-hidden="true">{event.symbol}</span>
+                                <strong>{event.name}</strong>
+                                <span className="nmd-strip-meta">{event.tags[0]} · {event.team ? 'Team' : 'Solo'}</span>
+                            </button>
+                        </Motion.li>
+                    ))}
+                </ol>
+            </div>
 
             <section className="nmd-section" ref={eventsRef} aria-labelledby="nmd-events">
                 <Motion.div className="nmd-title" {...rise()}>
@@ -59,10 +87,8 @@ const NMD = () => {
                 </Motion.div>
 
                 <ol className="nmd-grid">
-                    {events.map((event, i) => {
-                        const picked = chosen.includes(event.id)
-                        return (
-                            <Motion.li key={event.id} className={`nmd-card${picked ? ' nmd-card-on' : ''}`} {...rise((i % 2) * 0.12)}>
+                    {events.map((event, i) => (
+                            <Motion.li key={event.id} className="nmd-card" {...rise((i % 2) * 0.12)}>
                                 <div className="nmd-card-top">
                                     <span className="nmd-symbol" aria-hidden="true">{event.symbol}</span>
                                     <span className="nmd-number">{String(i + 1).padStart(2, '0')}</span>
@@ -81,24 +107,18 @@ const NMD = () => {
                                         ))}
                                     </div>
                                 )}
-                                <button type="button" className={`nmd-button ${picked ? 'nmd-button-gold' : 'nmd-button-line'}`} onClick={() => register(event.id)}>
-                                    {picked ? <><Check size={16} /> Selected</> : <><Plus size={16} /> Register for this</>}
-                                </button>
+                                <Link to={`/nmd26/register?event=${event.id}`} className="nmd-button nmd-button-line">
+                                    Register for this <ArrowRight size={16} />
+                                </Link>
                             </Motion.li>
-                        )
-                    })}
+                    ))}
                 </ol>
             </section>
 
-            <section className="nmd-section" ref={formRef} aria-labelledby="nmd-register">
-                <Motion.div className="nmd-title" {...rise()}>
-                    <div className="society-eyebrow">Save your spot</div>
-                    <h2 id="nmd-register">Registration</h2>
-                </Motion.div>
-                <Motion.div {...rise(0.1)}>
-                    <RegistrationForm chosen={chosen} onToggle={toggle} onReset={() => setChosen([])} />
-                </Motion.div>
-            </section>
+            <div className="nmd-cta">
+                <h2>Ready to take part?</h2>
+                <Link to="/nmd26/register" className="nmd-button nmd-button-solid">Register now <ArrowRight size={16} /></Link>
+            </div>
         </div>
     )
 }

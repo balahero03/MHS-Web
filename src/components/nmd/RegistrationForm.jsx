@@ -55,7 +55,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
 
     return (
         <form className="nmd-form" onSubmit={submit}>
-            {!open && <p className="nmd-notice" role="status">Online registration opens soon. For questions, write to <a href={`mailto:${symposium.contact}`}>{symposium.contact}</a>.</p>}
+            {!open && <p className="nmd-notice" role="status">Online registration opens soon.</p>}
 
             <fieldset className="nmd-picks">
                 <legend>Choose your events</legend>
@@ -90,7 +90,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                 <input {...bind('website')} className="nmd-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             </div>
 
-            {status === 'failed' && <p className="nmd-error" role="alert">Your registration could not be sent. Please try again, or write to {symposium.contact}.</p>}
+            {status === 'failed' && <p className="nmd-error" role="alert">Your registration could not be sent. Please try again in a few minutes.</p>}
 
             <button type="submit" className="nmd-button nmd-button-gold" disabled={!open || status === 'sending'}>
                 {status === 'sending' ? <><Loader2 size={17} className="nmd-spin" /> Sending…</> : <><Send size={17} /> {open ? 'Register' : 'Registration opens soon'}</>}

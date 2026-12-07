@@ -9,8 +9,7 @@ export const symposium = {
     // midnight in India at the start and end of the day
     starts: Date.parse('2026-12-23T00:00:00+05:30'),
     ends: Date.parse('2026-12-24T00:00:00+05:30'),
-    venue: 'SSN College of Engineering, Kalavakkam',
-    contact: 'mhs@ssn.edu.in'
+    venue: 'SSN College of Engineering, Kalavakkam'
 }
 
 export const events = [
@@ -58,4 +57,18 @@ export const events = [
         tags: ['Online / software-based', 'No external AI tools'],
         about: 'Interactive online or software-based mathematical challenge involving algorithmic logic, code-breaking, or real-time puzzle solving; event mechanics are revealed at the start, and external AI tools are prohibited.'
     }
+]
+
+export const instructions = [
+    'Registration is mandatory to attend the event.',
+    'The event is open to undergraduate B.E. / B.Tech. students and postgraduate Mathematics students from any college or university.',
+    'Each registration is valid for one team of up to 3 members. Enter the names of all team members at registration.',
+    'Changes to team members after registration are allowed only with prior approval from the organisers.',
+    'The registration fee is per team. Fees once paid are non-refundable and non-transferable.',
+    'Please review all details carefully before submitting.',
+    'Last date for registration: 23 December 2026. Registration may close early if the maximum number of teams is reached.',
+    'All participants must carry a valid college ID card.',
+    'Participants must report by 8:15 am on 23 December 2026 at the Mini Auditorium.',
+    'Travel and accommodation are not provided. Refreshments will be provided.',
+    'Please save or screenshot the payment confirmation page or receipt as proof of payment.'
 ]

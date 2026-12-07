@@ -862,7 +862,7 @@ header.header-home {
   box-shadow: none;
 }
 
-.header-home .nav-container {
+header .nav-container {
   max-width: none;
   padding: 0 3.9%;
 }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion as Motion } from 'framer-motion'
-import { Globe, MapPin, ExternalLink, ArrowRight, Sparkles } from 'lucide-react'
+import { Mail, Globe, MapPin, ExternalLink, ArrowRight, Sparkles } from 'lucide-react'
 import './index.css'
 
 import GlobalBackground from './components/GlobalBackground'
@@ -13,6 +13,7 @@ import Home from './pages/Home'
 import Society from './pages/Society'
 import Resources from './pages/Resources'
 import NMD from './pages/NMD'
+import NMDRegister from './pages/NMDRegister'
 
 const NavLink = ({ to, label, onClick }) => {
   const location = useLocation()
@@ -46,7 +47,7 @@ function AppInner() {
   const isHome = location.pathname === '/'
   const currentLabel = isHome
     ? 'Home'
-    : ({ '/society': 'Society', '/nmd26': "NMD'26" }[location.pathname] ?? 'Resources')
+    : ({ '/society': 'Society', '/nmd26': "NMD'26", '/nmd26/register': "NMD'26" }[location.pathname] ?? 'Resources')
 
   return (
     <div className="app">
@@ -73,8 +74,8 @@ function AppInner() {
             </ul>
           </nav>
 
-          <Link to="/nmd26" className="join-button" aria-label="National Mathematics Day 2026">
-            NMD&rsquo;26 <ArrowRight size={15} />
+          <Link to="/society" className="join-button" onClick={close}>
+            Contact us <Mail size={15} />
           </Link>
 
           {/* Unified Mobile Menu Button (Pill Layout) */}
@@ -173,12 +174,13 @@ function AppInner() {
             <Route path="/events" element={<Navigate to="/" replace />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/nmd26" element={<NMD />} />
+            <Route path="/nmd26/register" element={<NMDRegister />} />
           </Routes>
         </Motion.div>
       </main>
 
       {/* ── Footer ───────────────────────────────────────────────── */}
-      {!isHome && location.pathname !== '/society' && (
+      {(
         <footer className="main-footer">
           <div className="container footer-content-container">
             <ul className="nav-links" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>

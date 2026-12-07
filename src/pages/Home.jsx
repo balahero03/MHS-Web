@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion as Motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowDown, Play, Sparkle } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { layout } from '../components/home/stage'
 import Formulas from '../components/home/Formulas'
+import HeroCountdown from '../components/home/HeroCountdown'
 import Popover from '../components/home/Popover'
 import ClickBursts from '../components/home/ClickBursts'
 import InstitutionalEvents from '../components/InstitutionalEvents'
@@ -64,10 +65,6 @@ const Home = () => {
     }
 
     const eventsRef = useRef(null)
-    const explore = () => {
-        closePopover()
-        eventsRef.current.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-    }
 
     useEffect(() => {
         if (!loading) return
@@ -102,7 +99,6 @@ const Home = () => {
 
                 <div className="mh-copy">
                     <Motion.div className="mh-eyebrow" {...reveal(0.3)}>
-                        <Sparkle fill="currentColor" />
                         <span>Explore <b>•</b> Prove <b>•</b> Innovate</span>
                         <i />
                     </Motion.div>
@@ -124,20 +120,13 @@ const Home = () => {
                     </Motion.p>
                     <Motion.div className="mh-actions" {...reveal(0.8)}>
                         <Link to="/society" className="mh-button mh-button-solid">
-                            <Play /> Explore Our Club
+                            <Play /> Join the club
                         </Link>
-                        <button type="button" onClick={explore} className="mh-button mh-button-ghost">
-                            Learn More <ArrowDown />
-                        </button>
+                    </Motion.div>
+                    <Motion.div className="mh-countdown" {...reveal(0.95)}>
+                        <HeroCountdown />
                     </Motion.div>
                 </div>
-
-                <Motion.div className="mh-scroll" {...reveal(1.2)}>
-                    <button type="button" onClick={explore}>
-                        <span className="mh-mouse" aria-hidden="true" />
-                        Scroll to explore
-                    </button>
-                </Motion.div>
 
                 <ClickBursts />
 
