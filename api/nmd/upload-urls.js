@@ -9,12 +9,7 @@ import { checkUploadRequest } from '../_lib/rules.js'
 import { uploadForm } from '../_lib/storage.js'
 
 async function uploadUrls(request) {
-    let body
-    try {
-        body = await readJson(request)
-    } catch {
-        return json({ error: 'The request could not be read.' }, 400)
-    }
+    const body = await readJson(request)
     const { files, error } = checkUploadRequest(body)
     if (error) return json({ error }, 400)
 

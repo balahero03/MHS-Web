@@ -19,12 +19,7 @@ const duplicates = {
 }
 
 async function register(request) {
-    let body
-    try {
-        body = await readJson(request)
-    } catch {
-        return json({ error: 'The form could not be read.' }, 400)
-    }
+    const body = await readJson(request)
     // filled only by bots: answer as if it worked and store nothing
     if (body?.website) return json({ ok: true })
 
