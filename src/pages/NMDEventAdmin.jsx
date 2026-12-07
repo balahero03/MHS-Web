@@ -13,9 +13,11 @@ import './NMDAdmin.css'
 
 const PLACES = { 1: '1st', 2: '2nd', 3: '3rd' }
 const REFRESH_MS = 30000
+const SORTS = ['score', 'score-low', 'name']
+const SORT_KEY = 'nmd26-event-sort'
 
 // ── one team's row: each change is saved straight away ──
-const TeamRow = ({ event, team, takenPlaces, onSaved, onExpired }) => {
+const TeamRow = ({ event, team, rank, takenPlaces, onSaved, onExpired }) => {
     const [busy, setBusy] = useState('')
     const [error, setError] = useState('')
     const [draft, setDraft] = useState(null) // the score being typed; null shows the saved score
@@ -86,7 +88,7 @@ const TeamRow = ({ event, team, takenPlaces, onSaved, onExpired }) => {
                         placeholder={present ? '—' : ''}
                         aria-label={`${team.teamName} score`}
                     />
-                    {busy === 'score' && <Loader2 size={14} className="nmd-spin" />}
+                    {busy === 'score' ? <Loader2 size={14} className="nmd-spin" /> : rank && draft === null && <span className="adm-rank" title={`Rank ${rank} by score`}>#{rank}</span>}
                 </span>
             </td>
             <td>
@@ -121,9 +123,13 @@ const NMDEventAdmin = () => {
     const [error, setError] = useState('')
     const [query, setQuery] = useState('')
     const [show, setShow] = useState('all') // all · present · waiting
-    const [sort, setSort] = useState('name') // name · score
+    // the list is ranked by score unless the organiser picks otherwise; the choice is kept for the next visit
+    const [sort, setSort] = useState(() => (SORTS.includes(localStorage.getItem(SORT_KEY)) ? localStorage.getItem(SORT_KEY) : 'score'))
+    const [scoreShow, setScoreShow] = useState('any') // any · scored · unscored
+    const [minScore, setMinScore] = useState('')
 
     useEffect(noIndex, [])
+    useEffect(() => { localStorage.setItem(SORT_KEY, sort) }, [sort])
 
     const expired = useCallback(() => {
         setTeams(null)
@@ -178,13 +184,25 @@ const NMDEventAdmin = () => {
 
     const all = useMemo(() => teams ?? [], [teams])
     const takenPlaces = useMemo(() => new Set(all.map((t) => t.place).filter(Boolean)), [all])
+    // rank among every scored team (ties share a rank), so it stays the same whatever the list shows
+    const ranks = useMemo(() => {
+        const scores = all.map((t) => t.score).filter((v) => v !== null).map(Number)
+        return new Map(all.filter((t) => t.score !== null).map((t) => [t.id, 1 + scores.filter((v) => v > Number(t.score)).length]))
+    }, [all])
     const needle = query.trim().toLowerCase()
+    const floor = minScore.trim() === '' || Number.isNaN(Number(minScore)) ? null : Number(minScore)
     const rows = useMemo(() => all
         .filter((t) => show === 'all' || (show === 'present') === Boolean(t.presentAt))
+        .filter((t) => scoreShow === 'any' || (scoreShow === 'scored') === (t.score !== null))
+        .filter((t) => floor === null || (t.score !== null && Number(t.score) >= floor))
         .filter((t) => !needle || [t.teamName, t.college, ...t.members.flatMap((m) => [m.name, m.phone])].some((v) => String(v).toLowerCase().includes(needle)))
-        .sort((a, b) => (sort === 'score'
-            ? (b.score ?? -Infinity) - (a.score ?? -Infinity) || a.teamName.localeCompare(b.teamName)
-            : a.teamName.localeCompare(b.teamName))), [all, show, needle, sort])
+        .sort((a, b) => {
+            if (sort === 'name') return a.teamName.localeCompare(b.teamName)
+            // unscored teams always go last, whichever way the scores run
+            if ((a.score === null) !== (b.score === null)) return a.score === null ? 1 : -1
+            const diff = Number(b.score) - Number(a.score)
+            return (sort === 'score-low' ? -diff : diff) || a.teamName.localeCompare(b.teamName)
+        }), [all, show, scoreShow, floor, needle, sort])
 
     if (!event) {
         return (
@@ -226,11 +244,11 @@ const NMDEventAdmin = () => {
     const present = all.filter((t) => t.presentAt).length
     const scored = all.filter((t) => t.score !== null).length
     const exportCsv = () => {
-        const head = ['Team', 'College', ...[1, 2, 3].flatMap((n) => [`Member ${n}`, `Member ${n} phone`]), 'Arrived at gate', 'Present at event', 'Score', 'Place']
+        const head = ['Team', 'College', ...[1, 2, 3].flatMap((n) => [`Member ${n}`, `Member ${n} phone`]), 'Arrived at gate', 'Present at event', 'Score', 'Rank', 'Place']
         const body = rows.map((t) => [
             t.teamName, t.college,
             ...[0, 1, 2].flatMap((i) => [t.members[i]?.name ?? '', t.members[i]?.phone ?? '']),
-            when(t.arrivedAt), t.presentAt ? when(t.presentAt) : '', t.score ?? '', PLACES[t.place] ?? ''
+            when(t.arrivedAt), t.presentAt ? when(t.presentAt) : '', t.score ?? '', ranks.get(t.id) ?? '', PLACES[t.place] ?? ''
         ])
         download(`nmd26-${eventId}-${new Date().toISOString().slice(0, 10)}.csv`, csvText([head, ...body]))
     }
@@ -280,9 +298,19 @@ const NMDEventAdmin = () => {
                     <option value="present">Present</option>
                     <option value="waiting">Not here yet</option>
                 </select>
+                <select value={scoreShow} onChange={(e) => setScoreShow(e.target.value)} aria-label="Score">
+                    <option value="any">Scored or not</option>
+                    <option value="scored">Scored</option>
+                    <option value="unscored">Not scored yet</option>
+                </select>
+                <label className="adm-min-score">
+                    <span>Score ≥</span>
+                    <input type="number" inputMode="decimal" step="any" value={minScore} onChange={(e) => setMinScore(e.target.value)} placeholder="any" aria-label="Minimum score" />
+                </label>
                 <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
-                    <option value="name">By team name</option>
-                    <option value="score">By score, highest first</option>
+                    <option value="score">Score, highest first</option>
+                    <option value="score-low">Score, lowest first</option>
+                    <option value="name">Team name</option>
                 </select>
                 <button type="button" className="adm-btn" onClick={exportCsv} disabled={!rows.length}><Download size={15} /> CSV</button>
             </div>
@@ -296,7 +324,7 @@ const NMDEventAdmin = () => {
                     </thead>
                     <tbody>
                         {rows.map((team) => (
-                            <TeamRow key={team.id} event={eventId} team={team} takenPlaces={takenPlaces} onExpired={expired}
+                            <TeamRow key={team.id} event={eventId} team={team} rank={ranks.get(team.id)} takenPlaces={takenPlaces} onExpired={expired}
                                 onSaved={(updated) => setTeams((list) => list.map((t) => (t.id === updated.id ? updated : t)))} />
                         ))}
                     </tbody>
