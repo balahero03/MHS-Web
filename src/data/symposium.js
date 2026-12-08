@@ -83,7 +83,7 @@ export const events = [
 
 export const instructions = [
     'Registration is mandatory to attend the event.',
-    'The event is open to undergraduate B.E. / B.Tech. students and postgraduate Mathematics students from any college or university.',
+    'The event is open to undergraduate B.E. / B.Tech. and B.A. / B.Sc. students from any college or university. Postgraduate and other graduate students are not eligible.',
     'Every event is a team event. A team has 2 or 3 members, all from the same college, and one registration covers the whole team.',
     'Enter a team name and the details of every member, and upload a photo of each member’s college ID card.',
     'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Treasure Hunt and the Mystery Digital Event are open to every team.',
@@ -150,7 +150,7 @@ export const committee = [
         people: [
             { name: 'Lakshaa M S', role: 'Committee Head', study: 'III B.E BME', college: 'SSN', photo: 'lakshaa', linkedin: 'https://www.linkedin.com/in/lakshaa-m-s' },
             { name: 'Smrithi S', role: 'Committee Head', study: 'III B.E BME', college: 'SSN', photo: 'smrithi', linkedin: 'https://www.linkedin.com/in/smrithi-s-41968b389' },
-            { name: 'Sandhya B Rajan', role: 'Committee Head', study: 'III B.E Civil', college: 'SSN', photo: 'sandya', linkedin: 'https://www.linkedin.com/in/sandyabrajan' }
+            { name: 'Sandya B Rajan', role: 'Committee Head', study: 'III B.E Civil', college: 'SSN', photo: 'sandya', linkedin: 'https://www.linkedin.com/in/sandyabrajan' }
         ]
     },
     {

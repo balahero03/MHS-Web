@@ -10,6 +10,8 @@ const [MIN_TEAM, MAX_TEAM] = symposium.teamSize
 const choiceEvents = events.filter((event) => event.group === 'choice')
 const openEvents = events.filter((event) => event.group === 'open')
 const megabytes = uploads.maxBytes / 1024 / 1024
+// the event is for undergraduates only, so the form does not offer a postgraduate year
+const formYears = YEARS.filter((y) => y !== 'Postgraduate')
 
 const blankMember = () => ({ name: '', email: '', phone: '', department: '', year: '', idCard: null })
 const blank = () => ({
@@ -187,11 +189,11 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                             <Field label="Full name"><input {...bindMember(i, 'name')} required maxLength={80} autoComplete={i === 0 ? 'name' : 'off'} /></Field>
                             <Field label="Phone number"><input {...bindMember(i, 'phone')} type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits" autoComplete={i === 0 ? 'tel' : 'off'} /></Field>
                             <Field label="Email"><input {...bindMember(i, 'email')} type="email" required maxLength={120} autoComplete={i === 0 ? 'email' : 'off'} /></Field>
-                            <Field label="Department"><input {...bindMember(i, 'department')} required maxLength={80} /></Field>
+                            <Field label="Degree and department"><input {...bindMember(i, 'department')} required maxLength={80} placeholder="e.g. B.Tech IT or B.Sc Mathematics" title="Write your degree with your department, e.g. B.Tech IT or B.Sc Mathematics" /></Field>
                             <Field label="Year of study">
                                 <select {...bindMember(i, 'year')} required>
                                     <option value="" disabled>Select</option>
-                                    {YEARS.map((y) => <option key={y}>{y}</option>)}
+                                    {formYears.map((y) => <option key={y}>{y}</option>)}
                                 </select>
                             </Field>
                             <FileField label="College ID card (photo)" file={member.idCard} onPick={(file) => setMember(i, 'idCard', file)} />
