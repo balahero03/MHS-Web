@@ -92,15 +92,15 @@ const FIGURES = {
 const Mystery = ({ text }) => {
     const shown = useDecode(text, 2600)
     return (
-        <div className="nmd-file">
-            <p className="nmd-file-head"><Lock size={13} /> File NMD-26/λ <span className="nmd-file-stamp">Classified</span></p>
+        <div className="nmd-secret">
+            <p className="nmd-secret-head"><Lock size={13} /> File NMD-26/λ <span className="nmd-secret-stamp">Classified</span></p>
             {/* the full text, unseen, holds the box at its final height while the decoded copy types over it */}
-            <p className="nmd-file-text" aria-hidden="true">
-                <span className="nmd-file-ghost">{text}</span>
-                <span>{shown}<span className="nmd-file-caret" /></span>
+            <p className="nmd-secret-text" aria-hidden="true">
+                <span className="nmd-secret-ghost">{text}</span>
+                <span>{shown}<span className="nmd-secret-caret" /></span>
             </p>
             <p className="nmd-visually-hidden">{text}</p>
-            <p className="nmd-file-redacted" aria-label="Format: revealed on the day">Format <span /> <span /> <span /></p>
+            <p className="nmd-secret-redacted" aria-label="Format: revealed on the day">Format <span /> <span /> <span /></p>
         </div>
     )
 }
