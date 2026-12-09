@@ -1,5 +1,5 @@
 // POST /api/nmd/register
-// { teamName, college, events, paymentId, members: [...], files: { idCard1, idCard2, [idCard3], receipt }, website }
+// { teamName, events, paymentId, members: [...], files: { idCard1, idCard2, [idCard3], receipt }, website }
 // The files are storage keys from /api/nmd/upload-urls, uploaded before this call.
 import { randomUUID } from 'node:crypto'
 import { uploads } from '../../src/data/symposium.js'
@@ -28,11 +28,11 @@ async function register(request) {
     const teamId = randomUUID()
     try {
         await sql.transaction([
-            sql`insert into teams (id, team_name, college, events, payment_id, receipt_key)
-                values (${teamId}, ${data.teamName}, ${data.college}, ${data.events}, ${data.paymentId}, ${data.files.receipt})`,
+            sql`insert into teams (id, team_name, events, payment_id, receipt_key)
+                values (${teamId}, ${data.teamName}, ${data.events}, ${data.paymentId}, ${data.files.receipt})`,
             ...data.members.map((m, i) => sql`
-                insert into members (team_id, position, name, phone, email, department, year, id_card_key)
-                values (${teamId}, ${i + 1}, ${m.name}, ${m.phone}, ${m.email}, ${m.department}, ${m.year}, ${data.files[`idCard${i + 1}`]})`)
+                insert into members (team_id, position, name, phone, email, college, department, year, id_card_key)
+                values (${teamId}, ${i + 1}, ${m.name}, ${m.phone}, ${m.email}, ${m.college}, ${m.department}, ${m.year}, ${data.files[`idCard${i + 1}`]})`)
         ])
     } catch (failure) {
         if (duplicateMessage(failure)) return json({ error: duplicateMessage(failure) }, 409)

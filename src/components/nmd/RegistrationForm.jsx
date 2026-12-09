@@ -13,10 +13,9 @@ const megabytes = uploads.maxBytes / 1024 / 1024
 // the event is for undergraduates only, so the form does not offer a postgraduate year
 const formYears = YEARS.filter((y) => y !== 'Postgraduate')
 
-const blankMember = () => ({ name: '', email: '', phone: '', department: '', year: '', idCard: null })
+const blankMember = () => ({ name: '', email: '', phone: '', college: '', department: '', year: '', idCard: null })
 const blank = () => ({
     teamName: '',
-    college: '',
     size: MIN_TEAM,
     members: Array.from({ length: MAX_TEAM }, blankMember),
     paymentId: '',
@@ -66,7 +65,7 @@ const paymentLink = (values) => {
         participant_name: lettersOnly(values.teamName) || lettersOnly(lead.name),
         email: lead.email.trim(),
         phone: phone.length >= 10 ? phone.slice(-10) : '',
-        institution_name: lettersOnly(values.college)
+        institution_name: lettersOnly(lead.college)
     }
     const query = new URLSearchParams(Object.entries(fields).filter(([, value]) => value))
     return query.size ? `${symposium.payment}?${query}` : symposium.payment
@@ -128,7 +127,6 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
             setStatus('sending')
             await call('register', {
                 teamName: values.teamName,
-                college: values.college,
                 events: events.filter((event) => chosen.includes(event.id)).map((event) => event.id),
                 paymentId: values.paymentId,
                 members: team.map(({ idCard: _file, ...member }) => member),
@@ -165,8 +163,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
             <section className="nmd-step">
                 <h3><b>1</b> Your team</h3>
                 <div className="nmd-fields">
-                    <Field label="Team name"><input {...bind('teamName')} required maxLength={60} /></Field>
-                    <Field label="College (all members)"><input {...bind('college')} required maxLength={150} autoComplete="organization" /></Field>
+                    <Field label="Team name" wide><input {...bind('teamName')} required maxLength={60} /></Field>
                 </div>
                 <fieldset className="nmd-size">
                     <legend>Team size <Required /></legend>
@@ -189,6 +186,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                             <Field label="Full name"><input {...bindMember(i, 'name')} required maxLength={80} autoComplete={i === 0 ? 'name' : 'off'} /></Field>
                             <Field label="Phone number"><input {...bindMember(i, 'phone')} type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits" autoComplete={i === 0 ? 'tel' : 'off'} /></Field>
                             <Field label="Email"><input {...bindMember(i, 'email')} type="email" required maxLength={120} autoComplete={i === 0 ? 'email' : 'off'} /></Field>
+                            <Field label="College"><input {...bindMember(i, 'college')} required maxLength={150} autoComplete={i === 0 ? 'organization' : 'off'} /></Field>
                             <Field label="Degree and department"><input {...bindMember(i, 'department')} required maxLength={80} placeholder="e.g. B.Tech IT or B.Sc Mathematics" title="Write your degree with your department, e.g. B.Tech IT or B.Sc Mathematics" /></Field>
                             <Field label="Year of study">
                                 <select {...bindMember(i, 'year')} required>
@@ -196,7 +194,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                                     {formYears.map((y) => <option key={y}>{y}</option>)}
                                 </select>
                             </Field>
-                            <FileField label="College ID card (photo)" file={member.idCard} onPick={(file) => setMember(i, 'idCard', file)} />
+                            <FileField label="College ID card (photo)" file={member.idCard} onPick={(file) => setMember(i, 'idCard', file)} wide />
                         </div>
                     </div>
                 ))}
@@ -240,7 +238,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                         <strong>₹{symposium.fee}</strong>
                         <span>per team</span>
                     </div>
-                    <p>Pay on the college payment page, then come back and add your payment ID and receipt below. Your team name, college and Member 1&rsquo;s email and phone are filled in there for you.</p>
+                    <p>Pay on the college payment page, then come back and add your payment ID and receipt below. Your team name and Member 1&rsquo;s email, phone and college are filled in there for you.</p>
                     <a href={paymentLink(values)} target="_blank" rel="noopener noreferrer" className="nmd-button nmd-button-gold">
                         Pay ₹{symposium.fee} <ExternalLink size={15} />
                     </a>

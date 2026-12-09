@@ -1,9 +1,11 @@
 import React, { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion as Motion } from 'framer-motion'
-import { ArrowRight, CalendarDays, ExternalLink, MapPin, Phone, Trophy } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, ExternalLink, MapPin, Phone, Trophy } from 'lucide-react'
 import HeroCountdown from '../components/home/HeroCountdown'
 import Committee from '../components/nmd/Committee'
+import EventDetails from '../components/nmd/EventDetails'
+import Speaker from '../components/nmd/Speaker'
 import { events, symposium } from '../data/symposium'
 import './NMD.css'
 
@@ -27,6 +29,7 @@ const square = [
 
 const NMD = () => {
     const [cell, setCell] = useState(null)
+    const [openEvent, setOpenEvent] = useState(null) // index of the event whose details are open
     const eventsRef = useRef(null)
 
     const scrollTo = (ref) => ref.current.scrollIntoView({ behavior: 'smooth' })
@@ -93,6 +96,8 @@ const NMD = () => {
                 </div>
             </div>
 
+            <Speaker />
+
             <section className="nmd-section" ref={eventsRef} aria-labelledby="nmd-events">
                 <Motion.div className="nmd-title" {...rise()}>
                     <div className="society-eyebrow">The line-up</div>
@@ -120,13 +125,15 @@ const NMD = () => {
                                         ))}
                                     </div>
                                 )}
-                                <Link to={`/nmd26/register?event=${event.id}`} className="nmd-button nmd-button-line">
-                                    Register for this <ArrowRight size={16} />
-                                </Link>
+                                <button type="button" className="nmd-button nmd-button-line" onClick={() => setOpenEvent(i)} aria-haspopup="dialog">
+                                    <BookOpen size={16} /> Know more about the event
+                                </button>
                             </Motion.li>
                     ))}
                 </ol>
             </section>
+
+            {openEvent !== null && <EventDetails event={events[openEvent]} number={openEvent + 1} onClose={() => setOpenEvent(null)} />}
 
             <Committee />
 

@@ -13,7 +13,7 @@ npm run lint
 
 Registrations go through Vercel functions in `api/` to Neon (project `mhs-web`, region `aws-ap-southeast-1`, Singapore):
 
-- **Postgres:** tables `teams` and `members` (`db/schema.sql`). Unique indexes block a repeated team name, payment ID, member email or phone.
+- **Postgres:** tables `teams`, `members` (each with their own college) and `event_entries` (`db/schema.sql`). Unique indexes block a repeated team name, payment ID, member email or phone.
 - **Object Storage:** private bucket `nmd-uploads` (declared in `neon.ts`) holds ID cards and payment receipts.
 
 | Route | What it does |

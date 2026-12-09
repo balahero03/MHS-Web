@@ -21,9 +21,9 @@ const teamColumns = (team) => [
     when(team.createdAt), team.teamName, team.college, team.events.map((id) => eventById[id]?.name ?? id).join('; '),
     team.paymentId, STATUS[team.paymentStatus], team.checkedInAt ? when(team.checkedInAt) : ''
 ]
-const TEAM_HEAD = ['Registered', 'Team', 'College', 'Events', 'Payment ID', 'Payment', 'Arrived']
-const MEMBER_HEAD = ['Name', 'Phone', 'Email', 'Department', 'Year']
-const memberColumns = (m) => [m.name, m.phone, m.email, m.department, m.year]
+const TEAM_HEAD = ['Registered', 'Team', 'Colleges', 'Events', 'Payment ID', 'Payment', 'Arrived']
+const MEMBER_HEAD = ['Name', 'Phone', 'Email', 'College', 'Department', 'Year']
+const memberColumns = (m) => [m.name, m.phone, m.email, m.college, m.department, m.year]
 
 const toCsv = (view, teams) => {
     const rows = view === 'teams'
@@ -107,10 +107,9 @@ const FilePreview = ({ team, file, onClose }) => {
 const TeamEditor = ({ team, onSave, onCancel }) => {
     const [values, setValues] = useState(() => ({
         teamName: team.teamName,
-        college: team.college,
         paymentId: team.paymentId,
         events: team.events,
-        members: team.members.map(({ name, phone, email, department, year }) => ({ name, phone, email, department, year }))
+        members: team.members.map(({ name, phone, email, college, department, year }) => ({ name, phone, email, college, department, year }))
     }))
     const [error, setError] = useState('')
     const [busy, setBusy] = useState(false)
@@ -139,7 +138,6 @@ const TeamEditor = ({ team, onSave, onCancel }) => {
             <div className="adm-edit-grid">
                 <label className="nmd-field"><span>Team name</span><input value={values.teamName} onChange={set('teamName')} required maxLength={60} /></label>
                 <label className="nmd-field"><span>Payment ID</span><input value={values.paymentId} onChange={set('paymentId')} required maxLength={40} pattern="[A-Za-z0-9_\-]{4,40}" /></label>
-                <label className="nmd-field adm-wide"><span>College</span><input value={values.college} onChange={set('college')} required maxLength={150} /></label>
             </div>
             <fieldset className="adm-edit-events">
                 <legend>Events</legend>
@@ -157,6 +155,7 @@ const TeamEditor = ({ team, onSave, onCancel }) => {
                         <label className="nmd-field"><span>Name</span><input value={m.name} onChange={setMember(i, 'name')} required maxLength={80} /></label>
                         <label className="nmd-field"><span>Phone</span><input value={m.phone} onChange={setMember(i, 'phone')} required inputMode="tel" /></label>
                         <label className="nmd-field adm-wide"><span>Email</span><input type="email" value={m.email} onChange={setMember(i, 'email')} required maxLength={120} /></label>
+                        <label className="nmd-field adm-wide"><span>College</span><input value={m.college} onChange={setMember(i, 'college')} required maxLength={150} /></label>
                         <label className="nmd-field"><span>Department</span><input value={m.department} onChange={setMember(i, 'department')} required maxLength={80} /></label>
                         <label className="nmd-field"><span>Year</span>
                             <select value={m.year} onChange={setMember(i, 'year')} required>{YEARS.map((y) => <option key={y}>{y}</option>)}</select>
@@ -316,6 +315,7 @@ const TeamPanel = ({ team, onClose, onChanged, onDeleted, onExpired }) => {
                                                 <strong>{m.name}</strong>
                                                 {fileButton(`idCard${m.position}`, `ID card · ${m.name}`, m.idCardType)}
                                             </div>
+                                            <span>{m.college}</span>
                                             <span>{m.department} · {m.year}</span>
                                             <span><a href={tel(m.phone)}>{m.phone}</a> <CopyButton text={m.phone} label="phone" /></span>
                                             <span><a href={`mailto:${m.email}`}>{m.email}</a> <CopyButton text={m.email} label="email" /></span>
@@ -430,7 +430,7 @@ const NMDAdmin = () => {
     const needle = query.trim().toLowerCase()
     const has = (...values) => !needle || values.some((value) => String(value).toLowerCase().includes(needle))
     const teamRows = filtered.filter((team) => has(team.teamName, team.college, team.paymentId, ...team.members.flatMap((m) => [m.name, m.email, m.phone])))
-    const studentRows = filtered.flatMap((team) => team.members.map((m) => ({ team, m }))).filter(({ team, m }) => has(m.name, m.email, m.phone, m.department, team.teamName, team.college))
+    const studentRows = filtered.flatMap((team) => team.members.map((m) => ({ team, m }))).filter(({ team, m }) => has(m.name, m.email, m.phone, m.college, m.department, team.teamName))
 
     if (state === 'checking') return <div className="container nmd nmd-admin adm-loading"><Loader2 size={26} className="nmd-spin" /></div>
     if (state === 'signed-out') {
@@ -515,7 +515,7 @@ const NMDAdmin = () => {
                 </div>
                 <label className="adm-search">
                     <Search size={16} />
-                    <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={view === 'teams' ? 'Search team, college, payment ID, member…' : 'Search name, phone, email, team…'} />
+                    <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={view === 'teams' ? 'Search team, college, payment ID, member…' : 'Search name, phone, email, college, team…'} />
                     {query && <button type="button" className="adm-icon" onClick={() => setQuery('')} aria-label="Clear search"><X size={14} /></button>}
                 </label>
                 <select value={eventFilter} onChange={(e) => setEventFilter(e.target.value)} aria-label="Event">
@@ -570,7 +570,7 @@ const NMDAdmin = () => {
                                 <tr key={`${team.id}-${m.position}`} tabIndex={0} className={team.id === openId ? 'on' : ''}
                                     onClick={() => setOpenId(team.id)} onKeyDown={(e) => e.key === 'Enter' && setOpenId(team.id)}>
                                     <td><strong>{m.name}</strong><small>{m.department} · {m.year}</small></td>
-                                    <td>{team.teamName}<small>{team.college}</small></td>
+                                    <td>{team.teamName}<small>{m.college}</small></td>
                                     <td className="adm-opt">{m.phone}</td>
                                     <td className="adm-opt adm-dim">{m.email}</td>
                                     <td><StatusPill status={team.paymentStatus} /></td>

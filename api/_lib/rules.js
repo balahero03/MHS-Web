@@ -22,10 +22,8 @@ export const checkDetails = (body) => {
     if (!body || typeof body !== 'object') return fail('The form could not be read.')
 
     const teamName = text(body.teamName, 60)
-    const college = text(body.college, 150)
     const paymentId = text(body.paymentId, 40)
     if (!teamName || teamName.length > 60) return fail('Enter a team name of up to 60 characters.')
-    if (!college || college.length > 150) return fail('Enter your college.')
     if (!/^[A-Za-z0-9_-]{4,40}$/.test(paymentId)) return fail('Check the Razorpay payment ID.')
 
     const chosen = Array.isArray(body.events) ? [...new Set(body.events)] : []
@@ -43,12 +41,14 @@ export const checkDetails = (body) => {
             name: text(m?.name, 80),
             phone: digits(text(m?.phone, 20)),
             email: text(m?.email, 120).toLowerCase(),
+            college: text(m?.college, 150),
             department: text(m?.department, 80),
             year: text(m?.year, 20)
         }
         if (!member.name || member.name.length > 80) return fail(`${who}: enter a name.`)
         if (member.phone.length < 10 || member.phone.length > 15) return fail(`${who}: enter a phone number of 10 to 15 digits.`)
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email) || member.email.length > 120) return fail(`${who}: enter a valid email.`)
+        if (!member.college || member.college.length > 150) return fail(`${who}: enter a college.`)
         if (!member.department || member.department.length > 80) return fail(`${who}: enter a department.`)
         if (!YEARS.includes(member.year)) return fail(`${who}: choose a year of study.`)
         members.push(member)
@@ -56,7 +56,7 @@ export const checkDetails = (body) => {
     if (new Set(members.map((m) => m.email)).size < members.length) return fail('Each member needs their own email.')
     if (new Set(members.map((m) => m.phone.slice(-10))).size < members.length) return fail('Each member needs their own phone number.')
 
-    return { data: { teamName, college, paymentId, events: chosen, members } }
+    return { data: { teamName, paymentId, events: chosen, members } }
 }
 
 // a whole registration: the details plus one uploaded file per member and the receipt

@@ -45,15 +45,31 @@ export const events = [
         examples: [
             ['Heidelberg Integration Bee', 'https://www.dpg-physik.de/vereinigungen/fachuebergreifend/ak/akjdpg/regional/rg-heidelberg/heidelberg-integration-bee'],
             ['MIT Integration Bee', 'https://math.mit.edu/~yyao1/integrationbee.html']
-        ]
+        ],
+        details: {
+            brief: 'A competitive mathematics event focused on integration techniques, speed and accuracy. Questions are inspired by problems from reputed universities, testing your understanding of calculus and your problem-solving.',
+            rounds: [
+                ['Round 1', 'Easy-level integration problems.'],
+                ['Round 2', 'Medium-level problems; shortlisted teams advance.'],
+                ['Round 3', 'Advanced integration problems among the finalists.']
+            ]
+        }
     },
     {
         id: 'ramanujan',
         group: 'choice',
         name: 'Ramanujan Problem Solving Competition',
         symbol: '∑',
-        tags: ['Team of 2–3', '1.5 hours', '3 questions · 50 marks', 'Calculators allowed'],
-        about: 'A 1.5-hour, 3-question (50-mark) written paper solved as a team, modelled on the Cambridge STEP exam and testing deep multi-step proof and analytical problem-solving. Calculators are allowed.'
+        tags: ['Team of 2–3', '45 minutes', '3 problems · 50 marks', 'Calculators allowed'],
+        about: 'A 45-minute, 3-problem (50-mark) written paper solved as a team, modelled on the Cambridge STEP exam and testing deep multi-step proof and analytical problem-solving. Calculators are allowed.',
+        details: {
+            brief: 'A challenging problem-solving competition inspired by the Cambridge STEP (Sixth Term Examination Paper). Teams tackle unconventional, thought-provoking problems that demand mathematical insight, logical reasoning and rigorous problem-solving.',
+            rounds: [
+                ['Format', 'Three challenging problems to be solved within 45 minutes.'],
+                ['Tie-break', 'A final mini-challenge decides the winners, if needed.']
+            ],
+            difficulty: 'Advanced: the emphasis is on mathematical reasoning rather than routine calculation.'
+        }
     },
     {
         id: 'treasure-hunt',
@@ -61,7 +77,14 @@ export const events = [
         name: 'Treasure Hunt',
         symbol: 'φ',
         tags: ['Team of 2–3', 'Campus-wide'],
-        about: 'Campus-wide team race where solving mathematical riddles and ciphers unlocks sequential location clues; the fastest team to decode the final checkpoint wins.'
+        about: 'Campus-wide team race where solving mathematical riddles and ciphers unlocks sequential location clues; the fastest team to decode the final checkpoint wins.',
+        details: {
+            brief: 'An exciting campus-wide treasure hunt where teams solve mathematical riddles, puzzles and logical clues to find their next location, until they uncover the final destination and the treasure.',
+            rounds: [
+                ['Round 1', 'Campus-wide clue-solving challenge, run on a rolling basis.'],
+                ['Round 2', 'A final mini-challenge decides the winners.']
+            ]
+        }
     },
     {
         id: 'connexions',
@@ -69,7 +92,14 @@ export const events = [
         name: 'Connexions',
         symbol: '∞',
         tags: ['Team of 2–3', 'Visual & lateral thinking'],
-        about: 'Fast-paced visual and lateral-thinking team game where players deduce the hidden mathematical concept, theorem, or personality linking a set of image and word clues.'
+        about: 'Fast-paced visual and lateral-thinking team game where players deduce the hidden mathematical concept, theorem, or personality linking a set of image and word clues.',
+        details: {
+            brief: 'A fun visual guessing game: identify mathematical concepts through a series of pictures and clues. Each set of images connects to a mathematical term, theorem, personality or concept that your team must uncover.',
+            rounds: [
+                ['Format', 'Several sets of visual clues; teams name the mathematical concept that connects each set.'],
+                ['Rounds', 'A preliminary round, then a final round for the finalists.']
+            ]
+        }
     },
     {
         id: 'digital',
@@ -77,15 +107,34 @@ export const events = [
         name: 'Mystery Digital Event',
         symbol: 'λ',
         tags: ['Team of 2–3', 'Online / software-based', 'No external AI tools'],
-        about: 'Team challenge played online or on software, involving algorithmic logic, code-breaking or real-time puzzle solving; the mechanics are revealed at the start, and external AI tools are prohibited.'
+        about: 'Team challenge played online or on software, involving algorithmic logic, code-breaking or real-time puzzle solving; the mechanics are revealed at the start, and external AI tools are prohibited.',
+        details: {
+            // shown as a classified file that decodes itself: the details are still a secret
+            mystery: true,
+            brief: 'Something is coming, and it’s counting on you. A digital mathematical event is on its way, but the details are still a mystery. It might be inspired by your favourite TV shows, or it might be entirely cooked up just for you. Puzzles, patterns and twists are waiting to be decoded. Stay tuned: all will be revealed soon.',
+            rounds: [
+                ['Rounds', 'A preliminary round, then a final round.']
+            ]
+        }
     }
 ]
+
+// the keynote speaker (photo from his faculty page)
+export const speaker = {
+    name: 'Dr. N. Sadagopan',
+    role: 'Associate Professor',
+    place: 'IIITDM Kancheepuram',
+    photo: '/nmd26/speaker/sadagopan.jpg',
+    profile: 'https://www.iiitdm.ac.in/people/faculty/sadagopan@iiitdm.ac.in',
+    about: 'A theoretical computer scientist who works on graph theory, combinatorics and algorithms. He earned his M.S. and Ph.D. at IIT Madras, has published in journals such as Discrete Mathematics and Discrete Applied Mathematics, and won the Best Paper award at CATS 2011. A much-loved teacher of discrete mathematics, he shares his lecture notes and videos freely online.',
+    interests: ['Graph theory', 'Combinatorics', 'Algorithms']
+}
 
 export const instructions = [
     'Registration is mandatory to attend the event.',
     'The event is open to undergraduate B.E. / B.Tech. and B.A. / B.Sc. students from any college or university. Postgraduate and other graduate students are not eligible.',
-    'Every event is a team event. A team has 2 or 3 members, all from the same college, and one registration covers the whole team.',
-    'Enter a team name and the details of every member, and upload a photo of each member’s college ID card.',
+    'Every event is a team event. A team has 2 or 3 members, who may be from different colleges, and one registration covers the whole team.',
+    'Enter a team name and the details of every member, including their college, and upload a photo of each member’s college ID card.',
     'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Treasure Hunt and the Mystery Digital Event are open to every team.',
     'Changes to team members after registration are allowed only with prior approval from the organisers.',
     'The registration fee is ₹150 per team, paid on the college payment page. Fees once paid are non-refundable and non-transferable.',

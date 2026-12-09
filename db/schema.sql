@@ -5,7 +5,6 @@ create table if not exists teams (
   id          uuid primary key default gen_random_uuid(),
   created_at  timestamptz not null default now(),
   team_name   text not null check (length(team_name) between 1 and 60),
-  college     text not null check (length(college) between 1 and 150),
   events      text[] not null check (cardinality(events) >= 1),
   payment_id  text not null check (length(payment_id) between 1 and 40),
   receipt_key text not null unique
@@ -22,6 +21,7 @@ create table if not exists members (
   name        text not null check (length(name) between 1 and 80),
   phone       text not null check (phone ~ '^[0-9]{10,15}$'), -- digits only
   email       text not null check (length(email) between 3 and 120),
+  college     text not null check (length(college) between 1 and 150),
   department  text not null check (length(department) between 1 and 80),
   year        text not null,
   id_card_key text not null unique,
@@ -61,3 +61,15 @@ create table if not exists event_entries (
   primary key (team_id, event_id)
 );
 create unique index if not exists event_entries_place_unique on event_entries (event_id, place) where place is not null;
+
+-- each member gives their own college (members of one team may come from different colleges).
+-- databases made before this kept one college per team: copy it to every member, then drop it from teams
+alter table members add column if not exists college text check (length(college) between 1 and 150);
+do $$
+begin
+  if exists (select 1 from information_schema.columns where table_schema = current_schema() and table_name = 'teams' and column_name = 'college') then
+    update members m set college = t.college from teams t where t.id = m.team_id and m.college is null;
+    alter table teams drop column college;
+  end if;
+end $$;
+alter table members alter column college set not null;

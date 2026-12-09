@@ -195,7 +195,7 @@ const NMDEventAdmin = () => {
         .filter((t) => show === 'all' || (show === 'present') === Boolean(t.presentAt))
         .filter((t) => scoreShow === 'any' || (scoreShow === 'scored') === (t.score !== null))
         .filter((t) => floor === null || (t.score !== null && Number(t.score) >= floor))
-        .filter((t) => !needle || [t.teamName, t.college, ...t.members.flatMap((m) => [m.name, m.phone])].some((v) => String(v).toLowerCase().includes(needle)))
+        .filter((t) => !needle || [t.teamName, ...t.members.flatMap((m) => [m.name, m.phone, m.college])].some((v) => String(v).toLowerCase().includes(needle)))
         .sort((a, b) => {
             if (sort === 'name') return a.teamName.localeCompare(b.teamName)
             // unscored teams always go last, whichever way the scores run
@@ -244,10 +244,10 @@ const NMDEventAdmin = () => {
     const present = all.filter((t) => t.presentAt).length
     const scored = all.filter((t) => t.score !== null).length
     const exportCsv = () => {
-        const head = ['Team', 'College', ...[1, 2, 3].flatMap((n) => [`Member ${n}`, `Member ${n} phone`]), 'Arrived at gate', 'Present at event', 'Score', 'Rank', 'Place']
+        const head = ['Team', 'Colleges', ...[1, 2, 3].flatMap((n) => [`Member ${n}`, `Member ${n} phone`, `Member ${n} college`]), 'Arrived at gate', 'Present at event', 'Score', 'Rank', 'Place']
         const body = rows.map((t) => [
             t.teamName, t.college,
-            ...[0, 1, 2].flatMap((i) => [t.members[i]?.name ?? '', t.members[i]?.phone ?? '']),
+            ...[0, 1, 2].flatMap((i) => [t.members[i]?.name ?? '', t.members[i]?.phone ?? '', t.members[i]?.college ?? '']),
             when(t.arrivedAt), t.presentAt ? when(t.presentAt) : '', t.score ?? '', ranks.get(t.id) ?? '', PLACES[t.place] ?? ''
         ])
         download(`nmd26-${eventId}-${new Date().toISOString().slice(0, 10)}.csv`, csvText([head, ...body]))

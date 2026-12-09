@@ -2,7 +2,7 @@
 //   PATCH  { id, paymentStatus: 'pending' | 'verified' | 'rejected' }
 //   PATCH  { id, checkedIn: true | false }   checking in needs a verified payment
 //          (and a team that has arrived keeps its verified payment until the arrival is undone)
-//   PATCH  { id, details: { teamName, college, paymentId, events, members } }  same rules as the form;
+//   PATCH  { id, details: { teamName, paymentId, events, members } }  same rules as the form;
 //          members are edited in place (the team size and the ID card photos stay as registered)
 //   DELETE ?id=<id>  removes the team, its members and its files
 // Each answers with the team as it now is: { team }, or { deleted: id }.
@@ -49,10 +49,10 @@ async function updateTeam(request) {
         if (data.members.length !== team.members.length) throw new HttpError(400, `This team has ${team.members.length} members; edit them in place.`)
         try {
             await sql.transaction([
-                sql`update teams set team_name = ${data.teamName}, college = ${data.college}, payment_id = ${data.paymentId},
+                sql`update teams set team_name = ${data.teamName}, payment_id = ${data.paymentId},
                     events = ${data.events}, updated_at = now() where id = ${team.id}::uuid`,
                 ...data.members.map((m, i) => sql`
-                    update members set name = ${m.name}, phone = ${m.phone}, email = ${m.email}, department = ${m.department}, year = ${m.year}
+                    update members set name = ${m.name}, phone = ${m.phone}, email = ${m.email}, college = ${m.college}, department = ${m.department}, year = ${m.year}
                     where team_id = ${team.id}::uuid and position = ${i + 1}`)
             ])
         } catch (failure) {
