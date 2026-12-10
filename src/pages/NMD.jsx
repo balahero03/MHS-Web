@@ -1,12 +1,12 @@
 import React, { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion as Motion } from 'framer-motion'
-import { ArrowRight, BookOpen, CalendarDays, ExternalLink, MapPin, Phone, Trophy } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarDays, ExternalLink, MapPin, Mic, Phone, Trophy } from 'lucide-react'
 import HeroCountdown from '../components/home/HeroCountdown'
 import Committee from '../components/nmd/Committee'
 import EventDetails from '../components/nmd/EventDetails'
 import Speaker from '../components/nmd/Speaker'
-import { events, symposium } from '../data/symposium'
+import { events, speaker, symposium } from '../data/symposium'
 import './NMD.css'
 
 const rise = (delay = 0) => ({
@@ -31,6 +31,7 @@ const NMD = () => {
     const [cell, setCell] = useState(null)
     const [openEvent, setOpenEvent] = useState(null) // index of the event whose details are open
     const eventsRef = useRef(null)
+    const speakerRef = useRef(null)
 
     const scrollTo = (ref) => ref.current.scrollIntoView({ behavior: 'smooth' })
 
@@ -48,15 +49,41 @@ const NMD = () => {
                             <p className="nmd-sub">Five events in honour of <em>Srinivasa Ramanujan</em>.</p>
                             <ul className="nmd-meta">
                                 <li><CalendarDays size={15} /> {symposium.weekday.slice(0, 3)}, {symposium.date}</li>
-                                <li><MapPin size={16} /> {symposium.venue}</li>
                                 <li><Trophy size={16} /> Prizes worth {symposium.prizes}</li>
                             </ul>
+                            <button type="button" className="nmd-keynote" onClick={() => scrollTo(speakerRef)}>
+                                <img src={speaker.photo} alt="" width="44" height="44" />
+                                <span>
+                                    <small><Mic size={12} /> Keynote address by</small>
+                                    <strong>{speaker.name}</strong>
+                                    <em>{speaker.role}, {speaker.place}</em>
+                                </span>
+                                <ArrowRight size={16} className="nmd-keynote-arrow" />
+                            </button>
                             <div className="nmd-actions">
                                 <Link to="/nmd26/register" className="nmd-button nmd-button-solid">Register now</Link>
                                 <button type="button" className="nmd-button nmd-button-soft" onClick={() => scrollTo(eventsRef)}>See the events <ArrowRight size={16} /></button>
                             </div>
-                            <div className="mh-countdown">
-                                <HeroCountdown label="Registration closes 23 December" more={false} />
+                            <div className="nmd-intro-foot">
+                                <div className="mh-countdown">
+                                    <HeroCountdown label="Registration closes 23 December" more={false} />
+                                </div>
+                                <div className="nmd-venue">
+                                    {/* the venue as a point plotted on a small graph, at the campus's latitude and longitude */}
+                                    <svg className="nmd-venue-plot" viewBox="0 0 64 64" aria-hidden="true">
+                                        <path className="nmd-venue-axes" d="M8 4 V56 H60 M5 8 L8 4 L11 8 M56 53 L60 56 L56 59" />
+                                        <path className="nmd-venue-ticks" d="M8 16 H5 M8 28 H5 M8 40 H5 M20 56 V59 M32 56 V59 M44 56 V59" />
+                                        <path className="nmd-venue-guide" d="M8 22 H40 V56" />
+                                        <circle className="nmd-venue-ring" cx="40" cy="22" r="7" />
+                                        <circle className="nmd-venue-dot" cx="40" cy="22" r="3.6" />
+                                    </svg>
+                                    <p>
+                                        <small>Venue <i>P(12.75&deg; N, 80.20&deg; E)</i></small>
+                                        {symposium.venue.split(' & ').map((place, i) => (
+                                            <span key={place}>{i > 0 && <b aria-hidden="true">&amp; </b>}{place}</span>
+                                        ))}
+                                    </p>
+                                </div>
                             </div>
                         </Motion.div>
 
@@ -96,7 +123,7 @@ const NMD = () => {
                 </div>
             </div>
 
-            <Speaker />
+            <Speaker ref={speakerRef} />
 
             <section className="nmd-section" ref={eventsRef} aria-labelledby="nmd-events">
                 <Motion.div className="nmd-title" {...rise()}>

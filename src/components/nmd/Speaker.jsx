@@ -27,8 +27,8 @@ const chalk = (delay) => ({
     transition: { duration: 1.1, delay, ease: 'easeInOut' }
 })
 
-const Speaker = () => (
-    <section className="nmd-section" aria-labelledby="nmd-speaker">
+const Speaker = React.forwardRef((props, ref) => (
+    <section className="nmd-section" ref={ref} aria-labelledby="nmd-speaker">
         <Motion.div className="nmd-board" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6 }}>
             <svg className="nmd-board-halin" viewBox="0 0 160 160" aria-hidden="true">
                 {halin.map((d, i) => <Motion.path key={d} d={d} {...chalk(0.4 + i * 0.08)} />)}
@@ -65,6 +65,8 @@ const Speaker = () => (
             <div className="nmd-board-tray" aria-hidden="true"><span className="nmd-board-chalk" /><span className="nmd-board-chalk nmd-board-chalk-gold" /><span className="nmd-board-duster" /></div>
         </Motion.div>
     </section>
-)
+))
+
+Speaker.displayName = 'Speaker'
 
 export default Speaker
