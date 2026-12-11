@@ -90,6 +90,13 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
     const busy = status === 'uploading' || status === 'sending'
     const choiceCount = choiceEvents.filter((event) => chosen.includes(event.id)).length
     const toggle = (id) => { setMissing(false); onToggle(id) }
+    // a team takes exactly one of the open events, so picking one drops the other
+    const openChoice = openEvents.find((event) => chosen.includes(event.id))?.id
+    const pickOpen = (id) => {
+        if (id === openChoice) return
+        if (openChoice) onToggle(openChoice)
+        toggle(id)
+    }
 
     // the server explains what went wrong in a sentence the visitor can act on
     const call = async (path, body) => {
@@ -114,7 +121,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
 
     const submit = async (e) => {
         e.preventDefault()
-        if (!chosen.length) return setMissing(true)
+        if (!openChoice) return setMissing(true)
         if (!open) return
         const team = values.members.slice(0, values.size)
         setError('')
@@ -218,16 +225,16 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                     })}
                 </fieldset>
                 <fieldset className="nmd-picks">
-                    <legend>Open to every team <small>(optional)</small></legend>
+                    <legend>Pick one <Required /> <small>(every team takes exactly one of these)</small></legend>
                     {openEvents.map((event) => (
-                        <label key={event.id} className={`nmd-pick${chosen.includes(event.id) ? ' nmd-pick-on' : ''}`}>
-                            <input type="checkbox" checked={chosen.includes(event.id)} onChange={() => toggle(event.id)} />
+                        <label key={event.id} className={`nmd-pick${openChoice === event.id ? ' nmd-pick-on' : ''}`}>
+                            <input type="radio" name="openEvent" checked={openChoice === event.id} onChange={() => pickOpen(event.id)} required />
                             <b aria-hidden="true">{event.symbol}</b>
                             {event.name}
                         </label>
                     ))}
                 </fieldset>
-                {missing && <p className="nmd-error" role="alert">Pick at least one event.</p>}
+                {missing && <p className="nmd-error" role="alert">Pick Treasure Hunt or the Mystery Digital Event.</p>}
             </section>
 
             {/* 4 · Payment */}

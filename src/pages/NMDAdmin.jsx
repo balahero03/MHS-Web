@@ -116,13 +116,19 @@ const TeamEditor = ({ team, onSave, onCancel }) => {
 
     const set = (key) => (e) => setValues((v) => ({ ...v, [key]: e.target.value }))
     const setMember = (i, key) => (e) => setValues((v) => ({ ...v, members: v.members.map((m, j) => (j === i ? { ...m, [key]: e.target.value } : m)) }))
-    const toggle = (id) => setValues((v) => ({ ...v, events: v.events.includes(id) ? v.events.filter((x) => x !== id) : [...v.events, id] }))
+    // Treasure Hunt and the Mystery Digital Event are one-or-the-other: ticking one unticks the other
+    const toggle = (id) => setValues((v) => {
+        if (v.events.includes(id)) return { ...v, events: v.events.filter((x) => x !== id) }
+        const open = eventById[id]?.group === 'open'
+        return { ...v, events: [...v.events.filter((x) => !open || eventById[x]?.group !== 'open'), id] }
+    })
     const choices = values.events.filter((id) => eventById[id]?.group === 'choice').length
 
     const submit = async (e) => {
         e.preventDefault()
         if (!values.events.length) return setError('Pick at least one event.')
         if (choices > CHOICE_LIMIT) return setError(`At most ${CHOICE_LIMIT} of Integration Bee, Ramanujan and Connexions.`)
+        if (values.events.filter((id) => eventById[id]?.group === 'open').length !== 1) return setError('Exactly one of Treasure Hunt and the Mystery Digital Event.')
         setBusy(true)
         setError('')
         try {

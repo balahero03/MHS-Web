@@ -31,7 +31,7 @@ export const uploads = {
 
 export const YEARS = ['1st year', '2nd year', '3rd year', '4th year', 'Postgraduate', 'Other']
 
-// a team picks up to this many of the 'choice' events; the 'open' events are open to every team
+// a team picks up to this many of the 'choice' events; and exactly one of the 'open' events
 export const CHOICE_LIMIT = 2
 
 export const events = [
@@ -135,7 +135,7 @@ export const instructions = [
     'The event is open to undergraduate B.E. / B.Tech. and B.A. / B.Sc. students from any college or university. Postgraduate and other graduate students are not eligible.',
     'Every event is a team event. A team has 2 or 3 members, who may be from different colleges, and one registration covers the whole team.',
     'Enter a team name and the details of every member, including their college, and upload a photo of each member’s college ID card.',
-    'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Treasure Hunt and the Mystery Digital Event are open to every team.',
+    'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Every team must also take exactly one of Treasure Hunt and the Mystery Digital Event.',
     'Changes to team members after registration are allowed only with prior approval from the organisers.',
     'The registration fee is ₹150 per team, paid on the college payment page. Fees once paid are non-refundable and non-transferable.',
     'Please review all details carefully before submitting.',
