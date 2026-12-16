@@ -234,7 +234,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                         </label>
                     ))}
                 </fieldset>
-                {missing && <p className="nmd-error" role="alert">Pick Treasure Hunt or the Mystery Digital Event.</p>}
+                {missing && <p className="nmd-error" role="alert">Pick Math Heist: Doomsday or the Mystery Digital Event.</p>}
             </section>
 
             {/* 4 · Payment */}

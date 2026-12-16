@@ -72,17 +72,28 @@ export const events = [
         }
     },
     {
+        // the id stays 'treasure-hunt' so registrations already saved and EVENT_PASSWORD_TREASURE_HUNT keep working
         id: 'treasure-hunt',
         group: 'open',
-        name: 'Treasure Hunt',
+        name: 'Math Heist: Doomsday',
         symbol: 'φ',
-        tags: ['Team of 2–3', 'Campus-wide'],
-        about: 'Campus-wide team race where solving mathematical riddles and ciphers unlocks sequential location clues; the fastest team to decode the final checkpoint wins.',
+        tags: ['Team of 2–3', '50 minutes', 'Five stations', 'One slot per team'],
+        about: 'Five fragments, five domains, one Prime Equation. Teams have 50 minutes to build a shape, solve riddles, crack a code, spot number patterns and find the maths in a movie scene, then unlock the Eternal Vault.',
         details: {
-            brief: 'An exciting campus-wide treasure hunt where teams solve mathematical riddles, puzzles and logical clues to find their next location, until they uncover the final destination and the treasure.',
+            brief: 'Doctor Doom has hidden five pieces of the Prime Equation across Battleworld. Your team has 50 minutes to find them. Build a shape, solve riddles, crack a code, spot number patterns and find the maths in a movie scene. Can you unlock the Eternal Vault before time runs out?',
+            given: [
+                ['When & where', '23 December 2026 · Shiv Nadar University Chennai'],
+                ['Who can join', 'All registered participants, in teams of 2–3. One slot per team.'],
+                ['Duration', '50 minutes'],
+                ['Slots (IST)', '9:30–10:20 am · 10:50–11:40 am · 11:50 am–12:40 pm · 1:40–2:30 pm'],
+                ['Before you arrive', 'Register once per team and list your other symposium events. Report together at the assigned classroom before your slot for attendance, rules and the opening film.']
+            ],
+            stepsLabel: 'How to win',
             rounds: [
-                ['Round 1', 'Campus-wide clue-solving challenge, run on a rolling basis.'],
-                ['Round 2', 'A final mini-challenge decides the winners.']
+                ['Walk together', 'Stay together and follow the clues in order.'],
+                ['Collect every fragment', 'Get your team card signed at every station and keep all five fragments.'],
+                ['Keep it in the team', 'Keep clues and answers within your team.'],
+                ['Open the vault', 'Solve the Prime Equation and open the lock. The fastest team to complete the full hunt, across all four slots, wins.']
             ]
         }
     },
@@ -135,7 +146,7 @@ export const instructions = [
     'The event is open to undergraduate B.E. / B.Tech. and B.A. / B.Sc. students from any college or university. Postgraduate and other graduate students are not eligible.',
     'Every event is a team event. A team has 2 or 3 members, who may be from different colleges, and one registration covers the whole team.',
     'Enter a team name and the details of every member, including their college, and upload a photo of each member’s college ID card.',
-    'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Every team must also take exactly one of Treasure Hunt and the Mystery Digital Event.',
+    'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Every team must also take exactly one of Math Heist: Doomsday and the Mystery Digital Event.',
     'Changes to team members after registration are allowed only with prior approval from the organisers.',
     'The registration fee is ₹150 per team, paid on the college payment page. Fees once paid are non-refundable and non-transferable.',
     'Please review all details carefully before submitting.',

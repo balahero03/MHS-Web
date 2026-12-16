@@ -56,7 +56,7 @@ const FIGURES = {
             <text x="150" y="26" className="nmd-fig-text">π²/6</text>
         </>
     ),
-    // a dotted route between clues, ending at the treasure
+    // a dotted route through the five stations, ending at the vault
     'treasure-hunt': (
         <>
             {line('M24 96 L64 70 L46 40 L104 28 L132 70 L176 52', 0, { className: 'nmd-fig-line nmd-fig-route' })}
@@ -119,7 +119,7 @@ const EventDetails = ({ event, number, onClose }) => {
         return () => { document.body.style.overflow = scroll }
     }, [])
 
-    const { brief, rounds, difficulty, mystery } = event.details
+    const { brief, rounds, difficulty, mystery, given = [], stepsLabel = 'How it runs' } = event.details
     // the team size is shown on its own line, so its tag is left out of the chips
     const tags = event.tags.filter((tag) => !tag.startsWith('Team of'))
     const label = String(number).padStart(2, '0')
@@ -157,6 +157,7 @@ const EventDetails = ({ event, number, onClose }) => {
                     <dl className="nmd-dialog-given">
                         <p className="nmd-dialog-given-label">Given</p>
                         <div><dt>Team size</dt><dd>{symposium.teamSize.join('–')} members</dd></div>
+                        {given.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
                         {difficulty && <div><dt>Difficulty</dt><dd>{difficulty}</dd></div>}
                     </dl>
                     {tags.length > 0 && (
@@ -165,7 +166,7 @@ const EventDetails = ({ event, number, onClose }) => {
                         </ul>
                     )}
 
-                    <h3 className="nmd-dialog-label">How it runs</h3>
+                    <h3 className="nmd-dialog-label">{stepsLabel}</h3>
                     <ol className="nmd-dialog-steps">
                         {rounds.map(([name, text], i) => (
                             <li key={name} style={{ '--i': i }}>
