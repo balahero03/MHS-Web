@@ -78,7 +78,7 @@ const FIGURES = {
             <text x="110" y="68" textAnchor="middle" className="nmd-fig-text nmd-fig-hub-text">?</text>
         </>
     ),
-    // a digital signal, and a question still unanswered
+    // a digital signal, and a question to answer
     digital: (
         <>
             {line('M10 84 H34 V40 H58 V84 H70 V40 H106 V84 H118 V40 H130 V84 H210', 0)}

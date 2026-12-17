@@ -60,12 +60,12 @@ export const events = [
         group: 'choice',
         name: 'Ramanujan Problem Solving Competition',
         symbol: '∑',
-        tags: ['Team of 2–3', '45 minutes', '3 problems · 50 marks', 'Calculators allowed'],
-        about: 'A 45-minute, 3-problem (50-mark) written paper solved as a team, modelled on the Cambridge STEP exam and testing deep multi-step proof and analytical problem-solving. Calculators are allowed.',
+        tags: ['Team of 2–3', '60 minutes', '3 problems · 50 marks', 'Calculators allowed'],
+        about: 'A 60-minute, 3-problem (50-mark) written paper solved as a team, modelled on the Cambridge STEP exam and testing deep multi-step proof and analytical problem-solving. Calculators are allowed.',
         details: {
             brief: 'A challenging problem-solving competition inspired by the Cambridge STEP (Sixth Term Examination Paper). Teams tackle unconventional, thought-provoking problems that demand mathematical insight, logical reasoning and rigorous problem-solving.',
             rounds: [
-                ['Format', 'Three challenging problems to be solved within 45 minutes.'],
+                ['Format', 'Three challenging problems to be solved within 60 minutes.'],
                 ['Tie-break', 'A final mini-challenge decides the winners, if needed.']
             ],
             difficulty: 'Advanced: the emphasis is on mathematical reasoning rather than routine calculation.'
@@ -75,25 +75,25 @@ export const events = [
         // the id stays 'treasure-hunt' so registrations already saved and EVENT_PASSWORD_TREASURE_HUNT keep working
         id: 'treasure-hunt',
         group: 'open',
-        name: 'Math Heist: Doomsday',
+        name: 'Treasure Hunt',
         symbol: 'φ',
-        tags: ['Team of 2–3', '50 minutes', 'Five stations', 'One slot per team'],
-        about: 'Five fragments, five domains, one Prime Equation. Teams have 50 minutes to build a shape, solve riddles, crack a code, spot number patterns and find the maths in a movie scene, then unlock the Eternal Vault.',
+        tags: ['Team of 2–3', '50 minutes', 'Five stations', 'Not too mathematical'],
+        about: 'A 50-minute team treasure hunt across five stations: build shapes, solve riddles, crack codes, spot number patterns and uncover hidden clues in a movie scene, then solve the Prime Equation to unlock the Eternal Vault.',
         details: {
-            brief: 'Doctor Doom has hidden five pieces of the Prime Equation across Battleworld. Your team has 50 minutes to find them. Build a shape, solve riddles, crack a code, spot number patterns and find the maths in a movie scene. Can you unlock the Eternal Vault before time runs out?',
+            brief: 'The year is 12026. Battleworld is under Doctor Doom’s control. Victor Von Doom has stitched together the remains of the multiverse, erased all memory of the old world and hidden the five fragments of the Prime Equation across five different domains. You are the Awakened, the few who still remember what came before. Your mission is to recover all five fragments and unlock the Eternal Vault before Doom’s world becomes permanent. Get ready for a 50-minute treasure hunt packed with challenges! Build shapes, solve riddles, crack codes, spot number patterns and uncover hidden clues in a movie scene. Every station brings you one step closer to restoring the old world.',
             given: [
                 ['When & where', '23 December 2026 · Shiv Nadar University Chennai'],
                 ['Who can join', 'All registered participants, in teams of 2–3. One slot per team.'],
-                ['Duration', '50 minutes'],
+                ['Duration', '50 minutes, starting from the first clue'],
                 ['Slots (IST)', '9:30–10:20 am · 10:50–11:40 am · 11:50 am–12:40 pm · 1:40–2:30 pm'],
-                ['Before you arrive', 'Register once per team and list your other symposium events. Report together at the assigned classroom before your slot for attendance, rules and the opening film.']
+                ['You need', 'Basic mathematical knowledge, teamwork and a sharp eye for clues. The fate of the multiverse is in your hands!']
             ],
-            stepsLabel: 'How to win',
+            stepsLabel: 'Basic rules',
             rounds: [
-                ['Walk together', 'Stay together and follow the clues in order.'],
-                ['Collect every fragment', 'Get your team card signed at every station and keep all five fragments.'],
-                ['Keep it in the team', 'Keep clues and answers within your team.'],
-                ['Open the vault', 'Solve the Prime Equation and open the lock. The fastest team to complete the full hunt, across all four slots, wins.']
+                ['Stay together', 'Follow the clues in order and stay together as a team.'],
+                ['Collect every fragment', 'Get your team card signed at every station and collect all five fragments.'],
+                ['Keep it in the team', 'Keep your clues and answers within your team.'],
+                ['Unlock the vault', 'Solve the Prime Equation and unlock the Eternal Vault. The fastest team to complete the hunt wins!']
             ]
         }
     },
@@ -115,16 +115,23 @@ export const events = [
     {
         id: 'digital',
         group: 'open',
-        name: 'Mystery Digital Event',
+        name: 'Digital Math Challenge',
         symbol: 'λ',
-        tags: ['Team of 2–3', 'Online / software-based', 'No external AI tools'],
-        about: 'Team challenge played online or on software, involving algorithmic logic, code-breaking or real-time puzzle solving; the mechanics are revealed at the start, and external AI tools are prohibited.',
+        tags: ['Team of 2–3', 'Three games', 'Cumulative leaderboard', 'Not too mathematical'],
+        about: 'Three games, one leaderboard: Kaun Banega Crorepati, Codenames and Stock Exchange. Scores from all three are added up, and the team with the highest final score wins.',
         details: {
-            // shown as a classified file that decodes itself: the details are still a secret
-            mystery: true,
-            brief: 'Something is coming, and it’s counting on you. A digital mathematical event is on its way, but the details are still a mystery. It might be inspired by your favourite TV shows, or it might be entirely cooked up just for you. Puzzles, patterns and twists are waiting to be decoded. Stay tuned: all will be revealed soon.',
+            brief: 'Think you have what it takes to win big? Join us for a fun-filled competition featuring three exciting games! No advanced mathematical knowledge is required: basic maths, logical thinking and a good team strategy are all you need.',
+            given: [
+                ['Kaun Banega Crorepati', 'Put your general knowledge, quick thinking and basic maths to the test with fun questions, exciting lifelines and a chance to score big!'],
+                ['Codenames', 'Decode clues, connect the right words and avoid the wrong picks. Teamwork and a sharp mind are your best bets!'],
+                ['Stock Exchange', 'Step into the world of trading! Analyse fictional company trends, make your investments and see if your decisions turn a profit or a loss.']
+            ],
+            stepsLabel: 'Basic rules',
             rounds: [
-                ['Rounds', 'A preliminary round, then a final round.']
+                ['Teams', 'Teams must have 2 to 3 members.'],
+                ['Leaderboard', 'Scores from all three games are added to a cumulative leaderboard.'],
+                ['Winner', 'The team with the highest final score wins.'],
+                ['Tie-break', 'A tie-breaker will be conducted if necessary.']
             ]
         }
     }
@@ -146,7 +153,7 @@ export const instructions = [
     'The event is open to undergraduate B.E. / B.Tech. and B.A. / B.Sc. students from any college or university. Postgraduate and other graduate students are not eligible.',
     'Every event is a team event. A team has 2 or 3 members, who may be from different colleges, and one registration covers the whole team.',
     'Enter a team name and the details of every member, including their college, and upload a photo of each member’s college ID card.',
-    'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Every team must also take exactly one of Math Heist: Doomsday and the Mystery Digital Event.',
+    'Each team may take part in up to two of: Integration Bee, Ramanujan Problem Solving Competition and Connexions. Every team must also take exactly one of Treasure Hunt and the Digital Math Challenge.',
     'Changes to team members after registration are allowed only with prior approval from the organisers.',
     'The registration fee is ₹150 per team, paid on the college payment page. Fees once paid are non-refundable and non-transferable.',
     'Please review all details carefully before submitting.',

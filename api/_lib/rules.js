@@ -32,7 +32,7 @@ export const checkDetails = (body) => {
     if (chosen.filter((id) => choiceIds.has(id)).length > CHOICE_LIMIT) {
         return fail(`Pick at most ${CHOICE_LIMIT} of Integration Bee, Ramanujan Problem Solving Competition and Connexions.`)
     }
-    if (chosen.filter((id) => openIds.has(id)).length !== 1) return fail('Pick exactly one of Math Heist: Doomsday and the Mystery Digital Event.')
+    if (chosen.filter((id) => openIds.has(id)).length !== 1) return fail('Pick exactly one of Treasure Hunt and the Digital Math Challenge.')
 
     const list = Array.isArray(body.members) ? body.members : []
     if (list.length < MIN_TEAM || list.length > MAX_TEAM) return fail(`A team has ${MIN_TEAM} or ${MAX_TEAM} members.`)

@@ -2,7 +2,7 @@
 import { events } from '../../data/symposium'
 
 export const eventById = Object.fromEntries(events.map((event) => [event.id, event]))
-export const SHORT = { 'integration-bee': 'Integration Bee', ramanujan: 'Ramanujan', 'treasure-hunt': 'Math Heist', connexions: 'Connexions', digital: 'Digital' }
+export const SHORT = { 'integration-bee': 'Integration Bee', ramanujan: 'Ramanujan', 'treasure-hunt': 'Treasure Hunt', connexions: 'Connexions', digital: 'Digital' }
 
 export const when = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
 export const time = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
