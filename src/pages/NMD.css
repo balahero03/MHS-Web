@@ -207,6 +207,8 @@
 .nmd-intro h1 em { display: block; color: var(--gold); }
 .nmd-intro .nmd-sub { margin: 0; font-size: 1.15rem; line-height: 1.6; color: #c6d0fb; }
 .nmd-intro .nmd-sub em { font-weight: 700; color: #ffffff; }
+.nmd-intro .nmd-sub-date { display: block; margin-top: 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8f9ce0; }
+.nmd-intro .nmd-sub-date span { white-space: nowrap; }
 .nmd-intro .nmd-actions { justify-content: flex-start; margin: clamp(12px, 2vh, 22px) 0 0; }
 
 .nmd-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(12px, 2vh, 20px) 0 0; padding: 0; }
@@ -342,6 +344,8 @@ a.nmd-button { text-decoration: none; }
 .nmd-pay > div { display: flex; flex-direction: column; line-height: 1.1; }
 .nmd-pay strong { font: 900 1.8rem var(--font-heading); color: var(--gold); }
 .nmd-pay span { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.nmd-note { margin: 0 0 1.1rem; padding: 0.7rem 0.95rem; border-left: 3px solid var(--gold); border-radius: 8px; background: #fff8e1; color: var(--text-dim); font-size: 0.84rem; line-height: 1.5; }
+.nmd-note strong { color: var(--ink); }
 .nmd-pay p { flex: 1; min-width: 200px; margin: 0; font-size: 0.88rem; line-height: 1.5; }
 
 /* ── Contacts ── */

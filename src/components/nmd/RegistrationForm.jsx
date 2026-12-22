@@ -77,7 +77,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
     const [values, setValues] = useState(blank)
     const [status, setStatus] = useState('idle') // idle · uploading · sending · done · failed
     const [error, setError] = useState('')
-    const [missing, setMissing] = useState(false)
+    const [missing, setMissing] = useState('')
 
     const set = (key, value) => setValues((v) => ({ ...v, [key]: value }))
     const bind = (key) => ({ name: key, value: values[key], onChange: (e) => set(key, e.target.value) })
@@ -89,7 +89,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
 
     const busy = status === 'uploading' || status === 'sending'
     const choiceCount = choiceEvents.filter((event) => chosen.includes(event.id)).length
-    const toggle = (id) => { setMissing(false); onToggle(id) }
+    const toggle = (id) => { setMissing(''); onToggle(id) }
     // a team takes exactly one of the open events, so picking one drops the other
     const openChoice = openEvents.find((event) => chosen.includes(event.id))?.id
     const pickOpen = (id) => {
@@ -121,7 +121,8 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
 
     const submit = async (e) => {
         e.preventDefault()
-        if (!openChoice) return setMissing(true)
+        if (choiceCount !== CHOICE_LIMIT) return setMissing(`Pick ${CHOICE_LIMIT} of Integration Bee, the Ramanujan Problem Solving Competition and Connexions.`)
+        if (!openChoice) return setMissing('Pick Treasure Hunt or the Digital Math Challenge.')
         if (!open) return
         const team = values.members.slice(0, values.size)
         setError('')
@@ -211,7 +212,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
             <section className="nmd-step">
                 <h3><b>3</b> Events</h3>
                 <fieldset className="nmd-picks">
-                    <legend>Pick up to {CHOICE_LIMIT} <small>({choiceCount} of {CHOICE_LIMIT} chosen)</small></legend>
+                    <legend>Pick two <Required /> <small>(every team takes exactly two of these · {choiceCount} of {CHOICE_LIMIT} chosen)</small></legend>
                     {choiceEvents.map((event) => {
                         const on = chosen.includes(event.id)
                         const full = !on && choiceCount >= CHOICE_LIMIT
@@ -234,7 +235,8 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                         </label>
                     ))}
                 </fieldset>
-                {missing && <p className="nmd-error" role="alert">Pick Treasure Hunt or the Digital Math Challenge.</p>}
+                <p className="nmd-note"><strong>First-year SNU students:</strong> your exams clash with Integration Bee, the Ramanujan Problem Solving Competition and Connexions, so you won&rsquo;t be able to attend them. Still pick two above to register; on event day you can take part in either Treasure Hunt or the Digital Math Challenge. The registration fee is mainly for refreshments , which you will be provided the same as the other participants</p>
+                {missing && <p className="nmd-error" role="alert">{missing}</p>}
             </section>
 
             {/* 4 · Payment */}
@@ -250,6 +252,7 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                         Pay ₹{symposium.fee} <ExternalLink size={15} />
                     </a>
                 </div>
+                <p className="nmd-note">The fee covers the refreshments served to your team on the day.</p>
                 <div className="nmd-fields">
                     <Field label="Razorpay payment ID"><input {...bind('paymentId')} required maxLength={40} pattern="[A-Za-z0-9_\-]{4,40}" title="Letters, digits, - and _ only, as shown on your receipt" placeholder="pay_XXXXXXXXXXXXXX" autoComplete="off" /></Field>
                     <FileField label="Payment receipt" file={values.receipt} onPick={(file) => set('receipt', file)} />

@@ -29,8 +29,8 @@ export const checkDetails = (body) => {
 
     const chosen = Array.isArray(body.events) ? [...new Set(body.events)] : []
     if (!chosen.length || !chosen.every((id) => eventIds.has(id))) return fail('Pick at least one event.')
-    if (chosen.filter((id) => choiceIds.has(id)).length > CHOICE_LIMIT) {
-        return fail(`Pick at most ${CHOICE_LIMIT} of Integration Bee, Ramanujan Problem Solving Competition and Connexions.`)
+    if (chosen.filter((id) => choiceIds.has(id)).length !== CHOICE_LIMIT) {
+        return fail(`Pick exactly ${CHOICE_LIMIT} of Integration Bee, Ramanujan Problem Solving Competition and Connexions.`)
     }
     if (chosen.filter((id) => openIds.has(id)).length !== 1) return fail('Pick exactly one of Treasure Hunt and the Digital Math Challenge.')
 

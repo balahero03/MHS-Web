@@ -46,7 +46,7 @@ const NMD = () => {
                         <Motion.div className="nmd-intro" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
                             <p className="nmd-kicker">{symposium.presenter} presents</p>
                             <h1>National Mathematics <em>Day 2026</em></h1>
-                            <p className="nmd-sub">Five events in honour of <em>Srinivasa Ramanujan</em>.</p>
+                            <p className="nmd-sub">Celebrating <em>Srinivasa Ramanujan</em><span className="nmd-sub-date"><span>Born 22 December 1887</span> · <span>139th birth anniversary</span></span></p>
                             <ul className="nmd-meta">
                                 <li><CalendarDays size={15} /> {symposium.weekday.slice(0, 3)}, {symposium.date}</li>
                                 <li><Trophy size={16} /> Prizes worth {symposium.prizes}</li>

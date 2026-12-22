@@ -127,7 +127,7 @@ const TeamEditor = ({ team, onSave, onCancel }) => {
     const submit = async (e) => {
         e.preventDefault()
         if (!values.events.length) return setError('Pick at least one event.')
-        if (choices > CHOICE_LIMIT) return setError(`At most ${CHOICE_LIMIT} of Integration Bee, Ramanujan and Connexions.`)
+        if (choices !== CHOICE_LIMIT) return setError(`Exactly ${CHOICE_LIMIT} of Integration Bee, Ramanujan and Connexions.`)
         if (values.events.filter((id) => eventById[id]?.group === 'open').length !== 1) return setError('Exactly one of Treasure Hunt and the Digital Math Challenge.')
         setBusy(true)
         setError('')
