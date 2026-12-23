@@ -76,6 +76,8 @@ export const events = [
         id: 'treasure-hunt',
         group: 'open',
         name: 'Treasure Hunt',
+        registrationFull: true,
+        registrationLabel: 'Max registrations reached',
         symbol: 'φ',
         tags: ['Team of 2–3', '50 minutes', 'Five stations', 'Not too mathematical'],
         about: 'A 50-minute team treasure hunt across five stations: build shapes, solve riddles, crack codes, spot number patterns and uncover hidden clues in a movie scene, then solve the Prime Equation to unlock the Eternal Vault.',

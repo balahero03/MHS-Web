@@ -4,7 +4,7 @@ import { CHOICE_LIMIT, YEARS, events, symposium, uploads } from '../../src/data/
 const [MIN_TEAM, MAX_TEAM] = symposium.teamSize
 const eventIds = new Set(events.map((event) => event.id))
 const choiceIds = new Set(events.filter((event) => event.group === 'choice').map((event) => event.id))
-const openIds = new Set(events.filter((event) => event.group === 'open').map((event) => event.id))
+const openIds = new Set(events.filter((event) => event.group === 'open' && !event.registrationFull).map((event) => event.id))
 
 // the same switch as the form (VITE_REGISTRATION_OPEN, read here at run time) and the same last date,
 // so a request sent straight to the API cannot register while the form is closed
@@ -32,7 +32,8 @@ export const checkDetails = (body) => {
     if (chosen.filter((id) => choiceIds.has(id)).length !== CHOICE_LIMIT) {
         return fail(`Pick exactly ${CHOICE_LIMIT} of Integration Bee, Ramanujan Problem Solving Competition and Connexions.`)
     }
-    if (chosen.filter((id) => openIds.has(id)).length !== 1) return fail('Pick exactly one of Treasure Hunt and the Digital Math Challenge.')
+    if (chosen.some((id) => events.find((event) => event.id === id)?.registrationFull)) return fail('Treasure Hunt has reached its maximum registrations. Choose the Digital Math Challenge.')
+    if (chosen.filter((id) => openIds.has(id)).length !== 1) return fail('Pick the Digital Math Challenge.')
 
     const list = Array.isArray(body.members) ? body.members : []
     if (list.length < MIN_TEAM || list.length > MAX_TEAM) return fail(`A team has ${MIN_TEAM} or ${MAX_TEAM} members.`)

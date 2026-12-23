@@ -8,7 +8,7 @@ const enabled = import.meta.env.VITE_REGISTRATION_OPEN === 'true'
 const closed = () => Date.now() >= symposium.registrationCloses
 const [MIN_TEAM, MAX_TEAM] = symposium.teamSize
 const choiceEvents = events.filter((event) => event.group === 'choice')
-const openEvents = events.filter((event) => event.group === 'open')
+const openEvents = events.filter((event) => event.group === 'open' && !event.registrationFull)
 const megabytes = uploads.maxBytes / 1024 / 1024
 // the event is for undergraduates only, so the form does not offer a postgraduate year
 const formYears = YEARS.filter((y) => y !== 'Postgraduate')
@@ -227,13 +227,14 @@ const RegistrationForm = ({ chosen, onToggle, onReset }) => {
                 </fieldset>
                 <fieldset className="nmd-picks">
                     <legend>Pick one <Required /> <small>(every team takes exactly one of these)</small></legend>
-                    {openEvents.map((event) => (
-                        <label key={event.id} className={`nmd-pick${openChoice === event.id ? ' nmd-pick-on' : ''}`}>
-                            <input type="radio" name="openEvent" checked={openChoice === event.id} onChange={() => pickOpen(event.id)} required />
+                    {events.filter((event) => event.group === 'open').map((event) => {
+                        const full = event.registrationFull
+                        return <label key={event.id} className={`nmd-pick${openChoice === event.id ? ' nmd-pick-on' : ''}${full ? ' nmd-pick-off' : ''}`}>
+                            <input type="radio" name="openEvent" checked={openChoice === event.id} disabled={full} onChange={() => pickOpen(event.id)} required={!full} />
                             <b aria-hidden="true">{event.symbol}</b>
-                            {event.name}
+                            {event.name}{full && <small> — {event.registrationLabel}</small>}
                         </label>
-                    ))}
+                    })}
                 </fieldset>
                 <p className="nmd-note"><strong>First-year SNU students:</strong> your exams clash with Integration Bee, the Ramanujan Problem Solving Competition and Connexions, so you won&rsquo;t be able to attend them. Still pick two above to register; on event day you can take part in either Treasure Hunt or the Digital Math Challenge. The registration fee is mainly for refreshments , which you will be provided the same as the other participants</p>
                 {missing && <p className="nmd-error" role="alert">{missing}</p>}
